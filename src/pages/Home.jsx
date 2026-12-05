@@ -1022,13 +1022,13 @@ export default function Home() {
                 alignItems: 'center'
               }}
             >
-              {/* Right side hero photography with seamless ivory feather blend */}
+              {/* Full-bleed diagonal atelier photography with seamless ivory feather blend on left */}
               <div style={{
-                position: 'absolute', top: 0, right: 0, bottom: 0, width: '66%',
+                position: 'absolute', inset: 0,
                 pointerEvents: 'none', userSelect: 'none', zIndex: 0
               }}>
                 <img
-                  src={c.illustration}
+                  src="/images/tailoring_hero_atelier.jpg"
                   alt={c.illustrationAlt}
                   style={{
                     width: '100%', height: '100%',
@@ -1039,37 +1039,38 @@ export default function Home() {
                 />
                 <div style={{
                   position: 'absolute', inset: 0,
-                  background: 'linear-gradient(90deg, #FAF8F4 0%, rgba(250, 248, 244, 0.94) 16%, rgba(248, 245, 238, 0.55) 36%, rgba(248, 245, 238, 0) 60%)'
+                  background: 'linear-gradient(90deg, #FAF6EE 0%, rgba(250, 246, 238, 0.92) 32%, rgba(250, 246, 238, 0.35) 48%, rgba(250, 246, 238, 0) 60%)'
                 }} />
               </div>
 
-              {/* Left Atelier Typography & Action Row */}
+              {/* Left Atelier Typography & Action Row (matching img2 exactly) */}
               <div style={{
                 position: 'relative', zIndex: 2,
                 padding: '50px 58px', maxWidth: '610px', width: '100%'
               }}>
                 <p style={{
-                  fontFamily: "'Plus Jakarta Sans', sans-serif",
-                  fontSize: '12.5px', fontWeight: 700,
-                  letterSpacing: '2.6px', textTransform: 'uppercase',
-                  color: '#9A6B32', margin: '0 0 16px'
+                  fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                  fontSize: '13.5px', fontWeight: 500,
+                  letterSpacing: '0.07em', textTransform: 'uppercase',
+                  color: '#96734B', margin: '0 0 12px'
                 }}>
                   PROFESSIONAL TAILORING ATELIER
                 </p>
 
                 <h1 style={{
-                  fontFamily: "'Playfair Display', Georgia, serif",
-                  fontSize: 'clamp(50px, 4.6vw, 66px)', fontWeight: 700,
-                  lineHeight: 1.04, letterSpacing: '-0.02em',
-                  color: '#1E293B', margin: '0 0 14px'
+                  fontFamily: "'Source Serif 4', Georgia, serif",
+                  fontSize: 'clamp(54px, 4.9vw, 72px)', fontWeight: 700,
+                  lineHeight: 1.03, letterSpacing: '-0.02em',
+                  color: '#1A2430', margin: '0 0 14px'
                 }}>
                   Master<br />Your Craft.
                 </h1>
 
                 <p style={{
-                  fontFamily: "'Plus Jakarta Sans', sans-serif",
-                  fontSize: 'clamp(19px, 1.8vw, 24px)', fontWeight: 500,
-                  lineHeight: 1.35, color: '#334155', margin: '0 0 32px'
+                  fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                  fontSize: 'clamp(21px, 1.95vw, 27px)', fontWeight: 400,
+                  lineHeight: 1.3, letterSpacing: '-0.01em',
+                  color: '#25313E', margin: '0 0 32px'
                 }}>
                   Professional Tailoring Tools
                 </p>
@@ -1084,14 +1085,14 @@ export default function Home() {
                     className="tailoring-desktop-cta"
                     style={{
                       borderRadius: '9999px',
-                      padding: '15px 38px',
-                      background: 'linear-gradient(135deg, #1E293B 0%, #0F172A 100%)',
-                      color: '#FAF7F2',
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
-                      fontSize: '16px', fontWeight: 700,
-                      letterSpacing: '0.2px',
-                      border: '1px solid rgba(184, 131, 70, 0.38)',
-                      boxShadow: '0 12px 26px rgba(15, 23, 42, 0.22)',
+                      padding: '14px 40px',
+                      background: 'linear-gradient(135deg, #253344 0%, #161F2A 100%)',
+                      color: '#F5EFE6',
+                      fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                      fontSize: '16px', fontWeight: 500,
+                      letterSpacing: '0.01em',
+                      border: '1px solid rgba(184, 138, 82, 0.48)',
+                      boxShadow: '0 10px 24px rgba(15, 23, 42, 0.22)',
                       cursor: 'pointer',
                       whiteSpace: 'nowrap',
                       transition: 'transform 0.2s ease, box-shadow 0.2s ease'
@@ -1110,13 +1111,13 @@ export default function Home() {
                       onClick={() => scrollTo(filterRef)}
                       className="tailoring-desktop-pill-card"
                       style={{
-                        borderRadius: '14px',
-                        padding: '10px 18px',
-                        background: 'rgba(255, 255, 255, 0.88)',
+                        borderRadius: '12px',
+                        padding: '10px 20px',
+                        background: 'rgba(255, 255, 255, 0.86)',
                         backdropFilter: 'blur(10px)',
                         WebkitBackdropFilter: 'blur(10px)',
-                        border: '1px solid rgba(221, 210, 193, 0.92)',
-                        boxShadow: '0 4px 14px rgba(30, 41, 59, 0.05)',
+                        border: '1px solid rgba(226, 220, 210, 0.88)',
+                        boxShadow: '0 4px 12px rgba(30, 41, 59, 0.05)',
                         textAlign: 'left',
                         cursor: 'pointer',
                         transition: 'transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease'
@@ -1124,17 +1125,17 @@ export default function Home() {
                     >
                       <span style={{
                         display: 'block',
-                        fontFamily: "'Plus Jakarta Sans', sans-serif",
-                        fontSize: '13.5px', fontWeight: 700,
-                        lineHeight: 1.25, color: '#1E293B'
+                        fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                        fontSize: '13.5px', fontWeight: 500,
+                        lineHeight: 1.32, color: '#222E3A'
                       }}>
                         {line1}
                       </span>
                       <span style={{
                         display: 'block',
-                        fontFamily: "'Plus Jakarta Sans', sans-serif",
-                        fontSize: '13px', fontWeight: 600,
-                        lineHeight: 1.25, color: '#334155'
+                        fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                        fontSize: '13.5px', fontWeight: 500,
+                        lineHeight: 1.32, color: '#222E3A'
                       }}>
                         {line2}
                       </span>
