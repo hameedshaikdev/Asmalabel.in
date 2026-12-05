@@ -36,13 +36,13 @@ function SR({ children, className='', style={} }) {
   return <motion.div ref={ref} initial="hidden" animate={ok?'visible':'hidden'} variants={sg} className={className} style={style}>{children}</motion.div>;
 }
 
-function Label({ c='#9A6B32', children }) {
+function Label({ c='#8A5C24', children }) {
   return <p style={{ fontSize:'11px',fontWeight:700,textTransform:'uppercase',letterSpacing:'2.2px',color:c,marginBottom:'10px' }}>{children}</p>;
 }
-function Badge({ color='#9A6B32', bg='#FAF3E8', icon:Icon, children }) {
+function Badge({ color='#8A5C24', bg='#F3E7D2', icon:Icon, children }) {
   return (
     <span style={{ display:'inline-flex',alignItems:'center',gap:'5px',padding:'5px 12px',
-      borderRadius:'99px',background:bg,color,fontSize:'11px',fontWeight:700,letterSpacing:'.2px' }}>
+      borderRadius:'99px',background:bg,color,border:'1px solid #DFCAAB',fontSize:'11px',fontWeight:700,letterSpacing:'.2px' }}>
       {Icon && <Icon size={11} strokeWidth={2} />}{children}
     </span>
   );
@@ -51,13 +51,13 @@ function Badge({ color='#9A6B32', bg='#FAF3E8', icon:Icon, children }) {
 function Accordion({ q, a }) {
   const [open, setOpen] = useState(false);
   return (
-    <div style={{ borderBottom:'1px solid #ECE6DC' }}>
+    <div style={{ borderBottom:'1px solid #DECDB4' }}>
       <button onClick={() => setOpen(o => !o)}
         style={{ width:'100%',display:'flex',alignItems:'center',justifyContent:'space-between',
           padding:'18px 0',background:'none',border:'none',cursor:'pointer',textAlign:'left',gap:'16px' }}>
         <span style={{ fontSize:'15px',fontWeight:700,color:'#1E293B' }}>{q}</span>
         <motion.span animate={{ rotate:open?180:0 }} transition={{ duration:.25 }}
-          style={{ flexShrink:0,color:'#9A6B32',display:'flex' }}>
+          style={{ flexShrink:0,color:'#8A5C24',display:'flex' }}>
           <ChevronDown size={18} />
         </motion.span>
       </button>
@@ -69,19 +69,19 @@ function Accordion({ q, a }) {
   );
 }
 
-function FCard({ icon:Icon, title, desc, ic='#9A6B32', ib='#FAF3E8' }) {
+function FCard({ icon:Icon, title, desc, ic='#8A5C24', ib='#F3E7D2' }) {
   return (
     <div
       className="about-card-item sh-hover-lift"
-      style={{ background:'#FFFFFF', borderRadius:'20px', padding:'22px 20px',
-        border:'1px solid #EAE2D6', boxShadow:'0 4px 16px rgba(30,41,59,.04)',
+      style={{ background:'#FFFDF9', borderRadius:'20px', padding:'22px 20px',
+        border:'1.5px solid #D9C8AE', boxShadow:'0 10px 26px -6px rgba(138, 92, 36, 0.1)',
         transition:'transform 0.22s ease, box-shadow 0.22s ease' }}>
       <div style={{ width:'44px', height:'44px', borderRadius:'14px', background:ib,
         display:'flex', alignItems:'center', justifyContent:'center', marginBottom:'14px' }}>
         <Icon size={20} strokeWidth={1.8} color={ic} />
       </div>
       <p style={{ fontSize:'14px', fontWeight:800, color:'#1E293B', marginBottom:'6px' }}>{title}</p>
-      <p style={{ fontSize:'12.5px', color:'#64748B', lineHeight:1.6 }}>{desc}</p>
+      <p style={{ fontSize:'12.5px', color:'#5C4B37', lineHeight:1.6 }}>{desc}</p>
     </div>
   );
 }
@@ -90,8 +90,8 @@ function RCard({ name, initials, bg, rating, text, product }) {
   return (
     <div
       className="about-card-item sh-hover-lift"
-      style={{ background:'white', borderRadius:'20px', padding:'20px',
-        border:'1px solid #F0F0F0', boxShadow:'0 2px 12px rgba(0,0,0,.06)',
+      style={{ background:'#FFFDF9', borderRadius:'20px', padding:'20px',
+        border:'1.5px solid #D9C8AE', boxShadow:'0 10px 26px -6px rgba(138, 92, 36, 0.1)',
         transition:'transform 0.22s ease, box-shadow 0.22s ease' }}>
       <div style={{ display:'flex', alignItems:'center', gap:'10px', marginBottom:'12px' }}>
         <div style={{ width:'40px', height:'40px', borderRadius:'50%', background:bg,
@@ -205,7 +205,7 @@ export default function About() {
   ];
 
   return (
-    <div style={{ background:'#FAF8F4', minHeight:'100vh', paddingBottom:'88px', fontFamily:"'Inter', 'Plus Jakarta Sans', sans-serif" }}>
+    <div style={{ background:'#EFE7D8', minHeight:'100vh', paddingBottom:'88px', fontFamily:"'Inter', 'Plus Jakarta Sans', sans-serif" }}>
       <SEO
         title="About Us | Asmalabel - Premium Tailoring Tools & Women's Fashion"
         description="Learn about Asmalabel, Nellore's trusted online store for professional tailoring tools, sewing supplies, textiles, and women's fashion."
@@ -224,28 +224,28 @@ export default function About() {
         }}
       />
 
-      {/* HERO — Warm Ivory & Gold Atelier */}
-      <div style={{ background:'linear-gradient(165deg, #FAF8F4 0%, #F4EFE6 55%, #ECE4D5 100%)',
+      {/* HERO — Rich Warm Gold Ivory Atelier */}
+      <div style={{ background:'linear-gradient(165deg, #F3ECE0 0%, #EAE0CD 55%, #DFD0B4 100%)',
         position:'relative', overflow:'hidden', padding:'56px 20px 64px',
-        borderBottom:'1px solid rgba(184, 131, 70, 0.18)' }}>
+        borderBottom:'1px solid rgba(154, 107, 50, 0.25)' }}>
         <div
           style={{ position:'absolute', width:'460px', height:'460px', borderRadius:'50%',
-            background:'radial-gradient(circle, rgba(184, 131, 70, 0.16) 0%, transparent 70%)',
+            background:'radial-gradient(circle, rgba(184, 131, 70, 0.22) 0%, transparent 70%)',
             top:'-150px', right:'-100px', pointerEvents:'none' }} />
         <div style={CW}>
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
             <div style={{ marginBottom:'14px' }}>
-              <Badge color='#9A6B32' bg='rgba(184, 131, 70, 0.13)' icon={Users}>
+              <Badge color='#8A5C24' bg='rgba(154, 107, 50, 0.16)' icon={Users}>
                 Trusted by 2,400+ Customers
               </Badge>
             </div>
             <h1
               style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontSize:'clamp(32px,5vw,56px)', fontWeight:700, color:'#1E293B',
                 letterSpacing:'-0.02em', lineHeight:1.08, marginBottom:'14px', maxWidth:'700px' }}>
-              About <span style={{ color:'#9A6B32' }}>Asmalabel</span>
+              About <span style={{ color:'#8A5C24' }}>Asmalabel</span>
             </h1>
             <p
-              style={{ fontSize:'clamp(15px,1.8vw,18px)', color:'#475569',
+              style={{ fontSize:'clamp(15px,1.8vw,18px)', color:'#473B2B',
                 maxWidth:'540px', lineHeight:1.65, marginBottom:'32px' }}>
               Premium tailoring tools and curated women's fashion delivered across India.
             </p>
@@ -259,14 +259,14 @@ export default function About() {
                 <div key={label}
                   style={{ display:'flex', alignItems:'center', gap:'10px', flexShrink:0 }}>
                   <div style={{ width:'40px', height:'40px', borderRadius:'12px',
-                    background:'#FFFFFF', border:'1px solid rgba(214, 202, 184, 0.85)',
-                    boxShadow:'0 4px 12px rgba(30, 41, 59, 0.05)',
+                    background:'#FFFDF9', border:'1.5px solid #D9C8AE',
+                    boxShadow:'0 4px 12px rgba(138, 92, 36, 0.09)',
                     display:'flex', alignItems:'center', justifyContent:'center' }}>
-                    <Icon size={16} strokeWidth={1.9} color='#9A6B32' />
+                    <Icon size={16} strokeWidth={1.9} color='#8A5C24' />
                   </div>
                   <div>
                     <p style={{ fontSize:'16px', fontWeight:800, color:'#1E293B', lineHeight:1.1, margin:0 }}>{stat}</p>
-                    <p style={{ fontSize:'11px', color:'#64748B', marginTop:'2px', margin:0 }}>{label}</p>
+                    <p style={{ fontSize:'11px', color:'#5C4B37', marginTop:'2px', margin:0 }}>{label}</p>
                   </div>
                 </div>
               ))}
@@ -276,16 +276,16 @@ export default function About() {
       </div>
 
       {/* CONNECT WITH US - Social Media Section */}
-      <div style={{ padding:'72px 20px 80px', background:'linear-gradient(180deg, #FAF8F4 0%, #FFFFFF 100%)' }}>
+      <div style={{ padding:'72px 20px 80px', background:'linear-gradient(180deg, #EFE7D8 0%, #FAF6EE 100%)' }}>
         <div style={CW}>
           <R><div style={{ marginBottom:'48px', textAlign:'center', maxWidth:'640px', margin:'0 auto 48px' }}>
-            <Label c='#9A6B32'>Connect With Us</Label>
+            <Label c='#8A5C24'>Connect With Us</Label>
             <h2 style={{ fontSize:'clamp(26px,4vw,38px)', fontWeight:700, color:'#1E293B',
               fontFamily: "'Source Serif 4', Georgia, serif",
               letterSpacing:'-0.02em', lineHeight:1.15, marginBottom:'12px' }}>
               Our Social Media
             </h2>
-            <p style={{ fontSize:'15px', color:'#475569', lineHeight:1.65 }}>
+            <p style={{ fontSize:'15px', color:'#5C4B37', lineHeight:1.65 }}>
               Follow us for daily inspiration, tailoring tutorials, and exclusive new collection updates.
             </p>
           </div></R>
@@ -408,11 +408,11 @@ export default function About() {
                 rel="noopener noreferrer"
                 className="social-card sh-hover-lift"
                 style={{
-                  background: '#FFFFFF',
+                  background: '#FFFDF9',
                   borderRadius: '22px',
                   padding: '24px',
-                  border: `1.5px solid ${s.borderColor}`,
-                  boxShadow: '0 4px 20px rgba(15, 23, 42, 0.03)',
+                  border: '1.5px solid #D9C8AE',
+                  boxShadow: '0 10px 26px -6px rgba(138, 92, 36, 0.1)',
                   position: 'relative',
                   overflow: 'hidden',
                   textDecoration: 'none',
@@ -470,13 +470,13 @@ export default function About() {
       </div>
 
       {/* TRUST STRIP moved down - keeping original position */}
-      <div style={{ background:'#FFFFFF', borderTop:'1px solid #EFEAE0', borderBottom:'1px solid #EFEAE0' }}>
+      <div style={{ background:'#FAF6EE', borderTop:'1px solid #DFCEB4', borderBottom:'1px solid #DFCEB4' }}>
         <div style={CW}>
           <div className="sh-scroll-hide" style={{ display:'flex', overflowX:'auto', gap:'12px', padding:'12px 4px' }}>
             {TRUST.map(({ icon:Icon, text }) => (
               <div key={text} style={{ display:'flex', alignItems:'center', gap:'6px',
-                padding:'8px 14px', borderRadius:'9999px', background:'#FAF8F4', border:'1px solid #E8E0D2', flexShrink:0 }}>
-                <Icon size={14} strokeWidth={2} color='#9A6B32' />
+                padding:'8px 14px', borderRadius:'9999px', background:'#EFE6D5', border:'1px solid #D9C8AE', flexShrink:0 }}>
+                <Icon size={14} strokeWidth={2} color='#8A5C24' />
                 <span style={{ fontSize:'12px', fontWeight:700, color:'#1E293B', whiteSpace:'nowrap' }}>{text}</span>
               </div>
             ))}
@@ -485,7 +485,7 @@ export default function About() {
       </div>
 
       {/* OUR STORY */}
-      <div style={{ padding:'56px 20px', background:'#FFFFFF' }}>
+      <div style={{ padding:'56px 20px', background:'#FAF6EE' }}>
         <div style={CW}>
           <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',
             gap:'40px', alignItems:'center' }}>
@@ -513,13 +513,13 @@ export default function About() {
               </div>
             </R>
             <R v={fr}>
-              <div style={{ background:'linear-gradient(145deg, #FAF8F4 0%, #F1EAE0 100%)',
-                border:'1px solid rgba(214, 202, 184, 0.85)',
-                boxShadow:'0 16px 40px -12px rgba(30, 41, 59, 0.08)',
+              <div style={{ background:'linear-gradient(145deg, #F3ECE0 0%, #E7DBC5 100%)',
+                border:'1.5px solid #D6C3A4',
+                boxShadow:'0 16px 40px -12px rgba(138, 92, 36, 0.14)',
                 borderRadius:'24px', padding:'28px 24px', position:'relative', overflow:'hidden' }}>
                 <div
                   style={{ position:'absolute', width:'220px', height:'220px', borderRadius:'50%',
-                    background:'radial-gradient(circle, rgba(184, 131, 70, 0.14) 0%, transparent 70%)',
+                    background:'radial-gradient(circle, rgba(184, 131, 70, 0.2) 0%, transparent 70%)',
                     top:'-50px', right:'-50px', pointerEvents:'none' }} />
                 
                 {/* Horizontal scroll on mobile for feature items */}
@@ -531,14 +531,14 @@ export default function About() {
                   ].map(({ icon:Icon, title, desc }) => (
                     <div key={title} style={{ display:'flex', gap:'12px', marginBottom:'20px' }}>
                       <div style={{ width:'40px', height:'40px', borderRadius:'12px', flexShrink:0,
-                        background:'#FFFFFF', border:'1px solid rgba(214, 202, 184, 0.8)',
-                        boxShadow:'0 2px 8px rgba(30, 41, 59, 0.04)',
+                        background:'#FFFDF9', border:'1.5px solid #D9C8AE',
+                        boxShadow:'0 2px 8px rgba(138, 92, 36, 0.08)',
                         display:'flex', alignItems:'center', justifyContent:'center' }}>
-                        <Icon size={17} strokeWidth={1.8} color='#9A6B32' />
+                        <Icon size={17} strokeWidth={1.8} color='#8A5C24' />
                       </div>
                       <div>
                         <p style={{ fontSize:'14px', fontWeight:700, color:'#1E293B', marginBottom:'3px' }}>{title}</p>
-                        <p style={{ fontSize:'12.5px', color:'#475569', lineHeight:1.55 }}>{desc}</p>
+                        <p style={{ fontSize:'12.5px', color:'#5C4B37', lineHeight:1.55 }}>{desc}</p>
                       </div>
                     </div>
                   ))}
@@ -550,7 +550,7 @@ export default function About() {
       </div>
 
       {/* MISSION & VISION (Horizontal Carousel on Mobile) */}
-      <div style={{ padding:'56px 20px', background:'#FAF8F4' }}>
+      <div style={{ padding:'56px 20px', background:'#EFE7D8' }}>
         <div style={CW}>
           <R><div style={{ marginBottom:'32px' }}>
             <Label>What Drives Us</Label>
@@ -560,22 +560,22 @@ export default function About() {
           </div></R>
           <div className="about-horizontal-row sh-scroll-hide">
             {[
-              {icon:Target, label:'Our Mission', color:'#9A6B32', bg:'#FAF3E8',
+              {icon:Target, label:'Our Mission', color:'#8A5C24', bg:'#F3E7D2',
                title:'Empower Every Craftsman',
                text:'To provide every tailor and fashion lover in India with access to premium quality tools and clothing at affordable prices — delivered to their doorstep.'},
-              {icon:Sparkles, label:'Our Vision', color:'#1E293B', bg:'#F1F5F9',
+              {icon:Sparkles, label:'Our Vision', color:'#1E293B', bg:'#EFE6D5',
                title:"India's Most Trusted Fashion Hub",
                text:'To become the most trusted destination for tailoring tools and women\'s fashion in India, known for unmatched quality, transparency, and customer delight.'},
             ].map(item => (
               <div key={item.label}
                 className="about-card-item sh-hover-lift"
-                style={{ background:'#FFFFFF', borderRadius:'22px', padding:'24px',
-                  border:'1px solid #EAE2D6', boxShadow:'0 4px 16px rgba(30,41,59,.04)', flex:1,
+                style={{ background:'#FFFDF9', borderRadius:'22px', padding:'24px',
+                  border:'1.5px solid #D9C8AE', boxShadow:'0 10px 26px -6px rgba(138, 92, 36, 0.1)', flex:1,
                   transition:'transform 0.22s ease, box-shadow 0.22s ease' }}>
                 <Badge color={item.color} bg={item.bg} icon={item.icon}>{item.label}</Badge>
                 <h3 style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontSize:'20px', fontWeight:700, color:'#1E293B',
                   letterSpacing:'-0.01em', margin:'12px 0 8px' }}>{item.title}</h3>
-                <p style={{ fontSize:'13.5px', color:'#475569', lineHeight:1.65 }}>{item.text}</p>
+                <p style={{ fontSize:'13.5px', color:'#5C4B37', lineHeight:1.65 }}>{item.text}</p>
               </div>
             ))}
           </div>
@@ -583,7 +583,7 @@ export default function About() {
       </div>
 
       {/* WHY CHOOSE US (Horizontal Carousel on Mobile) */}
-      <div style={{ padding:'56px 20px', background:'#FFFFFF' }}>
+      <div style={{ padding:'56px 20px', background:'#FAF6EE' }}>
         <div style={CW}>
           <R><div style={{ marginBottom:'32px' }}>
             <Label>Why Asmalabel</Label>
@@ -598,7 +598,7 @@ export default function About() {
       </div>
 
       {/* COMPANY VALUES (Horizontal Carousel on Mobile) */}
-      <div style={{ padding:'56px 20px', background:'#FAF8F4' }}>
+      <div style={{ padding:'56px 20px', background:'#EFE7D8' }}>
         <div style={CW}>
           <R><div style={{ marginBottom:'32px' }}>
             <Label>What We Stand For</Label>
@@ -613,16 +613,16 @@ export default function About() {
       </div>
 
       {/* WHY NO COD */}
-      <div style={{ padding:'56px 20px', background:'#FFFFFF' }}>
+      <div style={{ padding:'56px 20px', background:'#FAF6EE' }}>
         <div style={CW}>
           <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))', gap:'32px', alignItems:'flex-start' }}>
             <R v={fl}>
-              <Badge color='#9A6B32' bg='#FAF3E8' icon={ShieldCheck}>UPI Only</Badge>
+              <Badge color='#8A5C24' bg='#F3E7D2' icon={ShieldCheck}>UPI Only</Badge>
               <h2 style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontSize:'clamp(22px,3vw,30px)', fontWeight:700, color:'#1E293B',
                 letterSpacing:'-0.02em', margin:'12px 0 10px' }}>
                 Why No Cash on Delivery?
               </h2>
-              <p style={{ fontSize:'13.5px', color:'#475569', lineHeight:1.65, marginBottom:'16px' }}>
+              <p style={{ fontSize:'13.5px', color:'#5C4B37', lineHeight:1.65, marginBottom:'16px' }}>
                 We are a small team focused on delivering quality products. To maintain service standards and keep prices low, we accept <strong style={{ color:'#1E293B' }}>UPI payments only</strong>.
               </p>
               <div style={{ display:'flex', flexDirection:'column', gap:'8px' }}>
@@ -633,19 +633,19 @@ export default function About() {
                   {icon:Truck,       text:'Same-day dispatch once payment is confirmed'},
                 ].map(({ icon:Icon, text }) => (
                   <div key={text} style={{ display:'flex', alignItems:'center', gap:'10px',
-                    padding:'10px 14px', background:'#FAFAFA', borderRadius:'12px', border:'1px solid #F0F0F0' }}>
-                    <Icon size={15} strokeWidth={2} color='#EA580C' style={{ flexShrink:0 }} />
-                    <span style={{ fontSize:'12px', color:'#333', fontWeight:600 }}>{text}</span>
+                    padding:'10px 14px', background:'#EFE7D8', borderRadius:'12px', border:'1px solid #D9C8AE' }}>
+                    <Icon size={15} strokeWidth={2} color='#8A5C24' style={{ flexShrink:0 }} />
+                    <span style={{ fontSize:'12px', color:'#1E293B', fontWeight:600 }}>{text}</span>
                   </div>
                 ))}
               </div>
             </R>
             <R v={fr}>
-              <div style={{ background:'#FFFBEB', borderRadius:'20px', padding:'24px',
-                border:'1px solid #FDE68A' }}>
-                <p style={{ fontSize:'13.5px', fontWeight:800, color:'#92400E', marginBottom:'10px',
+              <div style={{ background:'linear-gradient(135deg, #F5EBD8 0%, #EADAC0 100%)', borderRadius:'20px', padding:'24px',
+                border:'1.5px solid #D6BE99', boxShadow:'0 10px 26px -6px rgba(138, 92, 36, 0.12)' }}>
+                <p style={{ fontSize:'13.5px', fontWeight:800, color:'#5C4326', marginBottom:'10px',
                   display:'flex', alignItems:'center', gap:'6px' }}>
-                  <Zap size={15} color='#D97706' /> Accepted UPI Apps
+                  <Zap size={15} color='#8A5C24' /> Accepted UPI Apps
                 </p>
                 <div className="sh-scroll-hide" style={{ display:'flex', gap:'8px', overflowX:'auto', paddingBottom:'4px', marginBottom:'14px', alignItems:'center' }}>
                   {[
@@ -657,16 +657,16 @@ export default function About() {
                     <div key={name} style={{
                       display: 'inline-flex', alignItems: 'center', gap: '7px',
                       padding: '6px 12px', borderRadius: '10px',
-                      background: '#FFFFFF', border: '1px solid #FDE68A',
-                      boxShadow: '0 2px 6px rgba(180, 83, 9, 0.04)',
+                      background: '#FFFDF9', border: '1px solid #D6BE99',
+                      boxShadow: '0 2px 6px rgba(138, 92, 36, 0.06)',
                       flexShrink: 0
                     }}>
                       <Logo size={18} />
-                      <span style={{ fontSize: '12px', fontWeight: 800, color: '#92400E' }}>{name}</span>
+                      <span style={{ fontSize: '12px', fontWeight: 800, color: '#5C4326' }}>{name}</span>
                     </div>
                   ))}
                 </div>
-                <p style={{ fontSize:'12px', color:'#B45309', lineHeight:1.6 }}>
+                <p style={{ fontSize:'12px', color:'#6A5337', lineHeight:1.6, fontWeight:500 }}>
                   Payment takes under 30 seconds! Your order is confirmed immediately after payment.
                 </p>
               </div>
@@ -676,7 +676,7 @@ export default function About() {
       </div>
 
       {/* REVIEWS (Horizontal Carousel on Mobile) */}
-      <div style={{ padding:'56px 20px', background:'#FAF8F4' }}>
+      <div style={{ padding:'56px 20px', background:'#EFE7D8' }}>
         <div style={CW}>
           <R><div style={{ display:'flex', alignItems:'flex-end', justifyContent:'space-between',
             marginBottom:'32px', flexWrap:'wrap', gap:'12px' }}>
@@ -688,7 +688,7 @@ export default function About() {
               </h2>
               <div style={{ display:'flex', alignItems:'center', gap:'5px' }}>
                 {[...Array(5)].map((_,i) => <Star key={i} size={15} fill='#FFB800' color='#FFB800'/>)}
-                <span style={{ fontSize:'13px', fontWeight:700, color:'#475569', marginLeft:'4px' }}>
+                <span style={{ fontSize:'13px', fontWeight:700, color:'#5C4B37', marginLeft:'4px' }}>
                   4.9 / 5 · 200+ Reviews
                 </span>
               </div>
@@ -701,7 +701,7 @@ export default function About() {
       </div>
 
       {/* FAQ */}
-      <div style={{ padding:'56px 20px', background:'#FFFFFF' }}>
+      <div style={{ padding:'56px 20px', background:'#FAF6EE' }}>
         <div style={CW}>
           <R><div style={{ marginBottom:'32px' }}>
             <Label>Got Questions?</Label>
@@ -715,7 +715,7 @@ export default function About() {
       </div>
 
       {/* CONTACT */}
-      <div style={{ padding:'56px 20px', background:'#FAF8F4' }}>
+      <div style={{ padding:'56px 20px', background:'#EFE7D8' }}>
         <div style={CW}>
           <R><div style={{ marginBottom:'32px' }}>
             <Label>Get In Touch</Label>
@@ -727,26 +727,26 @@ export default function About() {
             <R v={fl}>
               <div style={{ display:'flex', flexDirection:'column', gap:'10px' }}>
                 {[
-                  {icon:Mail,    label:'Email',    value:'as.businezzz@gmail.com', href:'mailto:as.businezzz@gmail.com', ic:'#1E293B', ib:'#F1F5F9'},
-                  {icon:Phone,   label:'Phone',    value:'+91 70139 42909',         href:'tel:+917013942909',             ic:'#15803D', ib:'#F0FDF4'},
-                  {icon:MessageCircle,label:'WhatsApp',value:'Chat with us',        href:'https://wa.me/917013942909',    ic:'#15803D', ib:'#F0FDF4'},
-                  {icon:Clock,   label:'Hours',    value:'Sun–Sat: 8 AM to 12 PM',                       href:null,                            ic:'#9A6B32', ib:'#FAF3E8'},
+                  {icon:Mail,    label:'Email',    value:'as.businezzz@gmail.com', href:'mailto:as.businezzz@gmail.com', ic:'#1E293B', ib:'#EFE6D5'},
+                  {icon:Phone,   label:'Phone',    value:'+91 70139 42909',         href:'tel:+917013942909',             ic:'#15803D', ib:'#ECFDF5'},
+                  {icon:MessageCircle,label:'WhatsApp',value:'Chat with us',        href:'https://wa.me/917013942909',    ic:'#15803D', ib:'#ECFDF5'},
+                  {icon:Clock,   label:'Hours',    value:'Sun–Sat: 8 AM to 12 PM',                       href:null,                            ic:'#8A5C24', ib:'#F3E7D2'},
                 ].map(({ icon:Icon, label, value, href, ic, ib }) => (
                   <a key={label} href={href || undefined}
                     target={href?.startsWith('http') ? '_blank' : undefined}
                     rel="noopener noreferrer"
                     style={{ display:'flex', alignItems:'center', gap:'14px', padding:'14px 16px',
-                      background:'#FFFFFF', borderRadius:'14px', textDecoration:'none',
-                      border:'1px solid #EAE2D6', boxShadow:'0 2px 10px rgba(30,41,59,.04)',
+                      background:'#FFFDF9', borderRadius:'14px', textDecoration:'none',
+                      border:'1.5px solid #D9C8AE', boxShadow:'0 6px 16px rgba(138, 92, 36, 0.08)',
                       transition:'box-shadow .2s, transform .2s', cursor: href ? 'pointer' : 'default' }}
-                    onMouseEnter={e => { if(href){ e.currentTarget.style.transform='translateY(-2px)'; e.currentTarget.style.boxShadow='0 8px 24px rgba(30,41,59,.08)'; }}}
-                    onMouseLeave={e => { e.currentTarget.style.transform='translateY(0)'; e.currentTarget.style.boxShadow='0 2px 10px rgba(30,41,59,.04)'; }}>
+                    onMouseEnter={e => { if(href){ e.currentTarget.style.transform='translateY(-2px)'; e.currentTarget.style.boxShadow='0 10px 26px rgba(138, 92, 36, 0.14)'; }}}
+                    onMouseLeave={e => { e.currentTarget.style.transform='translateY(0)'; e.currentTarget.style.boxShadow='0 6px 16px rgba(138, 92, 36, 0.08)'; }}>
                     <div style={{ width:'40px', height:'40px', borderRadius:'12px', background:ib,
                       display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
                       <Icon size={18} strokeWidth={1.8} color={ic} />
                     </div>
                     <div>
-                      <p style={{ fontSize:'10px', fontWeight:700, color:'#64748B',
+                      <p style={{ fontSize:'10px', fontWeight:700, color:'#786348',
                         textTransform:'uppercase', letterSpacing:'.5px', marginBottom:'2px' }}>{label}</p>
                       <p style={{ fontSize:'13.5px', fontWeight:700, color:'#1E293B' }}>{value}</p>
                     </div>

@@ -1017,7 +1017,7 @@ export default function Home() {
                 overflow: 'hidden'
               }}
             >
-              {/* Full-height integrated studio photo anchored inside max-width stage with exact edge color match & 4-side feathering */}
+              {/* Full-height integrated studio photo anchored flush to right corner with zero right gap */}
               <div style={{
                 position: 'absolute',
                 top: 0,
@@ -1025,35 +1025,27 @@ export default function Home() {
                 right: 0,
                 bottom: '48px',
                 zIndex: 0,
+                display: 'flex',
+                justifyContent: 'flex-end',
+                alignItems: 'stretch',
                 pointerEvents: 'none',
                 userSelect: 'none'
               }}>
-                <div style={{
-                  maxWidth: '1320px',
-                  width: '100%',
-                  height: '100%',
-                  margin: '0 auto',
-                  display: 'flex',
-                  justifyContent: 'flex-end',
-                  alignItems: 'center',
-                  position: 'relative'
-                }}>
-                  <img
-                    src="/images/tailoring_hero_atelier.jpg"
-                    alt={c.illustrationAlt}
-                    style={{
-                      height: '100%',
-                      width: 'auto',
-                      maxWidth: '100%',
-                      objectFit: 'contain',
-                      objectPosition: 'right center',
-                      display: 'block',
-                      WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, #000 18%, #000 95%, transparent 100%)',
-                      maskImage: 'linear-gradient(90deg, transparent 0%, #000 18%, #000 95%, transparent 100%)'
-                    }}
-                    onError={e => { e.target.src = '/images/tailoring_hero_ivory.jpg'; }}
-                  />
-                </div>
+                <img
+                  src="/images/tailoring_hero_atelier.jpg"
+                  alt={c.illustrationAlt}
+                  style={{
+                    height: '100%',
+                    width: 'auto',
+                    maxWidth: 'none',
+                    objectFit: 'contain',
+                    objectPosition: 'right center',
+                    display: 'block',
+                    WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, #000 28%, #000 100%)',
+                    maskImage: 'linear-gradient(90deg, transparent 0%, #000 28%, #000 100%)'
+                  }}
+                  onError={e => { e.target.src = '/images/tailoring_hero_ivory.jpg'; }}
+                />
                 {/* Soft top feather blending seamlessly into header switcher bottom (#F4F2ED) */}
                 <div style={{
                   position: 'absolute', top: 0, left: 0, right: 0, height: '42px',
