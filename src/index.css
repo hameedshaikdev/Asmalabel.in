@@ -366,7 +366,7 @@ div[style*="overflow"]::-webkit-scrollbar {
 /* ── Category Switcher ── */
 .sh-switcher-wrap {
   width: 100% !important;
-  padding: 16px 0 0;
+  padding: 8px 0 !important;
   transition: background .4s var(--ease);
   overflow: visible !important;
 }
@@ -376,16 +376,16 @@ div[style*="overflow"]::-webkit-scrollbar {
   align-items: center !important;
   width: 100% !important;
   margin: 0 auto !important;
-  padding-bottom: 24px !important;
+  padding-bottom: 0 !important;
   overflow: visible !important;
 }
 @media (max-width: 640px) {
   .sh-switcher-wrap {
-    padding: 10px 0 0 !important;
+    padding: 8px 0 !important;
   }
   .sh-switcher-container {
-    padding-bottom: 20px !important;
-    margin-bottom: 12px !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
     padding-left: 0 !important;
     padding-right: 0 !important;
     justify-content: center !important;

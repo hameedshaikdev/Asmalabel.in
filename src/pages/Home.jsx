@@ -26,7 +26,7 @@ const CONTENT = {
     title: 'Master Your', titleAccent: 'Craft.',
     titleLine2: 'Professional Tailoring Tools',
     sub: 'Premium tools engineered for craftsmen who demand the best. Every stitch, perfected.',
-    grad: 'linear-gradient(180deg, #EDE3D4 0%, #FAF7F2 26%, #F5EFE6 100%)',
+    grad: 'linear-gradient(180deg, #F4F2ED 0%, #FAF7F2 26%, #F5EFE6 100%)',
     accentColor: '#B88346',
     illustration: '/images/tailoring_hero_ivory.jpg',
     illustrationAlt: 'Luxury professional tailoring tools atelier',

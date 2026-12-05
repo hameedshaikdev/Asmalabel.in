@@ -8,7 +8,7 @@ import { WhatsAppIcon } from '../common/UpiIcons';
 import { SewingMachineIcon, FrockIcon, ChainedLock3D } from '../common/CategoryIcons';
 import ComingSoonModal from '../common/ComingSoonModal';
 
-const TAILORING_BG = '#EDE3D4';
+const TAILORING_BG = 'linear-gradient(180deg, #FAF8F4 0%, #F4F2ED 100%)';
 const FASHION_BG   = 'linear-gradient(180deg,#B8D4F0 0%,#DCEEFF 100%)';
 
 const CATS = [
@@ -358,7 +358,7 @@ export default function Header() {
               display: 'flex',
               justifyContent: 'center',
               alignItems: 'center',
-              paddingBottom: '14px',
+              padding: '8px 0',
               marginBottom: 0,
             }}>
             <div className="sh-switcher-container" style={{
@@ -368,6 +368,7 @@ export default function Header() {
               width: '100%',
               maxWidth: '480px',
               margin: '0 auto',
+              paddingBottom: 0,
             }}>
               <SwitcherPills
                 activeCategory={activeCategory}
