@@ -994,13 +994,161 @@ export default function Home() {
       />
 
       {/* ══ HERO ═════════════════════════════════════════════════ */}
-      <div className="hero-container-wrap hero-compact" style={{ background:c.grad, position:'relative', overflow:'hidden',
+      <div className="hero-container-wrap hero-compact" style={{
+        background: isDark ? c.grad : 'linear-gradient(180deg, #F4F2ED 0%, #F1EDE5 52%, #EDE7DC 100%)',
+        position:'relative', overflow:'hidden',
         display:'flex', flexDirection:'column', justifyContent:'center', transition:'background .6s ease',
         marginTop: '-1px', borderTop: 'none' }}>
 
-        {/* ── Tailoring: 100% full-bleed hero image (desktop) ── */}
+        {/* ── Tailoring: Desktop Atelier Framed Showcase Card (min-width: 769px only; mobile untouched) ── */}
         {!isDark && (
-          <div className="sh-desktop-bg" style={{position:'absolute',inset:0,zIndex:0,overflow:'hidden',pointerEvents:'none'}}>
+          <div className="tailoring-desktop-hero-outer" style={{
+            width: '100%', maxWidth: '1248px', margin: '0 auto',
+            padding: '18px 24px 76px', position: 'relative', zIndex: 1
+          }}>
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              style={{
+                position: 'relative',
+                minHeight: '452px',
+                borderRadius: '28px',
+                background: 'linear-gradient(135deg, #FAF8F4 0%, #F5F1E8 100%)',
+                border: '1px solid rgba(214, 202, 184, 0.72)',
+                boxShadow: '0 24px 56px -14px rgba(30, 41, 59, 0.10), 0 4px 16px rgba(184, 131, 70, 0.06)',
+                overflow: 'hidden',
+                display: 'flex',
+                alignItems: 'center'
+              }}
+            >
+              {/* Right side hero photography with seamless ivory feather blend */}
+              <div style={{
+                position: 'absolute', top: 0, right: 0, bottom: 0, width: '66%',
+                pointerEvents: 'none', userSelect: 'none', zIndex: 0
+              }}>
+                <img
+                  src={c.illustration}
+                  alt={c.illustrationAlt}
+                  style={{
+                    width: '100%', height: '100%',
+                    objectFit: 'cover', objectPosition: 'right center',
+                    display: 'block'
+                  }}
+                  onError={e => { e.target.src = '/images/tailoring_hero_ivory.jpg'; }}
+                />
+                <div style={{
+                  position: 'absolute', inset: 0,
+                  background: 'linear-gradient(90deg, #FAF8F4 0%, rgba(250, 248, 244, 0.94) 16%, rgba(248, 245, 238, 0.55) 36%, rgba(248, 245, 238, 0) 60%)'
+                }} />
+              </div>
+
+              {/* Left Atelier Typography & Action Row */}
+              <div style={{
+                position: 'relative', zIndex: 2,
+                padding: '50px 58px', maxWidth: '610px', width: '100%'
+              }}>
+                <p style={{
+                  fontFamily: "'Plus Jakarta Sans', sans-serif",
+                  fontSize: '12.5px', fontWeight: 700,
+                  letterSpacing: '2.6px', textTransform: 'uppercase',
+                  color: '#9A6B32', margin: '0 0 16px'
+                }}>
+                  PROFESSIONAL TAILORING ATELIER
+                </p>
+
+                <h1 style={{
+                  fontFamily: "'Playfair Display', Georgia, serif",
+                  fontSize: 'clamp(50px, 4.6vw, 66px)', fontWeight: 700,
+                  lineHeight: 1.04, letterSpacing: '-0.02em',
+                  color: '#1E293B', margin: '0 0 14px'
+                }}>
+                  Master<br />Your Craft.
+                </h1>
+
+                <p style={{
+                  fontFamily: "'Plus Jakarta Sans', sans-serif",
+                  fontSize: 'clamp(19px, 1.8vw, 24px)', fontWeight: 500,
+                  lineHeight: 1.35, color: '#334155', margin: '0 0 32px'
+                }}>
+                  Professional Tailoring Tools
+                </p>
+
+                <div style={{
+                  display: 'flex', alignItems: 'center',
+                  gap: '14px', flexWrap: 'wrap'
+                }}>
+                  <button
+                    type="button"
+                    onClick={() => scrollTo(productsRef)}
+                    className="tailoring-desktop-cta"
+                    style={{
+                      borderRadius: '9999px',
+                      padding: '15px 38px',
+                      background: 'linear-gradient(135deg, #1E293B 0%, #0F172A 100%)',
+                      color: '#FAF7F2',
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      fontSize: '16px', fontWeight: 700,
+                      letterSpacing: '0.2px',
+                      border: '1px solid rgba(184, 131, 70, 0.38)',
+                      boxShadow: '0 12px 26px rgba(15, 23, 42, 0.22)',
+                      cursor: 'pointer',
+                      whiteSpace: 'nowrap',
+                      transition: 'transform 0.2s ease, box-shadow 0.2s ease'
+                    }}
+                  >
+                    Shop Now
+                  </button>
+
+                  {[
+                    ['Precision', 'Forged Steel'],
+                    ['Master Tailor', 'Approved']
+                  ].map(([line1, line2]) => (
+                    <button
+                      key={line1}
+                      type="button"
+                      onClick={() => scrollTo(filterRef)}
+                      className="tailoring-desktop-pill-card"
+                      style={{
+                        borderRadius: '14px',
+                        padding: '10px 18px',
+                        background: 'rgba(255, 255, 255, 0.88)',
+                        backdropFilter: 'blur(10px)',
+                        WebkitBackdropFilter: 'blur(10px)',
+                        border: '1px solid rgba(221, 210, 193, 0.92)',
+                        boxShadow: '0 4px 14px rgba(30, 41, 59, 0.05)',
+                        textAlign: 'left',
+                        cursor: 'pointer',
+                        transition: 'transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease'
+                      }}
+                    >
+                      <span style={{
+                        display: 'block',
+                        fontFamily: "'Plus Jakarta Sans', sans-serif",
+                        fontSize: '13.5px', fontWeight: 700,
+                        lineHeight: 1.25, color: '#1E293B'
+                      }}>
+                        {line1}
+                      </span>
+                      <span style={{
+                        display: 'block',
+                        fontFamily: "'Plus Jakarta Sans', sans-serif",
+                        fontSize: '13px', fontWeight: 600,
+                        lineHeight: 1.25, color: '#334155'
+                      }}>
+                        {line2}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+
+        {/* ── Tailoring: subtle texture backdrop (mobile only, preserved unchanged) ── */}
+        {!isDark && (
+          <div className="sh-desktop-bg tailoring-mobile-hero-wrap" style={{position:'absolute',inset:0,zIndex:0,overflow:'hidden',pointerEvents:'none'}}>
             <img src={c.illustration} alt={c.illustrationAlt}
               style={{width:'100%',height:'100%',objectFit:'cover',
                 objectPosition:'right center',display:'block',userSelect:'none',
@@ -1010,7 +1158,7 @@ export default function Home() {
           </div>
         )}
 
-        <div className="sh-container hero-inner-wrap" style={{paddingTop:'28px',paddingBottom:'30px',position:'relative',zIndex:1}}>
+        <div className={`sh-container hero-inner-wrap${!isDark ? ' tailoring-mobile-hero-wrap' : ''}`} style={{paddingTop:'28px',paddingBottom:'30px',position:'relative',zIndex:1}}>
           <div className="hero-combined-wrapper" style={{position:'relative',width:'100%',display:'flex',flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:'32px',maxWidth:'100%'}}>
 
             {/* LEFT — Hero Text Content */}
@@ -1490,17 +1638,19 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Scroll hint (Desktop only so it never overlaps mobile card) */}
-        <motion.div className="sh-desktop-only" animate={{y:[0,7,0]}} transition={{duration:2,repeat:Infinity}}
-          onClick={() => scrollTo(filterRef)}
-          style={{position:'absolute',bottom:'64px',left:'50%',transform:'translateX(-50%)',
-            cursor:'pointer',zIndex:1,opacity:0.65,
-            display:'flex',flexDirection:'column',alignItems:'center',gap:'3px'}}>
-          <span style={{fontSize:'9px',fontWeight:700,letterSpacing:'1.5px',
-            textTransform:'uppercase',
-            color: isDark ? 'rgba(255,255,255,.5)' : '#9A6B32'}}>scroll</span>
-          <ChevronDown size={18} strokeWidth={2} color={isDark ? 'rgba(255,255,255,.5)' : '#9A6B32'}/>
-        </motion.div>
+        {/* Scroll hint (Women's Fashion desktop only so Tailoring Atelier card stays uncluttered & mobile untouched) */}
+        {isDark && (
+          <motion.div className="sh-desktop-only" animate={{y:[0,7,0]}} transition={{duration:2,repeat:Infinity}}
+            onClick={() => scrollTo(filterRef)}
+            style={{position:'absolute',bottom:'64px',left:'50%',transform:'translateX(-50%)',
+              cursor:'pointer',zIndex:1,opacity:0.65,
+              display:'flex',flexDirection:'column',alignItems:'center',gap:'3px'}}>
+            <span style={{fontSize:'9px',fontWeight:700,letterSpacing:'1.5px',
+              textTransform:'uppercase',
+              color: 'rgba(255,255,255,.5)'}}>scroll</span>
+            <ChevronDown size={18} strokeWidth={2} color="rgba(255,255,255,.5)"/>
+          </motion.div>
+        )}
       </div>
 
       {/* ══ ABANDONED CART RECOVERY BANNER ═════════════════════════════════════════ */}
@@ -2158,7 +2308,22 @@ export default function Home() {
           .hero-grid { grid-template-columns: 1fr !important; gap: 0 !important; }
           .hero-illustration { display: none !important; }
         }
-        @media (min-width: 769px) { .hero-illustration { display: flex !important; } }
+        /* Desktop-only Atelier hero card for Tailoring; keeps Mobile hero untouched */
+        .tailoring-desktop-hero-outer { display: none; }
+        @media (min-width: 769px) {
+          .hero-illustration { display: flex !important; }
+          .tailoring-desktop-hero-outer { display: block !important; }
+          .tailoring-mobile-hero-wrap { display: none !important; }
+          .tailoring-desktop-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 32px rgba(15, 23, 42, 0.28) !important;
+          }
+          .tailoring-desktop-pill-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(184, 131, 70, 0.52) !important;
+            box-shadow: 0 8px 20px rgba(30, 41, 59, 0.08) !important;
+          }
+        }
 
         /* Desktop collage uniform scaling */
         @media (min-width: 769px) and (max-width: 1199px) {
