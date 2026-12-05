@@ -351,7 +351,7 @@ export default function Header() {
 
         {/* ── Category Switcher (home only) ── */}
         {isHome && (
-          <div className={`sh-switcher-wrap${activeCategory === 'tailoring' ? ' sh-switcher-tailoring' : ''}`}
+          <div className="sh-switcher-wrap"
             style={{
               background: activeCategory === 'tailoring' ? TAILORING_BG : FASHION_BG,
               width: '100%',
@@ -618,11 +618,6 @@ export default function Header() {
         @media(min-width: 768px) {
           .sh-mobile-only  { display: none !important; }
           .sh-desktop-only { display: flex !important; }
-        }
-        @media(min-width: 769px) {
-          .sh-switcher-tailoring {
-            background: linear-gradient(180deg, #F3F8F4 0%, #EDF5EF 100%) !important;
-          }
         }
 
         /* ── Mobile header — single row: logo | search | menu ── */
