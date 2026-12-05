@@ -32,18 +32,98 @@ export function AppProvider({ children }) {
 
   const closeToast = () => setToast(prev => ({ ...prev, visible: false }));
 
-  // Load cart + wishlist from localStorage
+  // Load cart + wishlist from localStorage & detect abandoned cart
+  const [showAbandonedRecovery, setShowAbandonedRecovery] = useState(false);
+
+  const getCartSessionKey = () => {
+    try {
+      let key = localStorage.getItem('asma_cart_session_key');
+      if (!key) {
+        key = `cart_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+        localStorage.setItem('asma_cart_session_key', key);
+      }
+      return key;
+    } catch { return `cart_${Date.now()}`; }
+  };
+
   useEffect(() => {
     try {
       const c = localStorage.getItem('cart');
       const w = localStorage.getItem('wishlist');
-      if (c) setCart(JSON.parse(c));
+      const updatedAt = Number(localStorage.getItem('cart_updated_at') || 0);
+      const dismissed = sessionStorage.getItem('asma_abandoned_dismissed') === 'true';
+      if (c) {
+        const parsedCart = JSON.parse(c);
+        setCart(parsedCart);
+        // Trigger recovery prompt if user returns with items left idle >= 10 mins (or previous session)
+        if (Array.isArray(parsedCart) && parsedCart.length > 0 && !dismissed) {
+          const idleMs = Date.now() - updatedAt;
+          if (!updatedAt || idleMs > 10 * 60 * 1000) {
+            setShowAbandonedRecovery(true);
+          }
+        }
+      }
       if (w) setWishlist(JSON.parse(w));
     } catch { /* ignore */ }
   }, []);
 
-  useEffect(() => { localStorage.setItem('cart',     JSON.stringify(cart));    }, [cart]);
+  useEffect(() => {
+    try {
+      localStorage.setItem('cart', JSON.stringify(cart));
+      if (cart.length > 0) {
+        localStorage.setItem('cart_updated_at', String(Date.now()));
+      } else {
+        localStorage.removeItem('cart_updated_at');
+        setShowAbandonedRecovery(false);
+      }
+    } catch { /* ignore */ }
+  }, [cart]);
   useEffect(() => { localStorage.setItem('wishlist', JSON.stringify(wishlist)); }, [wishlist]);
+
+  // Sync abandoned cart to Supabase when logged-in user has items in cart
+  useEffect(() => {
+    if (!user || cart.length === 0) return;
+    const timer = setTimeout(async () => {
+      try {
+        const total = cart.reduce((t, i) => t + Number(i.price || 0) * Number(i.quantity || 1), 0);
+        await supabase.from('abandoned_carts').upsert({
+          session_key: getCartSessionKey(),
+          user_id: user.id,
+          customer_name: user.user_metadata?.full_name || null,
+          customer_email: user.email || null,
+          customer_phone: user.user_metadata?.phone || null,
+          items: cart.map(i => ({ id: i.product_id || i.id, name: i.name, quantity: i.quantity || 1, price: i.price })),
+          cart_total: total,
+          recovered: false,
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'session_key' });
+      } catch { /* table optional until migration runs */ }
+    }, 2500);
+    return () => clearTimeout(timer);
+  }, [cart, user]);
+
+  const dismissAbandonedRecovery = () => {
+    setShowAbandonedRecovery(false);
+    try { sessionStorage.setItem('asma_abandoned_dismissed', 'true'); } catch {}
+  };
+
+  const syncAbandonedCartContact = async ({ name, email, phone }) => {
+    if (cart.length === 0) return;
+    try {
+      const total = cart.reduce((t, i) => t + Number(i.price || 0) * Number(i.quantity || 1), 0);
+      await supabase.from('abandoned_carts').upsert({
+        session_key: getCartSessionKey(),
+        user_id: user?.id || null,
+        customer_name: name || user?.user_metadata?.full_name || null,
+        customer_email: email || user?.email || null,
+        customer_phone: phone || null,
+        items: cart.map(i => ({ id: i.product_id || i.id, name: i.name, quantity: i.quantity || 1, price: i.price })),
+        cart_total: total,
+        recovered: false,
+        updated_at: new Date().toISOString()
+      }, { onConflict: 'session_key' });
+    } catch { /* silent */ }
+  };
 
   // Auth — handles page refresh, Google OAuth redirect, normal login
   useEffect(() => {
@@ -144,7 +224,16 @@ export function AppProvider({ children }) {
   };
 
   const removeFromCart     = (id) => setCart(prev => prev.filter(i => i.id !== id));
-  const clearCart          = ()   => setCart([]);
+  const clearCart          = ()   => {
+    setCart([]);
+    setShowAbandonedRecovery(false);
+    try {
+      const key = localStorage.getItem('asma_cart_session_key');
+      if (key) {
+        supabase.from('abandoned_carts').update({ recovered: true, updated_at: new Date().toISOString() }).eq('session_key', key).then(() => {}).catch(() => {});
+      }
+    } catch {}
+  };
   const updateCartQuantity = (id, qty) => {
     if (qty <= 0) { removeFromCart(id); return; }
     setCart(prev => prev.map(i => i.id === id ? { ...i, quantity: qty } : i));
@@ -402,6 +491,7 @@ export function AppProvider({ children }) {
     activeCategory, setActiveCategory,
     isWomenSectionLocked, setWomenSectionLocked,
     cart, addToCart, removeFromCart, updateCartQuantity, clearCart, getCartTotal, getCartCount,
+    showAbandonedRecovery, dismissAbandonedRecovery, syncAbandonedCartContact,
     MIN_ORDER_VALUE, SHIPPING_FEE, isMinOrderMet, getMinOrderDeficit,
     wishlist, addToWishlist, removeFromWishlist, isInWishlist,
     user, setUser, loading,

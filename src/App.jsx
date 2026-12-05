@@ -54,6 +54,8 @@ const About          = lazyRetry(() => import('./pages/About'));
 const ResetPassword  = lazyRetry(() => import('./pages/ResetPassword'));
 const AuthCallback   = lazyRetry(() => import('./pages/AuthCallback'));
 const OrderStatus    = lazyRetry(() => import('./pages/OrderStatus'));
+const TrackOrder     = lazyRetry(() => import('./pages/TrackOrder'));
+const Policies       = lazyRetry(() => import('./pages/Policies'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -129,6 +131,11 @@ function AppInner() {
             <Route path="/reset-password"   element={<ResetPassword />} />
             <Route path="/auth/callback"    element={<AuthCallback />} />
             <Route path="/order-status/:id" element={<OrderStatus />} />
+            <Route path="/track"            element={<TrackOrder />} />
+            <Route path="/privacy-policy"   element={<Policies type="privacy" />} />
+            <Route path="/refund-policy"    element={<Policies type="refund" />} />
+            <Route path="/shipping-policy"  element={<Policies type="shipping" />} />
+            <Route path="/terms"            element={<Policies type="terms" />} />
           </Routes>
         </Suspense>
       </main>

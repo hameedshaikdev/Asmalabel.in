@@ -11,6 +11,11 @@ async function generateSitemap() {
   const staticUrls = [
     { loc: `${BASE_URL}/`, priority: '1.0', changefreq: 'daily' },
     { loc: `${BASE_URL}/about`, priority: '0.8', changefreq: 'monthly' },
+    { loc: `${BASE_URL}/track`, priority: '0.7', changefreq: 'monthly' },
+    { loc: `${BASE_URL}/shipping-policy`, priority: '0.6', changefreq: 'monthly' },
+    { loc: `${BASE_URL}/refund-policy`, priority: '0.6', changefreq: 'monthly' },
+    { loc: `${BASE_URL}/privacy-policy`, priority: '0.5', changefreq: 'yearly' },
+    { loc: `${BASE_URL}/terms`, priority: '0.5', changefreq: 'yearly' },
   ];
 
   let productUrls = [];

@@ -132,7 +132,7 @@ import {
 /* ─── Main Component ────────────────────────────────────────── */
 export default function Checkout() {
   const navigate = useNavigate();
-  const { cart, getCartTotal, user, clearCart, loading: authLoading, addToCart, addToWishlist, removeFromWishlist, isInWishlist } = useApp();
+  const { cart, getCartTotal, user, clearCart, loading: authLoading, addToCart, addToWishlist, removeFromWishlist, isInWishlist, syncAbandonedCartContact } = useApp();
 
   const [step,          setStep]          = useState(1);
   const [saving,        setSaving]        = useState(false);
@@ -391,37 +391,69 @@ export default function Checkout() {
         }
       }
 
-      const { data, error } = await supabase.from('orders').insert([{
-        user_id:        user.id,
-        total_amount:   total,
-        payment_status: 'pending',
-        status:         'pending_payment',
-        shipping_address: {
-          fullName:   form.fullName, phone:      form.phone,
-          email:      form.email,   houseNo:    form.houseNo,
-          streetArea: form.streetArea, landmark: form.landmark,
-          city:       form.city,    state:      form.state,
-          pincode:    form.pincode, fullAddress,
-          coupon:     appliedCoupon ? appliedCoupon.code : null,
-          discount_amount: couponDiscount,
-          address_tag: addressTag || 'Home',
-        },
-        items: cart.map(i => ({
-          product_id:  i.product_id || i.id,
-          variant_id:  i.variant_id || null,
-          size:        i.size || null,
-          color:       i.color || null,
-          color_value: i.color_value || null,
-          sku:         i.sku || null,
-          name:        String(i.name || 'Item').slice(0, 200),
-          quantity:    Math.max(1, Math.floor(Number(i.quantity) || 1)),
-          price:       Math.max(0, Number(i.price) || 0),
-          image_url:   i.image_url || getProductImage(i),
-        }))
-      }]).select().single();
+      // Capture contact for abandoned cart recovery before Step 2 payment
+      syncAbandonedCartContact({
+        name: form.fullName,
+        email: form.email,
+        phone: form.phone,
+      });
 
-      if (error) throw error;
-      setOrder(data);
+      const shippingPayload = {
+        fullName:   form.fullName, phone:      form.phone,
+        email:      form.email,   houseNo:    form.houseNo,
+        streetArea: form.streetArea, landmark: form.landmark,
+        city:       form.city,    state:      form.state,
+        pincode:    form.pincode, fullAddress,
+        coupon:     appliedCoupon ? appliedCoupon.code : null,
+        discount_amount: couponDiscount,
+        address_tag: addressTag || 'Home',
+      };
+
+      const sanitizedItems = cart.map(i => ({
+        product_id:  i.product_id || i.id,
+        variant_id:  i.variant_id || null,
+        size:        i.size || null,
+        color:       i.color || null,
+        color_value: i.color_value || null,
+        sku:         i.sku || null,
+        name:        String(i.name || 'Item').slice(0, 200),
+        quantity:    Math.max(1, Math.floor(Number(i.quantity) || 1)),
+        price:       Math.max(0, Number(i.price) || 0),
+        image_url:   i.image_url || getProductImage(i),
+      }));
+
+      // 1. Prefer authoritative server-side price & coupon verification RPC
+      let createdOrder = null;
+      const { data: rpcOrder, error: rpcErr } = await supabase.rpc('create_verified_order', {
+        p_items: sanitizedItems,
+        p_shipping_address: shippingPayload,
+        p_coupon_code: appliedCoupon ? appliedCoupon.code : null,
+      });
+
+      if (!rpcErr && rpcOrder) {
+        createdOrder = rpcOrder;
+      } else {
+        const rpcNotDeployed =
+          rpcErr?.code === 'PGRST202' ||
+          rpcErr?.code === '42883' ||
+          /create_verified_order/i.test(rpcErr?.message || '');
+        if (rpcErr && !rpcNotDeployed) {
+          throw rpcErr;
+        }
+        // Fallback when migration 10_features_and_security_rpc.sql has not been executed yet
+        const { data: fallbackOrder, error: insErr } = await supabase.from('orders').insert([{
+          user_id:          user.id,
+          total_amount:     total,
+          payment_status:   'pending',
+          status:           'pending_payment',
+          shipping_address: shippingPayload,
+          items:            sanitizedItems,
+        }]).select().single();
+        if (insErr) throw insErr;
+        createdOrder = fallbackOrder;
+      }
+
+      setOrder(createdOrder);
       setStep(2);
       window.scrollTo(0, 0);
     } catch (err) {

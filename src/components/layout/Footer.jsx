@@ -55,14 +55,27 @@ export default function Footer() {
         </p>
 
         {/* Navigation Links for SEO & Crawlability */}
-        <div style={{ display: 'flex', gap: '8px 12px', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', fontSize: '13px', fontWeight: 600, maxWidth: '440px', margin: '0 auto' }}>
+        <div style={{ display: 'flex', gap: '8px 12px', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', fontSize: '13px', fontWeight: 600, maxWidth: '480px', margin: '0 auto' }}>
           <Link to="/" style={{ color: 'rgba(255,255,255,.9)', textDecoration: 'none', whiteSpace: 'nowrap' }}>Home</Link>
           <span style={{ color: 'rgba(255,255,255,.3)', fontSize: '11px', lineHeight: 1 }}>|</span>
           <Link to="/about" style={{ color: 'rgba(255,255,255,.9)', textDecoration: 'none', whiteSpace: 'nowrap' }}>About Us</Link>
           <span style={{ color: 'rgba(255,255,255,.3)', fontSize: '11px', lineHeight: 1 }}>|</span>
+          <Link to="/track" style={{ color: 'rgba(255,255,255,.9)', textDecoration: 'none', whiteSpace: 'nowrap' }}>Track Order</Link>
+          <span style={{ color: 'rgba(255,255,255,.3)', fontSize: '11px', lineHeight: 1 }}>|</span>
           <Link to="/?category=tailoring" style={{ color: 'rgba(255,255,255,.9)', textDecoration: 'none', whiteSpace: 'nowrap' }}>Tailoring Tools</Link>
           <span style={{ color: 'rgba(255,255,255,.3)', fontSize: '11px', lineHeight: 1 }}>|</span>
           <Link to="/?category=fashion" style={{ color: 'rgba(255,255,255,.9)', textDecoration: 'none', whiteSpace: 'nowrap' }}>Women's Fashion</Link>
+        </div>
+
+        {/* Policy & Trust Links */}
+        <div style={{ display: 'flex', gap: '6px 12px', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', fontSize: '11.5px', fontWeight: 500, maxWidth: '480px', margin: '0 auto' }}>
+          <Link to="/shipping-policy" style={{ color: 'rgba(255,255,255,.7)', textDecoration: 'none', whiteSpace: 'nowrap' }}>Shipping Policy</Link>
+          <span style={{ color: 'rgba(255,255,255,.25)', fontSize: '10px' }}>·</span>
+          <Link to="/refund-policy" style={{ color: 'rgba(255,255,255,.7)', textDecoration: 'none', whiteSpace: 'nowrap' }}>Return &amp; Refund</Link>
+          <span style={{ color: 'rgba(255,255,255,.25)', fontSize: '10px' }}>·</span>
+          <Link to="/privacy-policy" style={{ color: 'rgba(255,255,255,.7)', textDecoration: 'none', whiteSpace: 'nowrap' }}>Privacy Policy</Link>
+          <span style={{ color: 'rgba(255,255,255,.25)', fontSize: '10px' }}>·</span>
+          <Link to="/terms" style={{ color: 'rgba(255,255,255,.7)', textDecoration: 'none', whiteSpace: 'nowrap' }}>Terms</Link>
         </div>
 
         {/* Social icons */}

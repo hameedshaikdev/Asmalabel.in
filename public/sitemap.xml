@@ -13,6 +13,36 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://asmalabel.in/track</loc>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://asmalabel.in/shipping-policy</loc>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://asmalabel.in/refund-policy</loc>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://asmalabel.in/privacy-policy</loc>
+    
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://asmalabel.in/terms</loc>
+    
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://asmalabel.in/product/6f6f7ce4-847c-4da5-8384-a0c805369d0a</loc>
     <lastmod>2026-07-26</lastmod>
     <changefreq>weekly</changefreq>

@@ -39,7 +39,7 @@ export const DEFAULT_CMS_DATA = {
         titleAccent: 'Craft.',
         titleLine2: 'Professional Tailoring Tools',
         sub: 'Premium tools engineered for craftsmen who demand the best.',
-        illustration: '/images/tailoring_hero.png',
+        illustration: '/images/tailoring_hero_ivory.jpg',
         badgeText: 'New Collection 2026',
         btn1Text: 'Shop Now',
         btn1Link: '#products',

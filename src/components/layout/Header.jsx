@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, ShoppingCart, User, LogOut, Shield, Menu, X, ChevronRight, Heart, Package, Info, MessageCircle } from 'lucide-react';
+import { Search, ShoppingCart, User, LogOut, Shield, Menu, X, ChevronRight, Heart, Package, Info, MessageCircle, Truck } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { supabase } from '../../config/supabase';
 import { WhatsAppIcon } from '../common/UpiIcons';
@@ -236,7 +236,7 @@ export default function Header() {
 
             {/* ── Desktop Nav Links ── */}
             <div className="sh-desktop-only" style={{ display:'flex', gap:'4px', alignItems:'center' }}>
-              {[['/', 'Home'], ['/about', 'About']].map(([p, l]) => (
+              {[['/', 'Home'], ['/track', 'Track'], ['/about', 'About']].map(([p, l]) => (
                 <Link key={p} to={p}
                   className={`sh-nav-link${location.pathname === p ? ' active' : ''}`}>{l}
                 </Link>
@@ -504,6 +504,18 @@ export default function Header() {
                   <ChevronRight size={16} color="#9CA3AF" />
                 </Link>
               )}
+
+              {/* Track Order */}
+              <Link to="/track" onClick={() => setDrawer(false)} className="sh-drawer-card-item">
+                <div className="sh-drawer-icon-box" style={{ background:'rgba(37, 99, 235, 0.12)', color:'#2563EB' }}>
+                  <Truck size={18} />
+                </div>
+                <div style={{ flex:1 }}>
+                  <p style={{ fontSize:'14px', fontWeight:700, color:'#111827', margin:0 }}>Track Order</p>
+                  <p style={{ fontSize:'11px', color:'#6B7280', margin:0 }}>Check live order &amp; delivery status</p>
+                </div>
+                <ChevronRight size={16} color="#9CA3AF" />
+              </Link>
 
               {/* About Asmalabel */}
               <Link to="/about" onClick={() => setDrawer(false)}

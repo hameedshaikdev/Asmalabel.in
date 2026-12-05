@@ -3229,6 +3229,7 @@ export default function AdminPanel() {
   const [fashionSubCat,   setFashionSubCat]   = useState('all');
   const [dateFilter, setDateFilter] = useState('all');
   const [productStatusFilter, setProductStatusFilter] = useState('all'); // 'all' | 'active' | 'hidden' | 'low_stock'
+  const [abandonedCarts, setAbandonedCarts] = useState([]);
 
   // ── CUSTOM SUBCATEGORIES STATE & MODAL ──
   const [customSubcats, setCustomSubcats] = useState(() => {
@@ -3522,11 +3523,24 @@ export default function AdminPanel() {
     localStorage.setItem('admin_sidebar', sideOpen);
   }, [sideOpen]);
 
+  async function fetchAbandonedCarts() {
+    try {
+      const { data, error } = await supabase
+        .from('abandoned_carts')
+        .select('*')
+        .eq('recovered', false)
+        .order('updated_at', { ascending: false })
+        .limit(30);
+      if (!error && Array.isArray(data)) setAbandonedCarts(data);
+    } catch { /* silent until migration runs */ }
+  }
+
   /* ── data fetching ── */
   useEffect(() => {
     if (user?.email !== ADMIN_EMAIL) return;
     if (page === 'orders' || page === 'dashboard') { fetchOrders(); fetchCounts(); }
     if (page === 'products' || page === 'coupons' || page === 'dashboard' || page === 'more') fetchProducts();
+    if (page === 'more') fetchAbandonedCarts();
   }, [page, orderTab, dateFilter]);
 
   useEffect(() => {
@@ -4987,6 +5001,72 @@ buildPages(4);
                   ))}
                   {products.filter(p=>!p.active).length===0 && <p style={{ fontSize:'11px', color:'#059669', fontWeight:700, margin:0, padding:'4px 0' }}>All items visible ✓</p>}
                 </div>
+              </div>
+
+              {/* ── ABANDONED CARTS RECOVERY ── */}
+              <div style={{ background:'#FFFFFF', borderRadius:'14px', border:'1px solid #E5E7EB', overflow:'hidden' }}>
+                <div style={{ padding:'12px 14px', borderBottom:'1px solid #F1F5F9', display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'8px' }}>
+                  <div>
+                    <p style={{ fontSize:'13px', fontWeight:900, color:'#111827', margin:0 }}>🛒 Abandoned Carts Recovery ({abandonedCarts.length})</p>
+                    <p style={{ fontSize:'11px', color:'#64748B', margin:'2px 0 0' }}>Reach out on WhatsApp to recover unfinished orders</p>
+                  </div>
+                  <button onClick={fetchAbandonedCarts} style={{ fontSize:'10px', fontWeight:800, color:'#2563EB', background:'#EFF6FF', padding:'4px 10px', borderRadius:'6px', border:'none', cursor:'pointer', display:'flex', alignItems:'center', gap:'4px' }}>
+                    <RefreshCw size={10} /> Refresh
+                  </button>
+                </div>
+
+                {abandonedCarts.length === 0 ? (
+                  <p style={{ fontSize:'11.5px', color:'#64748B', fontWeight:600, margin:0, padding:'14px' }}>
+                    No unrecovered abandoned carts right now.
+                  </p>
+                ) : (
+                  <div style={{ display:'flex', flexDirection:'column' }}>
+                    {abandonedCarts.map(ac => {
+                      const cleanPhone = (ac.customer_phone || '').replace(/\D/g, '').slice(-10);
+                      const itemsSummary = Array.isArray(ac.items)
+                        ? ac.items.map(it => `${it.name} (x${it.quantity || 1})`).join(', ')
+                        : 'Cart items';
+                      const waText = encodeURIComponent(
+                        `Hi ${ac.customer_name || 'there'}! 👋\n\nWe noticed you left ${itemsSummary} (₹${Number(ac.cart_total || 0).toFixed(0)}) in your Asmalabel cart.\n\nComplete your order today and use code *WELCOME10* for 10% OFF + Free Express Delivery across India! ✨\nhttps://asmalabel.in/cart`
+                      );
+                      return (
+                        <div key={ac.id} style={{ padding:'12px 14px', borderBottom:'1px solid #F1F5F9', display:'flex', justifyContent:'space-between', alignItems:'center', gap:'10px', flexWrap:'wrap' }}>
+                          <div style={{ minWidth: 0, flex: '1 1 220px' }}>
+                            <p style={{ fontSize:'12.5px', fontWeight:800, color:'#0F172A', margin:0 }}>
+                              {ac.customer_name || ac.customer_email || 'Guest Shopper'} · <span style={{ color:'#16A34A' }}>₹{Number(ac.cart_total || 0).toFixed(0)}</span>
+                            </p>
+                            <p style={{ fontSize:'11px', color:'#64748B', margin:'2px 0', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>
+                              {itemsSummary}
+                            </p>
+                            <p style={{ fontSize:'10.5px', color:'#94A3B8', margin:0 }}>
+                              {cleanPhone ? `+91 ${cleanPhone}` : ac.customer_email || 'No phone captured'} · {new Date(ac.updated_at).toLocaleString('en-IN', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' })}
+                            </p>
+                          </div>
+                          <div style={{ display:'flex', gap:'6px', flexShrink:0 }}>
+                            {cleanPhone && (
+                              <button
+                                onClick={() => window.open(`https://wa.me/91${cleanPhone}?text=${waText}`, '_blank', 'noopener,noreferrer')}
+                                style={{ padding:'6px 12px', borderRadius:'8px', background:'#16A34A', color:'#FFFFFF', border:'none', fontSize:'11px', fontWeight:800, cursor:'pointer', display:'flex', alignItems:'center', gap:'4px' }}
+                              >
+                                <MessageCircle size={12} /> Remind
+                              </button>
+                            )}
+                            <button
+                              onClick={async () => {
+                                await supabase.from('abandoned_carts').update({ recovered: true }).eq('id', ac.id);
+                                setAbandonedCarts(prev => prev.filter(x => x.id !== ac.id));
+                                toast('Marked cart recovered', 'success');
+                              }}
+                              style={{ padding:'6px 10px', borderRadius:'8px', background:'#F1F5F9', color:'#475569', border:'1px solid #E2E8F0', fontSize:'11px', fontWeight:700, cursor:'pointer' }}
+                            >
+                              Dismiss
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
 
               {/* ── PERFORMANCE METRICS & ANALYTICS TOOLBAR ── */}
