@@ -3211,7 +3211,7 @@ let adminCachedCounts = null;
 /* ── Main Admin Panel ─────────────────────────────────────── */
 export default function AdminPanel() {
   const navigate = useNavigate();
-  const { user, setUser, cmsData, cmsDraft, updateCmsDraft, publishCms } = useApp();
+  const { user, setUser, loading: authLoading, cmsData, cmsDraft, updateCmsDraft, publishCms } = useApp();
 
   /* ── state ── */
   const [page,       setPage]       = useState('orders');   // orders | products | coupons | cms | more
@@ -3502,9 +3502,10 @@ export default function AdminPanel() {
 
   /* ── guards ── */
   useEffect(() => {
-    if (!user) { navigate('/login'); return; }
+    if (authLoading) return;
+    if (!user) { navigate('/login?redirect=/admin'); return; }
     if (user.email !== ADMIN_EMAIL) { navigate('/'); return; }
-  }, [user]);
+  }, [user, authLoading, navigate]);
 
   /* ── keyboard ── */
   useEffect(() => {
@@ -4095,7 +4096,7 @@ buildPages(4);
     return Object.values(g).sort((a,b)=>b.label.localeCompare(a.label));
   }
 
-  if (!user||user.email!==ADMIN_EMAIL) return null;
+  if (authLoading || !user || user.email!==ADMIN_EMAIL) return null;
 
   return (
     <div className="admin-panel" style={{ minHeight:'100vh', background:'#F8FAFC', display:'flex', flexDirection:'column', fontFamily:"'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif", overflowX:'hidden' }}>

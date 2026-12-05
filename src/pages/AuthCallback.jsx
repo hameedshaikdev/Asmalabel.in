@@ -1,18 +1,14 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../config/supabase';
+import { useApp } from '../context/AppContext';
 
 export default function AuthCallback() {
   const navigate = useNavigate();
+  const { setUser } = useApp();
   const [error,  setError] = useState('');
 
   useEffect(() => {
-    console.log('=== AuthCallback mounted ===');
-    console.log('Full URL:', window.location.href);
-    console.log('Search params:', window.location.search);
-    console.log('Hash:', window.location.hash);
-
-    // Error comes back in HASH from Supabase, code comes in search params
     const searchParams   = new URLSearchParams(window.location.search);
     const hashParams     = new URLSearchParams(window.location.hash.replace(/^#/, ''));
     const targetRedirect = searchParams.get('redirect') || '/';
@@ -21,11 +17,6 @@ export default function AuthCallback() {
     const errorCode = searchParams.get('error')        || hashParams.get('error');
     const errorDesc = searchParams.get('error_description') || hashParams.get('error_description');
 
-    console.log('code:', code ? code.substring(0, 20) + '...' : 'NONE');
-    console.log('error:', errorCode);
-    console.log('error_description:', errorDesc);
-
-    // If there's an error in the URL, show it immediately — don't spin forever
     if (errorCode) {
       let msg = 'Google sign-in failed. Please try again.';
       if (errorDesc?.includes('Unable to exchange external code')) {
@@ -37,15 +28,22 @@ export default function AuthCallback() {
     }
 
     let redirected = false;
+    const finishLogin = (session) => {
+      if (redirected || !session?.user) return;
+      redirected = true;
+      // Sync AppContext user BEFORE navigating so protected routes never bounce back to /login
+      setUser(session.user);
+      setTimeout(() => {
+        navigate(targetRedirect, { replace: true });
+      }, 40);
+    };
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, session) => {
-        console.log('=== Auth event:', event, '| session:', session ? 'YES' : 'NO');
         if (redirected) return;
 
-        if (event === 'SIGNED_IN' && session) {
-          redirected = true;
-          navigate(targetRedirect, { replace: true });
+        if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED') && session) {
+          finishLogin(session);
           return;
         }
 
@@ -57,10 +55,8 @@ export default function AuthCallback() {
       }
     );
 
-    // Also check if the session is already available
-    // (SDK may have already exchanged the code synchronously)
-    supabase.auth.getSession().then(({ data: { session }, error: err }) => {
-      console.log('=== getSession result:', session ? 'HAS SESSION' : 'NO SESSION', '| error:', err?.message);
+    // Check existing session or exchange PKCE code explicitly if SDK didn't auto-complete yet
+    supabase.auth.getSession().then(async ({ data: { session }, error: err }) => {
       if (redirected) return;
       if (err) {
         redirected = true;
@@ -69,12 +65,21 @@ export default function AuthCallback() {
         return;
       }
       if (session) {
-        redirected = true;
-        navigate(targetRedirect, { replace: true });
+        finishLogin(session);
+        return;
+      }
+      if (code) {
+        try {
+          const { data: exchData, error: exchErr } = await supabase.auth.exchangeCodeForSession(code);
+          if (!exchErr && exchData?.session) {
+            finishLogin(exchData.session);
+          }
+        } catch {
+          // onAuthStateChange will still handle it if auto-exchange succeeded in parallel
+        }
       }
     });
 
-    // Safety timeout — if nothing fires after 10 seconds, something is wrong
     const timeout = setTimeout(() => {
       if (!redirected) {
         redirected = true;
@@ -87,7 +92,7 @@ export default function AuthCallback() {
       subscription.unsubscribe();
       clearTimeout(timeout);
     };
-  }, [navigate]);
+  }, [navigate, setUser]);
 
   return (
     <div style={{ minHeight:'100vh', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', background:'#F8FAFC', gap:'16px' }}>

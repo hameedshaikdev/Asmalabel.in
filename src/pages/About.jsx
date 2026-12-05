@@ -277,7 +277,7 @@ export default function About() {
       <div style={{ padding:'80px 20px 88px', background:'linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%)' }}>
         <div style={CW}>
           <R><div style={{ marginBottom:'48px', textAlign:'center', maxWidth:'640px', margin:'0 auto 48px' }}>
-            <Label c='#6B4F8A'>Connect With Us</Label>
+            <Label c='#9A6B32'>Connect With Us</Label>
             <h2 style={{ fontSize:'clamp(26px,4vw,38px)', fontWeight:900, color:'#0F172A',
               fontFamily: "'Playfair Display', Georgia, serif",
               letterSpacing:'-0.8px', lineHeight:1.2, marginBottom:'12px' }}>

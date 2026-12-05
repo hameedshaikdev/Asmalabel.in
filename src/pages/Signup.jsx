@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { User, Phone, Lock, Eye, EyeOff, ArrowRight, CheckCircle } from 'lucide-react';
 import { supabase } from '../config/supabase';
+import { useApp } from '../context/AppContext';
 import SEO from '../components/common/SEO';
 
 export default function Signup() {
   const navigate = useNavigate();
+  const { setUser } = useApp();
 
   const [form,       setForm]       = useState({ name:'', phone:'', password:'' });
   const [showPwd,    setShowPwd]    = useState(false);
@@ -27,7 +29,7 @@ export default function Signup() {
         provider: 'google',
         options: {
           redirectTo: `${window.location.origin}/auth/callback`,
-          queryParams: { access_type: 'offline', prompt: 'consent' },
+          queryParams: { access_type: 'offline', prompt: 'select_account' },
         },
       });
       if (error) throw error;
@@ -65,8 +67,14 @@ export default function Signup() {
       });
       if (error) throw error;
 
-      setSuccess(true);
-      setTimeout(() => navigate('/login'), 3000);
+      if (data?.session?.user) {
+        setUser(data.session.user);
+        setSuccess(true);
+        setTimeout(() => navigate('/', { replace: true }), 1800);
+      } else {
+        setSuccess(true);
+        setTimeout(() => navigate('/login'), 3000);
+      }
     } catch (err) {
       if (err.message.includes('already registered')) {
         setError('This mobile number is already registered. Please login instead.');

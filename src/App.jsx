@@ -81,7 +81,7 @@ function PageLoadingFallback() {
         left: 0,
         right: 0,
         height: '3px',
-        background: 'linear-gradient(90deg, #6B4F8A, #3B82F6, #D97706)',
+        background: 'linear-gradient(90deg, #B88346, #1E293B, #D97706)',
         backgroundSize: '200% 100%',
         animation: 'shimmer 1.2s infinite linear',
         zIndex: 99999
@@ -90,7 +90,7 @@ function PageLoadingFallback() {
         width: '36px',
         height: '36px',
         border: '3px solid #E2E8F0',
-        borderTop: '3px solid #6B4F8A',
+        borderTop: '3px solid #B88346',
         borderRadius: '50%',
         animation: 'spin 0.7s linear infinite'
       }} />

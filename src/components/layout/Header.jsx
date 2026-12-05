@@ -8,7 +8,7 @@ import { WhatsAppIcon } from '../common/UpiIcons';
 import { SewingMachineIcon, FrockIcon, ChainedLock3D } from '../common/CategoryIcons';
 import ComingSoonModal from '../common/ComingSoonModal';
 
-const TAILORING_BG = '#9C80AA';
+const TAILORING_BG = '#EDE3D4';
 const FASHION_BG   = 'linear-gradient(180deg,#B8D4F0 0%,#DCEEFF 100%)';
 
 const CATS = [
@@ -108,7 +108,7 @@ function SwitcherPills({ activeCategory, setActiveCategory, isWomenSectionLocked
                 <span className="sh-switcher-icon-wrap">
                   <IconComp
                     size={20}
-                    color={isActive ? (cat.id === 'tailoring' ? '#0284C7' : '#DB2777') : (cat.id === 'tailoring' ? '#38BDF8' : '#F472B6')}
+                    color={isActive ? (cat.id === 'tailoring' ? '#9A6B32' : '#DB2777') : (cat.id === 'tailoring' ? '#E7C58B' : '#F472B6')}
                   />
                 </span>
                 <span className="sh-switcher-label">{cat.label}</span>

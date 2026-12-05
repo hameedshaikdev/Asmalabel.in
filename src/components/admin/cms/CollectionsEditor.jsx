@@ -59,7 +59,7 @@ export default function CollectionsEditor({ collectionsData = {}, onChange }) {
           onClick={() => setActiveTab('tailoring')}
           style={{
             padding: '8px 14px', borderRadius: '10px', fontWeight: 800, fontSize: '12px', border: 'none', cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0,
-            background: activeTab === 'tailoring' ? 'linear-gradient(135deg, #6B4F8A, #9C80AA)' : '#F1F5F9',
+            background: activeTab === 'tailoring' ? 'linear-gradient(135deg, #1E293B, #9A6B32)' : '#F1F5F9',
             color: activeTab === 'tailoring' ? '#FFFFFF' : '#475569',
           }}
         >

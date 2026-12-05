@@ -44,7 +44,7 @@ export default function Login() {
       });
       if (error) throw error;
       setUser(data.user);
-      navigate(redirect, { replace: true });
+      setTimeout(() => navigate(redirect, { replace: true }), 20);
     } catch (err) {
       setError(err.message === 'Invalid login credentials'
         ? 'Invalid email or password. Please check your credentials and try again.'
@@ -61,7 +61,7 @@ export default function Login() {
         provider: 'google',
         options: {
           redirectTo: callbackUrl,
-          queryParams: { access_type: 'offline', prompt: 'consent' },
+          queryParams: { access_type: 'offline', prompt: 'select_account' },
         },
       });
       if (error) throw error;

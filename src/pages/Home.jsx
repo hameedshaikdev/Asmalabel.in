@@ -26,9 +26,9 @@ const CONTENT = {
     title: 'Master Your', titleAccent: 'Craft.',
     titleLine2: 'Professional Tailoring Tools',
     sub: 'Premium tools engineered for craftsmen who demand the best. Every stitch, perfected.',
-    grad: 'linear-gradient(180deg, #9C80AA 0%, #D1B6D5 18%, #D1B6D5 100%)',
-    accentColor: '#6B4F8A',
-    illustration: '/images/tailoring_hero.jpg',
+    grad: 'linear-gradient(180deg, #EDE3D4 0%, #FAF7F2 26%, #F5EFE6 100%)',
+    accentColor: '#B88346',
+    illustration: '/images/tailoring_hero_ivory.jpg',
     illustrationAlt: 'Luxury professional tailoring tools atelier',
     collections: [
       { id:'machines',     label:'Tailoring Kit',     emoji:'🧰', desc:'Complete professional atelier set', image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&auto=format&fit=crop&q=85' },
@@ -1005,7 +1005,7 @@ export default function Home() {
               style={{width:'100%',height:'100%',objectFit:'cover',
                 objectPosition:'right center',display:'block',userSelect:'none',
                 imageRendering:'-webkit-optimize-contrast'}}
-              onError={e=>{e.target.src='/images/tailoring_hero.jpg';}}
+              onError={e=>{e.target.src='/images/tailoring_hero_ivory.jpg';}}
             />
           </div>
         )}
@@ -1019,15 +1019,15 @@ export default function Home() {
               <div style={{marginBottom:'20px'}}>
                 <span style={{display:'inline-flex',alignItems:'center',gap:'7px',
                   padding:'7px 18px',borderRadius:'99px',
-                  background: isDark ? 'rgba(255,255,255,.13)' : 'rgba(255,255,255,.75)',
+                  background: isDark ? 'rgba(255,255,255,.13)' : 'rgba(255,255,255,.82)',
                   backdropFilter:'blur(12px)',
                   WebkitBackdropFilter:'blur(12px)',
-                  border: isDark ? '1px solid rgba(255,255,255,.2)' : '1px solid rgba(139,115,168,.25)',
-                  boxShadow: isDark ? '0 4px 16px rgba(0,0,0,.12)' : '0 4px 16px rgba(107,79,138,.08)',
+                  border: isDark ? '1px solid rgba(255,255,255,.2)' : '1px solid rgba(184,131,70,.32)',
+                  boxShadow: isDark ? '0 4px 16px rgba(0,0,0,.12)' : '0 4px 16px rgba(138,97,51,.08)',
                   fontSize:'11px',fontWeight:800,
-                  color: isDark ? 'rgba(255,255,255,.9)' : '#4A3563',
+                  color: isDark ? 'rgba(255,255,255,.9)' : '#7C5427',
                   letterSpacing:'1.2px',textTransform:'uppercase'}}>
-                  <Sparkles size={13} strokeWidth={2.5} color={isDark ? 'rgba(255,255,255,.8)' : '#6B4F8A'}/> New Collection 2026
+                  <Sparkles size={13} strokeWidth={2.5} color={isDark ? 'rgba(255,255,255,.8)' : '#B88346'}/> New Collection 2026
                 </span>
               </div>
 
@@ -1036,7 +1036,7 @@ export default function Home() {
                 <h1 style={{fontSize:'clamp(38px,6vw,68px)',
                   fontWeight: isDark ? 900 : 700,
                   fontFamily: isDark ? 'inherit' : "'Playfair Display', Georgia, serif",
-                  color: isDark ? 'rgba(255,255,255,.95)' : '#252329',
+                  color: isDark ? 'rgba(255,255,255,.95)' : '#1E293B',
                   lineHeight:1.05,
                   letterSpacing: isDark ? '-2.5px' : '-0.8px',
                   margin:0}}>
@@ -1045,21 +1045,21 @@ export default function Home() {
                 <h1 style={{fontSize:'clamp(38px,6vw,68px)',
                   fontWeight: isDark ? 900 : 700,
                   fontFamily: isDark ? 'inherit' : "'Playfair Display', Georgia, serif",
-                  color: isDark ? c.accentColor : '#634780',
+                  color: isDark ? c.accentColor : '#9A6B32',
                   lineHeight:1.05,
                   letterSpacing: isDark ? '-2.5px' : '-0.8px',
                   marginBottom:'8px',transition:'color .6s'}}>
                   {c.titleAccent}
                 </h1>
                 <p style={{fontSize:'clamp(15px,1.9vw,18px)',fontWeight:700,
-                  color: isDark ? 'rgba(255,255,255,.55)' : '#3E3846',
+                  color: isDark ? 'rgba(255,255,255,.55)' : '#334155',
                   letterSpacing:'-.2px',marginBottom:'16px'}}>
                   {c.titleLine2}
                 </p>
               </div>
 
               <p style={{fontSize:'clamp(13px,1.5vw,15px)',
-                color: isDark ? 'rgba(255,255,255,.6)' : '#554E60',
+                color: isDark ? 'rgba(255,255,255,.6)' : '#475569',
                 maxWidth:'440px',lineHeight:1.75,marginBottom:'32px',fontWeight:400}}>
                 {c.sub}
               </p>
@@ -1067,31 +1067,31 @@ export default function Home() {
               {/* CTAs */}
               <div style={{display:'flex',gap:'12px',flexWrap:'wrap',marginBottom:'36px'}}>
                 <motion.button onClick={() => scrollTo(productsRef)}
-                  whileHover={{scale:1.04,boxShadow:'0 12px 32px rgba(37,35,41,.28)'}}
+                  whileHover={{scale:1.04,boxShadow:'0 12px 32px rgba(30,41,59,.28)'}}
                   whileTap={{scale:.97}}
                   style={{display:'inline-flex',alignItems:'center',gap:'9px',padding:'14px 30px',
                     borderRadius:'14px',
-                    background: isDark ? 'white' : '#252329',
-                    color: isDark ? '#0A2540' : '#FAF8F4',
+                    background: isDark ? 'white' : '#1E293B',
+                    color: isDark ? '#0A2540' : '#FAF7F2',
                     fontSize:'14px',fontWeight:800,border:'none',cursor:'pointer',
-                    boxShadow:'0 8px 24px rgba(37,35,41,.22)'}}>
-                  <Package size={16} strokeWidth={2.5} color={isDark ? '#0A2540' : '#FAF8F4'}/> Shop Now
+                    boxShadow:'0 8px 24px rgba(30,41,59,.22)'}}>
+                  <Package size={16} strokeWidth={2.5} color={isDark ? '#0A2540' : '#FAF7F2'}/> Shop Now
                 </motion.button>
                 <motion.button onClick={() => scrollTo(filterRef)}
                   whileHover={{scale:1.04}}
                   whileTap={{scale:.97}}
                   style={{display:'inline-flex',alignItems:'center',gap:'9px',padding:'14px 24px',
                     borderRadius:'14px',
-                    background: isDark ? 'rgba(255,255,255,.12)' : 'rgba(255,255,255,.75)',
+                    background: isDark ? 'rgba(255,255,255,.12)' : 'rgba(255,255,255,.85)',
                     backdropFilter:'blur(12px)',
                     WebkitBackdropFilter:'blur(12px)',
-                    border: isDark ? '1.5px solid rgba(255,255,255,.25)' : '1.5px solid #8C789F',
-                    color: isDark ? 'white' : '#252329',
+                    border: isDark ? '1.5px solid rgba(255,255,255,.25)' : '1.5px solid #C8B59B',
+                    color: isDark ? 'white' : '#1E293B',
                     fontSize:'14px',fontWeight:800,cursor:'pointer',
-                    boxShadow:'0 4px 16px rgba(107,79,138,.08)'}}>
+                    boxShadow:'0 4px 16px rgba(138,97,51,.08)'}}>
                   Explore
                   <motion.span animate={{x:[0,4,0]}} transition={{duration:1.5,repeat:Infinity}}>
-                    <ArrowRight size={16} strokeWidth={2.5} color={isDark ? 'white' : '#252329'}/>
+                    <ArrowRight size={16} strokeWidth={2.5} color={isDark ? 'white' : '#1E293B'}/>
                   </motion.span>
                 </motion.button>
               </div>
@@ -1105,7 +1105,7 @@ export default function Home() {
                 ].map(({icon:Icon,text})=>(
                   <div key={text} style={{display:'flex',alignItems:'center',gap:'6px'}}>
                     <Icon size={14} strokeWidth={2.2} color={c.accentColor}/>
-                    <span style={{fontSize:'12px',fontWeight:700,color: isDark ? 'rgba(255,255,255,.7)' : '#4A4354'}}>{text}</span>
+                    <span style={{fontSize:'12px',fontWeight:700,color: isDark ? 'rgba(255,255,255,.7)' : '#334155'}}>{text}</span>
                   </div>
                 ))}
               </div>
@@ -1359,9 +1359,9 @@ export default function Home() {
                       borderRadius: '24px',
                       overflow: 'hidden',
                       cursor: 'pointer',
-                      boxShadow: '0 18px 42px -10px rgba(74, 53, 99, 0.28)',
-                      border: '1.5px solid rgba(255,255,255,0.75)',
-                      background: '#C8AED0'
+                      boxShadow: '0 18px 42px -10px rgba(138, 97, 51, 0.24)',
+                      border: '1.5px solid rgba(255,255,255,0.85)',
+                      background: '#EDE3D4'
                     }}
                   >
                     <img
@@ -1382,7 +1382,7 @@ export default function Home() {
                     <div style={{
                       position: 'absolute',
                       inset: 0,
-                      background: 'linear-gradient(95deg, rgba(42, 28, 60, 0.84) 0%, rgba(74, 53, 99, 0.56) 44%, rgba(74, 53, 99, 0.08) 78%, transparent 100%)',
+                      background: 'linear-gradient(95deg, rgba(30, 27, 24, 0.86) 0%, rgba(56, 44, 30, 0.56) 44%, rgba(56, 44, 30, 0.08) 78%, transparent 100%)',
                       pointerEvents: 'none'
                     }} />
                     {/* Editorial Overlay Content filling the left space */}
@@ -1460,10 +1460,10 @@ export default function Home() {
 
         {/* Stats bar */}
         <div className="hero-stats-bar" style={{
-          background: isDark ? 'rgba(0,0,0,.28)' : 'rgba(255,255,255,.65)',
+          background: isDark ? 'rgba(0,0,0,.28)' : 'rgba(255,255,255,.78)',
           backdropFilter:'blur(20px)',WebkitBackdropFilter:'blur(20px)',
-          borderTop: isDark ? '1px solid rgba(255,255,255,.08)' : '1px solid rgba(255,255,255,.8)',
-          borderBottom: isDark ? '1px solid rgba(255,255,255,.06)' : '1px solid rgba(139,115,168,.15)'}}>
+          borderTop: isDark ? '1px solid rgba(255,255,255,.08)' : '1px solid rgba(255,255,255,.9)',
+          borderBottom: isDark ? '1px solid rgba(255,255,255,.06)' : '1px solid rgba(184,131,70,.18)'}}>
           <div className="sh-container" style={{padding:'14px 0'}}>
             <div className="hero-stats-inner" style={{display:'flex',justifyContent:'space-around',flexWrap:'wrap',gap:'10px 16px'}}>
               {[
@@ -1475,15 +1475,15 @@ export default function Home() {
                 <div key={label} style={{display:'flex',alignItems:'center',gap:'7px',flexShrink:0}}>
                   <Icon size={14} strokeWidth={2.2} color={c.accentColor}/>
                   <span style={{fontSize:'14px',fontWeight:900,
-                    color: isDark ? 'white' : '#252329',whiteSpace:'nowrap'}}>
+                    color: isDark ? 'white' : '#1E293B',whiteSpace:'nowrap'}}>
                     {isStatic
                       ? (val === null ? null : val + suf)
                       : <><Counter value={val} suffix={suf}/></>}
                   </span>
                   {val !== null && <span style={{fontSize:'12px',fontWeight:600,
-                    color: isDark ? 'rgba(255,255,255,.45)' : '#635B70',whiteSpace:'nowrap'}}>{label}</span>}
+                    color: isDark ? 'rgba(255,255,255,.45)' : '#64748B',whiteSpace:'nowrap'}}>{label}</span>}
                   {val === null && <span style={{fontSize:'14px',fontWeight:900,
-                    color: isDark ? 'white' : '#252329',whiteSpace:'nowrap'}}>{label}</span>}
+                    color: isDark ? 'white' : '#1E293B',whiteSpace:'nowrap'}}>{label}</span>}
                 </div>
               ))}
             </div>
@@ -1494,12 +1494,12 @@ export default function Home() {
         <motion.div className="sh-desktop-only" animate={{y:[0,7,0]}} transition={{duration:2,repeat:Infinity}}
           onClick={() => scrollTo(filterRef)}
           style={{position:'absolute',bottom:'64px',left:'50%',transform:'translateX(-50%)',
-            cursor:'pointer',zIndex:1,opacity:0.6,
+            cursor:'pointer',zIndex:1,opacity:0.65,
             display:'flex',flexDirection:'column',alignItems:'center',gap:'3px'}}>
           <span style={{fontSize:'9px',fontWeight:700,letterSpacing:'1.5px',
             textTransform:'uppercase',
-            color: isDark ? 'rgba(255,255,255,.5)' : '#6B4F8A'}}>scroll</span>
-          <ChevronDown size={18} strokeWidth={2} color={isDark ? 'rgba(255,255,255,.5)' : '#6B4F8A'}/>
+            color: isDark ? 'rgba(255,255,255,.5)' : '#9A6B32'}}>scroll</span>
+          <ChevronDown size={18} strokeWidth={2} color={isDark ? 'rgba(255,255,255,.5)' : '#9A6B32'}/>
         </motion.div>
       </div>
 

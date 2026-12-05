@@ -48,30 +48,46 @@ export function AppProvider({ children }) {
   // Auth — handles page refresh, Google OAuth redirect, normal login
   useEffect(() => {
     let isMounted = true;
+    const isOAuthCallback = typeof window !== 'undefined' &&
+      window.location.pathname === '/auth/callback' &&
+      window.location.search.includes('code=');
 
     // 1. Get initial session immediately from storage
     supabase.auth.getSession().then(({ data: { session } }) => {
-      if (isMounted) {
-        setUser(session?.user ?? null);
+      if (!isMounted) return;
+      if (session?.user) {
+        setUser(session.user);
+        setLoading(false);
+      } else if (!isOAuthCallback) {
+        setUser(prev => prev ?? null);
         setLoading(false);
       }
     }).catch(err => {
       console.error('Session fetch error:', err);
-      if (isMounted) setLoading(false);
+      if (isMounted && !isOAuthCallback) setLoading(false);
     });
 
     // 2. Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, session) => {
         if (!isMounted) return;
-        setUser(session?.user ?? null);
-        setLoading(false);
+        if (event === 'SIGNED_OUT') {
+          setUser(null);
+          setLoading(false);
+          return;
+        }
+        if (session?.user) {
+          setUser(session.user);
+          setLoading(false);
+        } else if (event === 'INITIAL_SESSION' && !isOAuthCallback) {
+          setLoading(false);
+        }
       }
     );
 
     const fallback = setTimeout(() => {
       if (isMounted) setLoading(false);
-    }, 2000);
+    }, isOAuthCallback ? 5000 : 2000);
 
     return () => {
       isMounted = false;
@@ -158,8 +174,8 @@ export function AppProvider({ children }) {
     }
 
     const heroTailoring = { ...DEFAULT_CMS_DATA.hero.tailoring, ...(data.hero?.tailoring || {}) };
-    if (heroTailoring.illustration?.includes('tailoring_hero.png')) {
-      heroTailoring.illustration = '/images/tailoring_hero.jpg';
+    if (heroTailoring.illustration?.includes('tailoring_hero.png') || heroTailoring.illustration?.includes('tailoring_hero.jpg')) {
+      heroTailoring.illustration = '/images/tailoring_hero_ivory.jpg';
     }
 
     let mediaLib = Array.isArray(data.mediaLibrary) ? data.mediaLibrary : [];
