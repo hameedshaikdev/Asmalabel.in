@@ -750,7 +750,7 @@ function CollectionCard({ cls='', label, title, count, img, onClick, dark=false 
 
 /* ─── Main Home Component ─────────────────────────────────── */
 export default function Home() {
-  const { activeCategory, setActiveCategory, isWomenSectionLocked, cmsData, cmsDraft, addToCart } = useApp();
+  const { activeCategory, setActiveCategory, isWomenSectionLocked, cmsData, cmsDraft, addToCart, cart, getCartTotal, getCartCount, showAbandonedRecovery, dismissAbandonedRecovery } = useApp();
   const [searchParams]          = useSearchParams();
   const searchQuery              = searchParams.get('q') || '';
   const urlCategory              = searchParams.get('category');
@@ -1502,6 +1502,62 @@ export default function Home() {
           <ChevronDown size={18} strokeWidth={2} color={isDark ? 'rgba(255,255,255,.5)' : '#9A6B32'}/>
         </motion.div>
       </div>
+
+      {/* ══ ABANDONED CART RECOVERY BANNER ═════════════════════════════════════════ */}
+      {showAbandonedRecovery && cart.length > 0 && !searchQuery && (
+        <div className="sh-container" style={{ marginTop: '14px', padding: '0 16px' }}>
+          <div style={{
+            display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px',
+            padding: '12px 18px', borderRadius: '16px',
+            background: 'linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%)',
+            border: '1.5px solid #FDE68A',
+            boxShadow: '0 4px 16px rgba(217, 119, 6, 0.08)'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: '1 1 240px', minWidth: 0 }}>
+              <div style={{
+                width: '36px', height: '36px', borderRadius: '10px', background: '#D97706', color: '#FFFFFF',
+                display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
+              }}>
+                <ShoppingCart size={17} />
+              </div>
+              <div style={{ minWidth: 0 }}>
+                <p style={{ fontSize: '13px', fontWeight: 800, color: '#78350F', margin: 0 }}>
+                  Welcome back! You left {getCartCount()} item{getCartCount() > 1 ? 's' : ''} (₹{getCartTotal().toFixed(0)}) in your cart
+                </p>
+                <p style={{ fontSize: '11.5px', color: '#92400E', margin: '2px 0 0', fontWeight: 600 }}>
+                  Complete your order now &amp; apply code <strong>WELCOME10</strong> for 10% OFF!
+                </p>
+              </div>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+              <Link
+                to="/cart"
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: '5px',
+                  padding: '8px 16px', borderRadius: '99px',
+                  background: '#0F172A', color: '#FFFFFF',
+                  fontSize: '12px', fontWeight: 800, textDecoration: 'none'
+                }}
+              >
+                Resume Checkout <ArrowRight size={13} />
+              </Link>
+              <button
+                type="button"
+                onClick={dismissAbandonedRecovery}
+                aria-label="Dismiss cart reminder"
+                style={{
+                  background: 'rgba(120, 53, 15, 0.1)', color: '#78350F',
+                  border: 'none', borderRadius: '99px', width: '28px', height: '28px',
+                  cursor: 'pointer', fontSize: '14px', fontWeight: 800,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center'
+                }}
+              >
+                ×
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ══ TRUST BADGES / VALUE PROPS HORIZONTAL STRIP (Fully Customizable from CMS) ════════════════════ */}
       {activeCms?.trustBadges?.enabled === true && (
