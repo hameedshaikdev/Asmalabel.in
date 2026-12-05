@@ -109,30 +109,36 @@ export default function Cart() {
     const suggestedProducts = recommended.slice(2, 10);
 
     return (
-      <div style={{ background:'radial-gradient(circle at 50% 0%, #F1F5F9 0%, #F8FAFC 60%, #EEF2F6 100%)', minHeight:'100vh', padding:'24px 0 64px' }}>
+      <div style={{ background:'linear-gradient(180deg, #FAF8F4 0%, #F5F0E6 55%, #F2ECE1 100%)', minHeight:'100vh', padding:'28px 0 72px', fontFamily:"'Inter', 'Plus Jakarta Sans', sans-serif" }}>
         <SEO title="Shopping Cart | Asmalabel" robots="noindex, nofollow" canonical="https://asmalabel.in/cart" />
         <div className="sh-container">
 
-          {/* Empty Cart Banner (Matching Image 5) */}
-          <div style={{ background:'white', borderRadius:'24px', padding:'36px 20px', textAlign:'center', border:'1px solid var(--border)', boxShadow:'var(--shadow-sm)', marginBottom:'28px' }}>
-            <div style={{ width:'88px', height:'88px', borderRadius:'50%', background:'#F8FAFC', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 16px', border:'1px solid #E2E8F0' }}>
-              <ShoppingCart size={40} color="#94A3B8" strokeWidth={1.75} />
+          {/* Empty Cart Banner */}
+          <div style={{ background:'#FFFFFF', borderRadius:'24px', padding:'40px 24px', textAlign:'center', border:'1px solid #EAE2D6', boxShadow:'0 16px 36px -10px rgba(30, 41, 59, 0.06)', marginBottom:'32px' }}>
+            <div style={{ width:'84px', height:'84px', borderRadius:'50%', background:'#FAF8F4', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 18px', border:'1px solid #E8DFD1' }}>
+              <ShoppingCart size={36} color="#9A6B32" strokeWidth={1.65} />
             </div>
-            <h2 style={{ fontSize:'22px', fontWeight:900, color:'#0F172A', marginBottom:'6px', letterSpacing:'-0.4px' }}>Your cart is empty!</h2>
-            <p style={{ color:'#64748B', marginBottom:'20px', fontSize:'14px', fontWeight:500 }}>Explore our curated tailoring tools and women's fashion to get started.</p>
-            <button className="sh-btn" onClick={() => navigate('/')} style={{ margin:'0 auto' }}>
+            <h2 style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontSize:'26px', fontWeight:700, color:'#1E293B', marginBottom:'8px', letterSpacing:'-0.02em' }}>Your cart is empty!</h2>
+            <p style={{ color:'#475569', marginBottom:'22px', fontSize:'14px', fontWeight:400 }}>Explore our curated tailoring tools and women's fashion to get started.</p>
+            <button onClick={() => navigate('/')} style={{
+              margin:'0 auto', display:'inline-flex', alignItems:'center', gap:'8px',
+              padding:'13px 30px', borderRadius:'9999px',
+              background:'linear-gradient(135deg, #243447 0%, #16202C 100%)', color:'#FAF7F2',
+              border:'1px solid rgba(184, 131, 70, 0.45)', fontSize:'14px', fontWeight:600,
+              boxShadow:'0 10px 24px rgba(15, 23, 42, 0.16)', cursor:'pointer'
+            }}>
               Explore Collection <ArrowRight size={16} />
             </button>
           </div>
 
-          {/* ── SCROLLER 1: SUGGESTED FOR YOU (Matching Image 5) ── */}
+          {/* ── SCROLLER 1: SUGGESTED FOR YOU ── */}
           {suggestedProducts.length > 0 && (
             <div style={{ marginBottom:'32px' }}>
-              <div style={{ marginBottom:'12px' }}>
-                <h3 style={{ fontSize:'18px', fontWeight:900, color:'#0F172A', margin:'0 0 2px', letterSpacing:'-0.3px' }}>
+              <div style={{ marginBottom:'14px' }}>
+                <h3 style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontSize:'20px', fontWeight:700, color:'#1E293B', margin:'0 0 2px', letterSpacing:'-0.01em' }}>
                   Suggested for You
                 </h3>
-                <p style={{ fontSize:'12px', color:'#64748B', margin:0, fontWeight:500 }}>
+                <p style={{ fontSize:'12.5px', color:'#64748B', margin:0, fontWeight:500 }}>
                   Based on Your Activity
                 </p>
               </div>
@@ -289,12 +295,12 @@ export default function Cart() {
               </span>
             </div>
 
-            <h2 style={{ fontSize: '20px', fontWeight: 900, color: '#0F172A', margin: '0 0 10px', letterSpacing: '-0.3px', lineHeight: 1.3, textAlign: 'left' }}>
+            <h2 style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontSize: '21px', fontWeight: 700, color: '#1E293B', margin: '0 0 10px', letterSpacing: '-0.02em', lineHeight: 1.3, textAlign: 'left' }}>
               Why is Cash on Delivery (COD) Not Available?
             </h2>
 
-            <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: 1.75, margin: 0, fontWeight: 500, textAlign: 'left' }}>
-              To ensure <strong style={{ color: '#0F172A' }}>100% genuine products</strong>, fast 24–hour dispatch without delivery delays, and prevent fraudulent returns on custom tailoring tools, we currently accept secure instant UPI/Online payments only. Cash on Delivery verification support is coming soon!
+            <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: 1.75, margin: 0, fontWeight: 400, textAlign: 'left' }}>
+              To ensure <strong style={{ color: '#1E293B', fontWeight: 600 }}>100% genuine products</strong>, fast 24–hour dispatch without delivery delays, and prevent fraudulent returns on custom tailoring tools, we currently accept secure instant UPI/Online payments only. Cash on Delivery verification support is coming soon!
             </p>
           </div>
 
@@ -304,19 +310,19 @@ export default function Cart() {
   }
 
   return (
-    <div style={{ background:'radial-gradient(circle at 50% 0%, #F1F5F9 0%, #F8FAFC 60%, #EEF2F6 100%)', minHeight:'100vh', padding:'32px 0 64px' }}>
+    <div style={{ background:'linear-gradient(180deg, #FAF8F4 0%, #F5F0E6 55%, #F2ECE1 100%)', minHeight:'100vh', padding:'32px 0 72px', fontFamily:"'Inter', 'Plus Jakarta Sans', sans-serif" }}>
       <SEO title="Shopping Cart | Asmalabel" robots="noindex, nofollow" canonical="https://asmalabel.in/cart" />
       <div className="sh-container">
 
         {/* Header */}
         <div style={{ marginBottom:'28px' }}>
-          <span style={{ fontSize:'11px', fontWeight:800, textTransform:'uppercase', letterSpacing:'1.5px', color:'#0F172A', background:'rgba(15,23,42,0.08)', padding:'4px 12px', borderRadius:'9999px' }}>
+          <span style={{ fontSize:'11px', fontWeight:700, textTransform:'uppercase', letterSpacing:'1.8px', color:'#9A6B32', background:'rgba(184,131,70,0.12)', border:'1px solid rgba(184,131,70,0.25)', padding:'5px 13px', borderRadius:'9999px', display:'inline-block' }}>
             Shopping Bag
           </span>
-          <h1 style={{ fontSize:'30px', fontWeight:900, color:'#0F172A', letterSpacing:'-.8px', marginTop:'8px' }}>
+          <h1 style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontSize:'clamp(28px, 3.2vw, 36px)', fontWeight:700, color:'#1E293B', letterSpacing:'-0.02em', lineHeight:1.15, marginTop:'10px', marginBottom:0 }}>
             Review Your Order
           </h1>
-          <p style={{ color:'#64748B', marginTop:'4px', fontSize:'14px', fontWeight:600 }}>{safeCart.length} item{safeCart.length !== 1 ? 's' : ''} in your cart</p>
+          <p style={{ color:'#475569', marginTop:'4px', fontSize:'14px', fontWeight:500 }}>{safeCart.length} item{safeCart.length !== 1 ? 's' : ''} in your cart</p>
         </div>
 
         {/* Two Column Layout: Cart Items & Order Summary */}
@@ -328,54 +334,61 @@ export default function Cart() {
             {/* ── MINIMUM ORDER & FREE SHIPPING PROGRESS BAR BANNER ── */}
             <div style={{
               background: pricing.isMinOrderMet
-                ? 'linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%)'
-                : 'linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%)',
-              border: pricing.isMinOrderMet ? '1.5px solid #86EFAC' : '1.5px solid #FDE68A',
+                ? 'linear-gradient(135deg, #F0FDF4 0%, #ECFDF5 100%)'
+                : 'linear-gradient(135deg, #FFFDF9 0%, #F6EFE2 100%)',
+              border: pricing.isMinOrderMet ? '1px solid #BBF7D0' : '1px solid #E4D5BE',
               borderRadius: '20px',
-              padding: '16px 18px',
-              boxShadow: '0 4px 14px rgba(15,23,42,0.04)',
+              padding: '18px 20px',
+              boxShadow: '0 8px 24px -6px rgba(30, 41, 59, 0.05)',
               display: 'flex',
               flexDirection: 'column',
-              gap: '10px'
+              gap: '12px'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ fontSize: '18px' }}>{pricing.isMinOrderMet ? '🎉' : '🛍️'}</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <div style={{
+                    width: '36px', height: '36px', borderRadius: '10px', flexShrink: 0,
+                    background: pricing.isMinOrderMet ? '#DCFCE7' : '#FFFFFF',
+                    border: pricing.isMinOrderMet ? '1px solid #86EFAC' : '1px solid #E4D5BE',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center'
+                  }}>
+                    <Truck size={17} color={pricing.isMinOrderMet ? '#15803D' : '#9A6B32'} />
+                  </div>
                   <div>
-                    <h3 style={{ fontSize: '14px', fontWeight: 900, color: pricing.isMinOrderMet ? '#15803D' : '#92400E', margin: 0 }}>
+                    <h3 style={{ fontFamily:"'Inter', sans-serif", fontSize: '14px', fontWeight: 700, color: pricing.isMinOrderMet ? '#15803D' : '#1E293B', margin: 0 }}>
                       {pricing.isMinOrderMet
-                        ? 'Minimum Order Reached! (₹299)'
-                        : `Add ₹${pricing.minOrderDeficit} more to reach ₹299 minimum order`}
+                        ? 'Minimum Order Reached (₹299)'
+                        : `Add ₹${pricing.minOrderDeficit} more to unlock free checkout`}
                     </h3>
-                    <p style={{ fontSize: '11.5px', color: pricing.isMinOrderMet ? '#166534' : '#B45309', margin: '2px 0 0', fontWeight: 600 }}>
+                    <p style={{ fontSize: '12px', color: pricing.isMinOrderMet ? '#166534' : '#786348', margin: '2px 0 0', fontWeight: 500 }}>
                       {pricing.isMinOrderMet
-                        ? '🚚 100% Free Shipping Unlocked Across India'
-                        : '🚚 Unlock Free Shipping with ₹299 minimum cart value'}
+                        ? 'Complimentary express shipping unlocked across India'
+                        : 'Minimum cart value ₹299 · Free shipping across India'}
                     </p>
                   </div>
                 </div>
 
                 <span style={{
-                  fontSize: '11px',
-                  fontWeight: 900,
-                  color: pricing.isMinOrderMet ? '#15803D' : '#92400E',
-                  background: 'rgba(255,255,255,0.85)',
-                  padding: '3px 8px',
-                  borderRadius: '6px',
-                  border: pricing.isMinOrderMet ? '1px solid #86EFAC' : '1px solid #FDE68A'
+                  fontSize: '11.5px',
+                  fontWeight: 700,
+                  color: pricing.isMinOrderMet ? '#15803D' : '#9A6B32',
+                  background: '#FFFFFF',
+                  padding: '4px 10px',
+                  borderRadius: '9999px',
+                  border: pricing.isMinOrderMet ? '1px solid #86EFAC' : '1px solid #E4D5BE'
                 }}>
-                  {pricing.progressPercent}% {pricing.isMinOrderMet ? '✓ UNLOCKED' : `(₹${pricing.rawSubtotal}/₹299)`}
+                  {pricing.progressPercent}% {pricing.isMinOrderMet ? 'Unlocked' : `(₹${pricing.rawSubtotal}/₹299)`}
                 </span>
               </div>
 
               {/* Progress Bar */}
-              <div style={{ width: '100%', height: '8px', background: 'rgba(0,0,0,0.06)', borderRadius: '99px', overflow: 'hidden' }}>
+              <div style={{ width: '100%', height: '7px', background: 'rgba(30, 41, 59, 0.08)', borderRadius: '99px', overflow: 'hidden' }}>
                 <div style={{
                   width: `${pricing.progressPercent}%`,
                   height: '100%',
                   background: pricing.isMinOrderMet
                     ? 'linear-gradient(90deg, #10B981, #059669)'
-                    : 'linear-gradient(90deg, #F59E0B, #D97706)',
+                    : 'linear-gradient(90deg, #C79658, #9A6B32)',
                   borderRadius: '99px',
                   transition: 'width 0.4s ease'
                 }} />
@@ -383,43 +396,45 @@ export default function Cart() {
 
               {/* 1-Tap Quick Add Upsell Carousel (when below ₹299 - Category Aware) */}
               {!pricing.isMinOrderMet && quickAddItems.length > 0 && (
-                <div style={{ marginTop: '4px', paddingTop: '10px', borderTop: '1px dashed rgba(180, 83, 9, 0.2)' }}>
-                  <span style={{ fontSize: '11px', fontWeight: 800, color: '#92400E', display: 'block', marginBottom: '8px' }}>
-                    💡 Quick Add {dominantCategory === 'tailoring' ? 'Tailoring Tools' : 'Items'} to Reach ₹299:
+                <div style={{ marginTop: '2px', paddingTop: '12px', borderTop: '1px dashed rgba(154, 107, 50, 0.22)' }}>
+                  <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#786348', display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '10px' }}>
+                    <Sparkles size={13} color="#9A6B32" />
+                    Quick Add {dominantCategory === 'tailoring' ? 'Tailoring Tools' : 'Items'} to Reach ₹299
                   </span>
-                  <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '4px', scrollbarWidth: 'none' }}>
+                  <div style={{ display: 'flex', gap: '10px', overflowX: 'auto', paddingBottom: '4px', scrollbarWidth: 'none' }}>
                     {quickAddItems.map(p => {
                       const pPrice = Number(p.price || 0);
                       return (
                         <div key={p.id} style={{
                           display: 'flex',
                           alignItems: 'center',
-                          gap: '8px',
+                          gap: '9px',
                           background: '#FFFFFF',
-                          borderRadius: '10px',
-                          padding: '6px 8px',
-                          border: '1px solid #FDE68A',
+                          borderRadius: '12px',
+                          padding: '7px 9px',
+                          border: '1px solid #E8DFD1',
+                          boxShadow: '0 2px 8px rgba(30, 41, 59, 0.03)',
                           flexShrink: 0,
-                          maxWidth: '220px'
+                          maxWidth: '230px'
                         }}>
-                          <img src={getProductImage(p)} alt="" style={{ width: '34px', height: '34px', borderRadius: '6px', objectFit: 'cover' }} />
+                          <img src={getProductImage(p)} alt="" style={{ width: '36px', height: '36px', borderRadius: '8px', objectFit: 'cover' }} />
                           <div style={{ minWidth: 0, flex: 1 }}>
-                            <p style={{ fontSize: '11px', fontWeight: 800, color: '#0F172A', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                            <p style={{ fontSize: '11.5px', fontWeight: 600, color: '#1E293B', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                               {p.name}
                             </p>
-                            <span style={{ fontSize: '11px', fontWeight: 900, color: '#D97706' }}>₹{pPrice.toFixed(0)}</span>
+                            <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#9A6B32' }}>₹{pPrice.toFixed(0)}</span>
                           </div>
                           <button
                             type="button"
                             onClick={() => addToCart(p, 1)}
                             style={{
-                              background: '#0F172A',
-                              color: '#FFFFFF',
-                              border: 'none',
-                              borderRadius: '6px',
-                              padding: '4px 8px',
-                              fontSize: '10.5px',
-                              fontWeight: 800,
+                              background: '#1E293B',
+                              color: '#FAF7F2',
+                              border: '1px solid rgba(184, 131, 70, 0.35)',
+                              borderRadius: '9999px',
+                              padding: '5px 10px',
+                              fontSize: '11px',
+                              fontWeight: 600,
                               cursor: 'pointer',
                               whiteSpace: 'nowrap'
                             }}
@@ -440,27 +455,27 @@ export default function Cart() {
               const itemQty = Number(item?.quantity || 1);
 
               return (
-                <div key={item.id || Math.random()} className="cart-item-row" style={{ background:'rgba(255, 255, 255, 0.82)', backdropFilter:'blur(24px)', WebkitBackdropFilter:'blur(24px)', borderRadius:'20px', padding:'14px', display:'flex', gap:'12px', boxShadow:'0 10px 32px rgba(15,23,42,0.06)', border:'1px solid rgba(255, 255, 255, 0.9)', alignItems:'flex-start', position:'relative', boxSizing:'border-box', width:'100%' }}>
+                <div key={item.id || Math.random()} className="cart-item-row" style={{ background:'#FFFFFF', borderRadius:'20px', padding:'16px', display:'flex', gap:'14px', boxShadow:'0 10px 28px -8px rgba(30,41,59,0.06)', border:'1px solid #EAE2D6', alignItems:'flex-start', position:'relative', boxSizing:'border-box', width:'100%' }}>
                   {/* Image */}
-                  <div className="cart-item-img" style={{ width:'80px', height:'80px', borderRadius:'16px', overflow:'hidden', background:'rgba(241,245,249,0.8)', flexShrink:0, boxShadow:'0 4px 14px rgba(0,0,0,0.06)' }}>
+                  <div className="cart-item-img" style={{ width:'84px', height:'84px', borderRadius:'14px', overflow:'hidden', background:'#FAF8F4', border:'1px solid #EFEAE0', flexShrink:0 }}>
                     <img src={getProductImage(item)} alt={item.name || 'Item'}
-                      style={{ width:'100%', height:'100%', objectFit:'cover', borderRadius:'20px' }} />
+                      style={{ width:'100%', height:'100%', objectFit:'cover' }} />
                   </div>
 
                   {/* Info */}
                   <div style={{ flex:1, minWidth:0, overflow:'hidden' }}>
-                    <p style={{ fontWeight:800, fontSize:'14px', color:'#0F172A', marginBottom:'4px', overflow:'hidden', display:'-webkit-box', WebkitLineClamp:2, WebkitBoxOrient:'vertical', letterSpacing:'-0.2px', lineHeight:1.3 }}>{item.name}</p>
+                    <p style={{ fontWeight:600, fontSize:'14.5px', color:'#1E293B', marginBottom:'5px', overflow:'hidden', display:'-webkit-box', WebkitLineClamp:2, WebkitBoxOrient:'vertical', letterSpacing:'-0.01em', lineHeight:1.35 }}>{item.name}</p>
                     
                     {/* Variant Info Badge */}
                     {(item.size || item.color) && (
                       <div style={{ display:'flex', alignItems:'center', gap:'6px', marginBottom:'6px', flexWrap:'wrap' }}>
                         {item.size && (
-                          <span style={{ fontSize:'11px', fontWeight:700, color:'#0F172A', background:'#F1F5F9', border:'1px solid #E2E8F0', padding:'2px 7px', borderRadius:'6px' }}>
+                          <span style={{ fontSize:'11px', fontWeight:600, color:'#1E293B', background:'#FAF8F4', border:'1px solid #E5DDD0', padding:'2px 8px', borderRadius:'6px' }}>
                             Size: {item.size}
                           </span>
                         )}
                         {item.color && (
-                          <span style={{ display:'inline-flex', alignItems:'center', gap:'5px', fontSize:'11px', fontWeight:700, color:'#0F172A', background:'#F1F5F9', border:'1px solid #E2E8F0', padding:'2px 7px', borderRadius:'6px' }}>
+                          <span style={{ display:'inline-flex', alignItems:'center', gap:'5px', fontSize:'11px', fontWeight:600, color:'#1E293B', background:'#FAF8F4', border:'1px solid #E5DDD0', padding:'2px 8px', borderRadius:'6px' }}>
                             {item.color_value && (
                               <span style={{ width:'8px', height:'8px', borderRadius:'50%', background:item.color_value, border:'1px solid rgba(0,0,0,0.2)' }} />
                             )}
@@ -472,9 +487,9 @@ export default function Cart() {
 
                     {item.unit && !item.size && <p style={{ fontSize:'12px', color:'#64748B', marginBottom:'8px', fontWeight:500 }}>{item.unit}</p>}
                     <div style={{ display:'flex', alignItems:'baseline', gap:'8px' }}>
-                      <span style={{ fontWeight:900, fontSize:'18px', color:'#0F172A' }}>₹{itemPrice.toFixed(0)}</span>
+                      <span style={{ fontWeight:700, fontSize:'18px', color:'#1E293B' }}>₹{itemPrice.toFixed(0)}</span>
                       {itemOrigPrice > itemPrice && (
-                        <span style={{ fontSize:'13px', color:'#94A3B8', textDecoration:'line-through', fontWeight:500 }}>₹{itemOrigPrice.toFixed(0)}</span>
+                        <span style={{ fontSize:'13px', color:'#94A3B8', textDecoration:'line-through', fontWeight:400 }}>₹{itemOrigPrice.toFixed(0)}</span>
                       )}
                     </div>
                   </div>
@@ -483,23 +498,23 @@ export default function Cart() {
                   <div style={{ display:'flex', flexDirection:'column', alignItems:'flex-end', gap:'10px', flexShrink:0, minWidth:0 }}>
                     <button onClick={() => removeFromCart(item.id)}
                       title="Remove item"
-                      style={{ padding:'8px', borderRadius:'9999px', background:'rgba(239,68,68,0.1)', color:'#EF4444', border:'none', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', transition:'all .2s' }}>
-                      <Trash2 size={16} />
+                      style={{ padding:'7px', borderRadius:'9999px', background:'#FEF2F2', color:'#DC2626', border:'1px solid #FECACA', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', transition:'all .2s' }}>
+                      <Trash2 size={15} />
                     </button>
 
-                    <div style={{ display:'flex', alignItems:'center', background:'rgba(241,245,249,0.8)', borderRadius:'9999px', border:'1px solid rgba(226,232,240,0.8)', padding:'4px 8px' }}>
+                    <div style={{ display:'flex', alignItems:'center', background:'#FAF8F4', borderRadius:'9999px', border:'1px solid #E5DDD0', padding:'3px 7px' }}>
                       <button onClick={() => updateCartQuantity(item.id, itemQty - 1)}
-                        style={{ padding:'4px 8px', background:'none', border:'none', cursor:'pointer', color:'#0F172A', display:'flex', alignItems:'center' }}>
+                        style={{ padding:'4px 7px', background:'none', border:'none', cursor:'pointer', color:'#1E293B', display:'flex', alignItems:'center' }}>
                         <Minus size={14} />
                       </button>
-                      <span style={{ padding:'0 6px', fontWeight:900, fontSize:'14px', color:'#0F172A', minWidth:'24px', textAlign:'center' }}>{itemQty}</span>
+                      <span style={{ padding:'0 6px', fontWeight:700, fontSize:'14px', color:'#1E293B', minWidth:'24px', textAlign:'center' }}>{itemQty}</span>
                       <button onClick={() => updateCartQuantity(item.id, itemQty + 1)}
-                        style={{ padding:'4px 8px', background:'none', border:'none', cursor:'pointer', color:'#0F172A', display:'flex', alignItems:'center' }}>
+                        style={{ padding:'4px 7px', background:'none', border:'none', cursor:'pointer', color:'#1E293B', display:'flex', alignItems:'center' }}>
                         <Plus size={14} />
                       </button>
                     </div>
 
-                    <span style={{ fontSize:'14px', fontWeight:900, color:'#0F172A' }}>
+                    <span style={{ fontSize:'14px', fontWeight:700, color:'#1E293B' }}>
                       ₹{(itemPrice * itemQty).toFixed(0)}
                     </span>
                   </div>
@@ -507,11 +522,11 @@ export default function Cart() {
               );
             })}
 
-            {/* ── FREQUENTLY BOUGHT TOGETHER (Matching Image 2) ── */}
+            {/* ── FREQUENTLY BOUGHT TOGETHER ── */}
             {fbtCandidates.length > 0 && safeCart.length > 0 && (
               <div style={{ marginTop: '8px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-                  <h3 style={{ fontSize: '18px', fontWeight: 900, color: '#0F172A', margin: 0, letterSpacing: '-0.3px' }}>
+                  <h3 style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontSize: '20px', fontWeight: 700, color: '#1E293B', margin: 0, letterSpacing: '-0.02em' }}>
                     Frequently Bought Together
                   </h3>
                   <button
@@ -519,9 +534,9 @@ export default function Cart() {
                     onClick={() => setFbtExpanded(!fbtExpanded)}
                     style={{
                       width: '32px', height: '32px', borderRadius: '10px',
-                      background: '#FFFFFF', border: '1px solid #E2E8F0',
+                      background: '#FFFFFF', border: '1px solid #E5DDD0',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      cursor: 'pointer', color: '#0F172A', transition: 'all .2s'
+                      cursor: 'pointer', color: '#1E293B', transition: 'all .2s'
                     }}
                     title={fbtExpanded ? "Collapse" : "Expand"}
                   >
@@ -533,23 +548,23 @@ export default function Cart() {
                   <div style={{
                     background: '#FFFFFF',
                     borderRadius: '20px',
-                    border: '1.5px solid #E2E8F0',
+                    border: '1px solid #EAE2D6',
                     overflow: 'hidden',
-                    boxShadow: '0 6px 20px rgba(15,23,42,0.04)'
+                    boxShadow: '0 8px 24px -6px rgba(30,41,59,0.05)'
                   }}>
 
-                    {/* 1. Primary Product in Cart (Image 2 Row 1) */}
+                    {/* 1. Primary Product in Cart */}
                     {safeCart[0] && (
                       <div style={{
                         padding: '14px 16px',
                         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                        gap: '12px', background: '#FAFCFF', borderBottom: '1px solid #F1F5F9'
+                        gap: '12px', background: '#FCFBF8', borderBottom: '1px solid #EFEAE0'
                       }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0, flex: 1 }}>
                           <div style={{
                             width: '64px', height: '64px', borderRadius: '12px',
-                            overflow: 'hidden', background: '#F1F5F9', flexShrink: 0,
-                            border: '1px solid #E2E8F0'
+                            overflow: 'hidden', background: '#FAF8F4', flexShrink: 0,
+                            border: '1px solid #E5DDD0'
                           }}>
                             <img
                               src={getProductImage(safeCart[0])}
@@ -559,18 +574,18 @@ export default function Cart() {
                           </div>
 
                           <div style={{ minWidth: 0 }}>
-                            <p style={{ fontSize: '12px', color: '#64748B', fontWeight: 700, margin: '0 0 2px' }}>
-                              Asmalabel • <span style={{ color: '#0F172A' }}>This product</span>
+                            <p style={{ fontSize: '12px', color: '#9A6B32', fontWeight: 600, margin: '0 0 2px' }}>
+                              Asmalabel · <span style={{ color: '#475569' }}>In your bag</span>
                             </p>
                             <p style={{
-                              fontSize: '13.5px', fontWeight: 800, color: '#0F172A', margin: '0 0 4px',
+                              fontSize: '13.5px', fontWeight: 600, color: '#1E293B', margin: '0 0 4px',
                               overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'
                             }}>
                               {safeCart[0].name}
                             </p>
                             <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px' }}>
                               {safeCart[0].original_price > safeCart[0].price && (
-                                <span style={{ fontSize: '12px', fontWeight: 800, color: '#16A34A' }}>
+                                <span style={{ fontSize: '12px', fontWeight: 600, color: '#15803D' }}>
                                   ↓ {Math.round(((safeCart[0].original_price - safeCart[0].price) / safeCart[0].original_price) * 100)}%
                                 </span>
                               )}
@@ -579,7 +594,7 @@ export default function Cart() {
                                   ₹{Number(safeCart[0].original_price).toFixed(0)}
                                 </span>
                               )}
-                              <span style={{ fontSize: '14.5px', fontWeight: 900, color: '#0F172A' }}>
+                              <span style={{ fontSize: '14.5px', fontWeight: 700, color: '#1E293B' }}>
                                 ₹{Number(safeCart[0].price).toFixed(0)}
                               </span>
                             </div>
@@ -589,7 +604,7 @@ export default function Cart() {
                         {/* Locked In-Cart Checkbox */}
                         <div style={{
                           width: '22px', height: '22px', borderRadius: '6px',
-                          background: '#CBD5E1', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                          background: '#B88346', display: 'flex', alignItems: 'center', justifyContent: 'center',
                           color: '#FFFFFF', flexShrink: 0
                         }}>
                           <Check size={14} strokeWidth={3} />
@@ -661,10 +676,10 @@ export default function Cart() {
                           {/* Interactive Checkbox */}
                           <div style={{
                             width: '22px', height: '22px', borderRadius: '6px',
-                            border: isChecked ? '2px solid #0F172A' : '2px solid #CBD5E1',
-                            background: isChecked ? '#0F172A' : '#FFFFFF',
+                            border: isChecked ? '2px solid #1E293B' : '2px solid #D6CBB8',
+                            background: isChecked ? '#1E293B' : '#FFFFFF',
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
-                            color: '#FFFFFF', flexShrink: 0, transition: 'all .15s'
+                            color: '#FAF7F2', flexShrink: 0, transition: 'all .15s'
                           }}>
                             {isChecked && <Check size={14} strokeWidth={3} />}
                           </div>
@@ -673,14 +688,14 @@ export default function Cart() {
                     })}
 
                     {/* 3. Bottom Action Button */}
-                    <div style={{ padding: '12px 16px', background: '#F8FAFC', borderTop: '1px solid #E2E8F0' }}>
+                    <div style={{ padding: '12px 16px', background: '#FAF8F4', borderTop: '1px solid #EFEAE0' }}>
                       {fbtAddedMsg ? (
                         <div style={{
-                          width: '100%', padding: '12px', borderRadius: '12px',
-                          background: '#DCFCE7', color: '#166534', fontWeight: 800,
+                          width: '100%', padding: '12px', borderRadius: '9999px',
+                          background: '#DCFCE7', color: '#166534', fontWeight: 600,
                           fontSize: '13.5px', textAlign: 'center', border: '1px solid #86EFAC'
                         }}>
-                          ✓ Added to Cart Successfully!
+                          ✓ Added to Cart Successfully
                         </div>
                       ) : (
                         <button
@@ -688,13 +703,14 @@ export default function Cart() {
                           onClick={handleAddFbtToCart}
                           disabled={selectedFbtCount === 0}
                           style={{
-                            width: '100%', padding: '12px', borderRadius: '12px',
-                            background: selectedFbtCount > 0 ? '#0F172A' : '#F1F5F9',
-                            color: selectedFbtCount > 0 ? '#FFFFFF' : '#94A3B8',
-                            fontWeight: 900, fontSize: '13.5px', border: 'none',
+                            width: '100%', padding: '12px', borderRadius: '9999px',
+                            background: selectedFbtCount > 0 ? 'linear-gradient(135deg, #243447 0%, #16202C 100%)' : '#EFEAE0',
+                            color: selectedFbtCount > 0 ? '#FAF7F2' : '#94A3B8',
+                            fontWeight: 600, fontSize: '13.5px',
+                            border: selectedFbtCount > 0 ? '1px solid rgba(184, 131, 70, 0.35)' : '1px solid #E5DDD0',
                             cursor: selectedFbtCount > 0 ? 'pointer' : 'not-allowed',
                             transition: 'all .15s',
-                            boxShadow: selectedFbtCount > 0 ? '0 4px 12px rgba(15,23,42,0.15)' : 'none'
+                            boxShadow: selectedFbtCount > 0 ? '0 8px 20px rgba(15,23,42,0.16)' : 'none'
                           }}
                         >
                           Add {selectedFbtCount} {selectedFbtCount === 1 ? 'item' : 'items'} to cart
@@ -708,67 +724,75 @@ export default function Cart() {
             )}
           </div>
 
-          {/* Right Column: Order Summary Glass Card */}
+          {/* Right Column: Order Summary Atelier Card */}
           <div style={{ display:'flex', flexDirection:'column', gap:'16px' }}>
 
-            <div className="cart-summary-card" style={{ background:'rgba(255, 255, 255, 0.85)', backdropFilter:'blur(28px)', WebkitBackdropFilter:'blur(28px)', borderRadius:'28px', padding:'24px', boxShadow:'0 20px 48px -8px rgba(15,23,42,0.12)', border:'1px solid rgba(255, 255, 255, 0.95)', height:'fit-content' }}>
-              <h2 style={{ fontWeight:900, fontSize:'20px', color:'#0F172A', marginBottom:'20px', letterSpacing:'-0.4px' }}>Order Summary</h2>
+            <div className="cart-summary-card" style={{ background:'#FFFFFF', borderRadius:'24px', padding:'26px', boxShadow:'0 20px 44px -10px rgba(30,41,59,0.08)', border:'1px solid #EAE2D6', height:'fit-content' }}>
+              <h2 style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontWeight:700, fontSize:'22px', color:'#1E293B', marginBottom:'20px', letterSpacing:'-0.02em' }}>Order Summary</h2>
 
               {pricing.totalSavings > 0 && (
-                <div style={{ display:'flex', alignItems:'center', gap:'8px', background:'rgba(48,209,88,0.12)', border:'1px solid rgba(48,209,88,0.3)', borderRadius:'9999px', padding:'10px 16px', marginBottom:'20px' }}>
-                  <Tag size={16} color="#16A34A" />
-                  <span style={{ fontSize:'13px', fontWeight:800, color:'#166534' }}>You save ₹{pricing.totalSavings.toFixed(0)} on this order!</span>
+                <div style={{ display:'flex', alignItems:'center', gap:'8px', background:'#F0FDF4', border:'1px solid #BBF7D0', borderRadius:'9999px', padding:'10px 16px', marginBottom:'20px' }}>
+                  <Tag size={15} color="#15803D" />
+                  <span style={{ fontSize:'13px', fontWeight:600, color:'#166534' }}>You save ₹{pricing.totalSavings.toFixed(0)} on this order</span>
                 </div>
               )}
 
               <div style={{ display:'flex', flexDirection:'column', gap:'14px', marginBottom:'24px' }}>
                 {[
                   ['Product Subtotal', `₹${pricing.rawSubtotal.toFixed(0)}`],
-                  ['Delivery Across India', 'FREE (₹0)', '#16A34A'],
-                  ...(pricing.totalSavings > 0 ? [['Discount Savings', `-₹${pricing.totalSavings.toFixed(0)}`, '#16A34A']] : []),
+                  ['Delivery Across India', 'FREE (₹0)', '#15803D'],
+                  ...(pricing.totalSavings > 0 ? [['Discount Savings', `-₹${pricing.totalSavings.toFixed(0)}`, '#15803D']] : []),
                 ].map(([label, value, color]) => (
                   <div key={label} style={{ display:'flex', justifyContent:'space-between', alignItems:'center' }}>
-                    <span style={{ fontSize:'14px', color:'#64748B', fontWeight:600 }}>{label}</span>
-                    <span style={{ fontSize:'14px', fontWeight:800, color: color || '#0F172A' }}>{value}</span>
+                    <span style={{ fontSize:'14px', color:'#475569', fontWeight:500 }}>{label}</span>
+                    <span style={{ fontSize:'14px', fontWeight:600, color: color || '#1E293B' }}>{value}</span>
                   </div>
                 ))}
-                <div style={{ borderTop:'1px solid rgba(226,232,240,0.8)', paddingTop:'14px', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
-                  <span style={{ fontWeight:800, fontSize:'16px', color:'#0F172A' }}>Total Payable</span>
-                  <span style={{ fontWeight:900, fontSize:'24px', color:'#0F172A', letterSpacing:'-0.5px' }}>₹{pricing.finalPayable.toFixed(0)}</span>
+                <div style={{ borderTop:'1px solid #EFEAE0', paddingTop:'14px', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+                  <span style={{ fontWeight:700, fontSize:'16px', color:'#1E293B' }}>Total Payable</span>
+                  <span style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontWeight:700, fontSize:'26px', color:'#1E293B', letterSpacing:'-0.02em' }}>₹{pricing.finalPayable.toFixed(0)}</span>
                 </div>
               </div>
 
               {/* Checkout Button */}
               <button
-                className="sh-btn"
                 style={{
                   width: '100%',
+                  display: 'flex',
+                  alignItems: 'center',
                   justifyContent: 'center',
+                  gap: '8px',
+                  borderRadius: '9999px',
                   height: '52px',
                   background: pricing.isMinOrderMet
-                    ? 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)'
-                    : '#94A3B8',
-                  cursor: pricing.isMinOrderMet ? 'pointer' : 'not-allowed',
-                  boxShadow: pricing.isMinOrderMet ? '0 8px 24px rgba(15,23,42,0.18)' : 'none',
-                  fontSize: '14px',
-                  fontWeight: 800
+                    ? 'linear-gradient(135deg, #243447 0%, #16202C 100%)'
+                    : '#F3ECE0',
+                  color: pricing.isMinOrderMet ? '#FAF7F2' : '#786348',
+                  border: pricing.isMinOrderMet
+                    ? '1px solid rgba(184, 131, 70, 0.45)'
+                    : '1px solid #DFD2BD',
+                  cursor: 'pointer',
+                  boxShadow: pricing.isMinOrderMet ? '0 10px 24px rgba(15,23,42,0.18)' : 'none',
+                  fontSize: '14.5px',
+                  fontWeight: 600,
+                  transition: 'all .2s'
                 }}
                 onClick={handleCheckout}
               >
                 {pricing.isMinOrderMet ? (
-                  <>Proceed to Checkout <ArrowRight size={18} /></>
+                  <>Proceed to Checkout <ArrowRight size={17} /></>
                 ) : (
                   <>Add ₹{pricing.minOrderDeficit} More to Checkout</>
                 )}
               </button>
 
               <button onClick={() => navigate('/')}
-                style={{ width:'100%', marginTop:'12px', padding:'13px', borderRadius:'9999px', border:'1px solid rgba(226,232,240,0.8)', background:'rgba(255,255,255,0.8)', fontWeight:800, fontSize:'14px', color:'#475569', cursor:'pointer' }}>
+                style={{ width:'100%', marginTop:'12px', padding:'13px', borderRadius:'9999px', border:'1px solid #E5DDD0', background:'#FFFFFF', fontWeight:600, fontSize:'14px', color:'#1E293B', cursor:'pointer' }}>
                 Continue Shopping
               </button>
 
-              <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:'6px', marginTop:'20px', fontSize:'12px', color:'#64748B', fontWeight:600 }}>
-                <ShieldCheck size={16} color="#30D158" /> Guaranteed 100% Encrypted Payment
+              <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:'6px', marginTop:'20px', fontSize:'12px', color:'#64748B', fontWeight:500 }}>
+                <ShieldCheck size={16} color="#15803D" /> Guaranteed 100% Encrypted Payment
               </div>
             </div>
 
@@ -780,10 +804,10 @@ export default function Cart() {
           <div className="pd-scroller-section" style={{ marginTop: '40px' }}>
             <div className="pd-scroller-header">
               <div>
-                <span className="pd-scroller-kicker">Frequently Explored</span>
-                <h2 className="pd-scroller-title">You may also like</h2>
+                <span className="pd-scroller-kicker" style={{ color:'#9A6B32' }}>Frequently Explored</span>
+                <h2 className="pd-scroller-title" style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontWeight:700, color:'#1E293B', letterSpacing:'-0.02em' }}>You may also like</h2>
               </div>
-              <button onClick={() => navigate('/')} className="pd-scroller-arrow-btn" title="View All">
+              <button onClick={() => navigate('/')} className="pd-scroller-arrow-btn" title="View All" style={{ borderColor:'#E5DDD0', color:'#1E293B' }}>
                 <ArrowRight size={16} />
               </button>
             </div>
@@ -872,12 +896,12 @@ export default function Cart() {
             </span>
           </div>
 
-          <h2 style={{ fontSize: '20px', fontWeight: 900, color: '#0F172A', margin: '0 0 10px', letterSpacing: '-0.3px', lineHeight: 1.3, textAlign: 'left' }}>
+          <h2 style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontSize: '21px', fontWeight: 700, color: '#1E293B', margin: '0 0 10px', letterSpacing: '-0.02em', lineHeight: 1.3, textAlign: 'left' }}>
             Why is Cash on Delivery (COD) Not Available?
           </h2>
 
-          <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: 1.75, margin: 0, fontWeight: 500, textAlign: 'left' }}>
-            To ensure <strong style={{ color: '#0F172A' }}>100% genuine products</strong>, fast 24–hour dispatch without delivery delays, and prevent fraudulent returns on custom tailoring tools, we currently accept secure instant UPI/Online payments only. Cash on Delivery verification support is coming soon!
+          <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: 1.75, margin: 0, fontWeight: 400, textAlign: 'left' }}>
+            To ensure <strong style={{ color: '#1E293B', fontWeight: 600 }}>100% genuine products</strong>, fast 24–hour dispatch without delivery delays, and prevent fraudulent returns on custom tailoring tools, we currently accept secure instant UPI/Online payments only. Cash on Delivery verification support is coming soon!
           </p>
         </div>
 
@@ -910,19 +934,21 @@ export default function Cart() {
             overflow: 'hidden'
           }}>
             {/* Header */}
-            <div style={{ padding: '18px 20px 14px', borderBottom: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#FFFFFF' }}>
+            <div style={{ padding: '18px 20px 14px', borderBottom: '1px solid #EFEAE0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#FAF8F4' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ fontSize: '22px' }}>{pricing.isMinOrderMet ? '🎉' : '🛍️'}</span>
+                <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: '#FFFFFF', border: '1px solid #E4D5BE', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Truck size={17} color={pricing.isMinOrderMet ? '#15803D' : '#9A6B32'} />
+                </div>
                 <div>
-                  <h3 style={{ fontSize: '15px', fontWeight: 900, color: '#0F172A', margin: 0 }}>
+                  <h3 style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontSize: '16.5px', fontWeight: 700, color: '#1E293B', margin: 0 }}>
                     {pricing.isMinOrderMet
-                      ? 'Minimum Order Reached! (₹299)'
+                      ? 'Minimum Order Reached (₹299)'
                       : `Add ₹${pricing.minOrderDeficit} more to checkout`}
                   </h3>
-                  <p style={{ fontSize: '11.5px', color: '#64748B', margin: '2px 0 0', fontWeight: 600 }}>
+                  <p style={{ fontSize: '12px', color: '#475569', margin: '2px 0 0', fontWeight: 500 }}>
                     {pricing.isMinOrderMet
-                      ? '🚚 100% Free Shipping Unlocked Across India'
-                      : `Minimum order value: ₹299 • 🚚 Free Shipping Across India`}
+                      ? 'Free shipping unlocked across India'
+                      : `Minimum order value: ₹299 · Free shipping across India`}
                   </p>
                 </div>
               </div>
@@ -931,10 +957,10 @@ export default function Cart() {
                 type="button"
                 onClick={() => setShowMinOrderModal(false)}
                 style={{
-                  background: '#F1F5F9', border: 'none', borderRadius: '50%',
+                  background: '#FFFFFF', border: '1px solid #E5DDD0', borderRadius: '50%',
                   width: '32px', height: '32px', display: 'flex', alignItems: 'center',
-                  justifyContent: 'center', cursor: 'pointer', color: '#64748B',
-                  fontWeight: 800, fontSize: '14px'
+                  justifyContent: 'center', cursor: 'pointer', color: '#475569',
+                  fontWeight: 700, fontSize: '14px'
                 }}
               >
                 ✕
@@ -942,20 +968,20 @@ export default function Cart() {
             </div>
 
             {/* Progress Bar inside Modal */}
-            <div style={{ padding: '12px 20px', background: '#F8FAFC', borderBottom: '1px solid #E2E8F0' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', fontWeight: 800, marginBottom: '6px' }}>
-                <span style={{ color: '#64748B' }}>Cart Total: <strong style={{ color: '#0F172A' }}>₹{pricing.rawSubtotal.toFixed(0)}</strong></span>
-                <span style={{ color: pricing.isMinOrderMet ? '#16A34A' : '#D97706' }}>
-                  {pricing.isMinOrderMet ? '✓ UNLOCKED' : `Target: ₹299 (${pricing.progressPercent}%)`}
+            <div style={{ padding: '12px 20px', background: '#FFFFFF', borderBottom: '1px solid #EFEAE0' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', fontWeight: 600, marginBottom: '6px' }}>
+                <span style={{ color: '#475569' }}>Cart Total: <strong style={{ color: '#1E293B' }}>₹{pricing.rawSubtotal.toFixed(0)}</strong></span>
+                <span style={{ color: pricing.isMinOrderMet ? '#15803D' : '#9A6B32' }}>
+                  {pricing.isMinOrderMet ? 'Unlocked' : `Target: ₹299 (${pricing.progressPercent}%)`}
                 </span>
               </div>
-              <div style={{ width: '100%', height: '8px', background: '#E2E8F0', borderRadius: '99px', overflow: 'hidden' }}>
+              <div style={{ width: '100%', height: '7px', background: '#EFEAE0', borderRadius: '99px', overflow: 'hidden' }}>
                 <div style={{
                   width: `${pricing.progressPercent}%`,
                   height: '100%',
                   background: pricing.isMinOrderMet
                     ? 'linear-gradient(90deg, #10B981, #059669)'
-                    : 'linear-gradient(90deg, #F59E0B, #D97706)',
+                    : 'linear-gradient(90deg, #C79658, #9A6B32)',
                   borderRadius: '99px',
                   transition: 'width 0.3s ease'
                 }} />
@@ -963,9 +989,9 @@ export default function Cart() {
             </div>
 
             {/* Recommended Products Body (Strictly Category-Aware) */}
-            <div style={{ flex: 1, overflowY: 'auto', padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <p style={{ fontSize: '11.5px', fontWeight: 800, color: '#475569', margin: '0 0 4px', textTransform: 'uppercase', letterSpacing: '.4px' }}>
-                💡 Quick Add {dominantCategory === 'tailoring' ? 'Tailoring Tools' : 'Items'} to Reach ₹299:
+            <div style={{ flex: 1, overflowY: 'auto', padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: '10px', background: '#FAF8F4' }}>
+              <p style={{ fontSize: '11.5px', fontWeight: 600, color: '#786348', margin: '0 0 4px', textTransform: 'uppercase', letterSpacing: '.5px', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                <Sparkles size={13} color="#9A6B32" /> Quick Add {dominantCategory === 'tailoring' ? 'Tailoring Tools' : 'Items'} to Reach ₹299
               </p>
 
               {quickAddItems.map(p => {
