@@ -71,7 +71,7 @@ export const sendOrderNotificationToAdmin = async (order, userInfo) => {
     
     // For development/testing - opens WhatsApp with the message
     if (window.confirm('Order placed successfully! Open WhatsApp to notify admin?')) {
-      window.open(whatsappUrl, '_blank');
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     }
     
     // Method 2: For production, integrate with WhatsApp Business API

@@ -3,9 +3,9 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import {
   Scissors, Package, Sparkles, ArrowRight, ChevronDown,
-  Star, Truck, Users, Shield, Heart, ShoppingCart,
+  Star, Truck, Users, Shield, ShieldCheck, Heart, ShoppingCart,
   Zap, TrendingUp, ChevronLeft, ChevronRight, Clock,
-  Eye, BadgeCheck, SlidersHorizontal, ArrowUpDown
+  Eye, BadgeCheck, SlidersHorizontal, ArrowUpDown, Baby, MessageCircle
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { supabase } from '../config/supabase';
@@ -71,6 +71,7 @@ const CONTENT = {
       { id: 'bottoms',     icon: 'Layers',      label: 'Bottoms' },
       { id: 'ethnic',      icon: 'Sparkles',    label: 'Ethnic' },
       { id: 'accessories', icon: 'ShoppingBag', label: 'Accessories' },
+      { id: 'kids',        icon: 'Baby',        label: 'Kids Wear' },
     ],
   },
 };
@@ -79,24 +80,13 @@ const CONTENT = {
 const fu = {hidden:{opacity:0,y:28},visible:{opacity:1,y:0,transition:{duration:.55,ease:[.22,1,.36,1]}}};
 const fuNoY = {hidden:{opacity:0,y:0},visible:{opacity:1,y:0,transition:{duration:.55,ease:[.22,1,.36,1]}}};
 const fl = {hidden:{opacity:0,x:-24},visible:{opacity:1,x:0,transition:{duration:.55,ease:[.22,1,.36,1]}}};
-const sg = {visible:{transition:{staggerChildren:.08}}};
-const sc = {hidden:{opacity:0,scale:.95},visible:{opacity:1,scale:1,transition:{duration:.5,ease:[.22,1,.36,1]}}};
 
 /* ─── Section ─────────────────────────────────────────────── */
 function Reveal({ children, style={}, v=fu }) {
   const ref = useRef(null);
-  const ok  = useInView(ref, { once:true, margin:'-60px' });
+  const ok  = useInView(ref, { once:true, amount: 0.02 });
   return (
     <motion.div ref={ref} initial="hidden" animate={ok?'visible':'hidden'} variants={v} style={style}>
-      {children}
-    </motion.div>
-  );
-}
-function StaggerReveal({ children, style={} }) {
-  const ref = useRef(null);
-  const ok  = useInView(ref, { once:true, margin:'-60px' });
-  return (
-    <motion.div ref={ref} initial="hidden" animate={ok?'visible':'hidden'} variants={sg} style={style}>
       {children}
     </motion.div>
   );
@@ -763,6 +753,7 @@ export default function Home() {
   const { activeCategory, setActiveCategory, isWomenSectionLocked, cmsData, cmsDraft, addToCart } = useApp();
   const [searchParams]          = useSearchParams();
   const searchQuery              = searchParams.get('q') || '';
+  const urlCategory              = searchParams.get('category');
   const isPreviewMode            = searchParams.get('preview') === 'draft';
   const activeCms                = isPreviewMode ? (cmsDraft || cmsData) : cmsData;
 
@@ -770,15 +761,18 @@ export default function Home() {
   const [quickViewProduct, setQuickViewProduct] = useState(null);
   const [loading,  setLoading]        = useState(true);
   const [sub,      setSub]            = useState('all');
-  const [newArrivals, setNewArrivals] = useState([]);
-  const [bestSellers, setBestSellers] = useState([]);
-  const [flashDeals,  setFlashDeals]  = useState([]);
   const [recentlyViewed, setRecentlyViewed] = useState([]);
 
   const productsRef = useRef(null);
   const filterRef   = useRef(null);
 
   const [isMobileMarqueeActive, setIsMobileMarqueeActive] = useState(false);
+
+  useEffect(() => {
+    if (urlCategory === 'tailoring' || (urlCategory === 'fashion' && !isWomenSectionLocked)) {
+      setActiveCategory(urlCategory);
+    }
+  }, [urlCategory, isWomenSectionLocked, setActiveCategory]);
 
   useEffect(() => {
     if (isWomenSectionLocked && activeCategory === 'fashion') {
@@ -824,7 +818,6 @@ export default function Home() {
 
   const [allCategoryProducts, setAllCategoryProducts] = useState([]);
   const productsCache = useRef({});
-  const featuredCache = useRef({});
 
   useEffect(() => { setSub('all'); }, [activeCategory]);
 
@@ -924,57 +917,38 @@ export default function Home() {
     return prodNorm === normSub || (p.sub_category || '').trim().toLowerCase() === sub.trim().toLowerCase();
   });
 
-  // Fetch featured sections according to CMS configuration with SWR cache
-  useEffect(() => {
-    const cacheKey = `${activeCategory}_${JSON.stringify(activeCms?.flashDeals || {})}_${JSON.stringify(activeCms?.newArrivals || {})}`;
-    
-    if (featuredCache.current[cacheKey]) {
-      const cached = featuredCache.current[cacheKey];
-      setNewArrivals(cached.newArrivals || []);
-      setBestSellers(cached.bestSellers || []);
-      setFlashDeals(cached.flashDeals || []);
+  // Derive Flash Deals, New Arrivals, and Top Picks directly from cached category products (0 redundant DB queries)
+  const cmsFlash = activeCms?.flashDeals || {};
+  const cmsNew   = activeCms?.newArrivals || {};
+  const cmsPicks = activeCms?.topPicks || {};
+
+  const flashDeals = (() => {
+    if (cmsFlash.selectedProductIds?.length > 0) {
+      const idSet = new Set(cmsFlash.selectedProductIds);
+      return allCategoryProducts.filter(p => idSet.has(p.id));
     }
+    return allCategoryProducts
+      .filter(p => p.original_price != null && Number(p.original_price) > Number(p.price))
+      .slice(0, cmsFlash.maxDisplay || 12);
+  })();
 
-    (async () => {
-      try {
-        const cmsFlash = activeCms?.flashDeals || {};
-        const cmsNew = activeCms?.newArrivals || {};
-        const cmsPicks = activeCms?.topPicks || {};
+  const newArrivals = (() => {
+    if (cmsNew.selectedProductIds?.length > 0 && cmsNew.mode === 'manual') {
+      const idSet = new Set(cmsNew.selectedProductIds);
+      return allCategoryProducts.filter(p => idSet.has(p.id));
+    }
+    return allCategoryProducts.slice(0, cmsNew.maxDisplay || 8);
+  })();
 
-        let flashQuery = supabase.from('products').select('*').eq('category', activeCategory).eq('active', true);
-        if (cmsFlash.selectedProductIds?.length > 0) {
-          flashQuery = flashQuery.in('id', cmsFlash.selectedProductIds);
-        } else {
-          flashQuery = flashQuery.not('original_price', 'is', null).order('created_at', { ascending: false }).limit(cmsFlash.maxDisplay || 12);
-        }
-
-        let newQuery = supabase.from('products').select('*').eq('category', activeCategory).eq('active', true);
-        if (cmsNew.selectedProductIds?.length > 0 && cmsNew.mode === 'manual') {
-          newQuery = newQuery.in('id', cmsNew.selectedProductIds);
-        } else {
-          newQuery = newQuery.order('created_at', { ascending: false }).limit(cmsNew.maxDisplay || 8);
-        }
-
-        let picksQuery = supabase.from('products').select('*').eq('category', activeCategory).eq('active', true);
-        if (cmsPicks.selectedProductIds?.length > 0) {
-          picksQuery = picksQuery.in('id', cmsPicks.selectedProductIds);
-        } else {
-          picksQuery = picksQuery.order('price', { ascending: false }).limit(cmsPicks.maxDisplay || 8);
-        }
-
-        const [n, b, f] = await Promise.all([newQuery, picksQuery, flashQuery]);
-
-        const nData = n.data || [];
-        const bData = b.data || [];
-        const fData = (f.data || []).filter(p => cmsFlash.selectedProductIds?.length > 0 || Number(p.original_price) > Number(p.price));
-
-        featuredCache.current[cacheKey] = { newArrivals: nData, bestSellers: bData, flashDeals: fData };
-        setNewArrivals(nData);
-        setBestSellers(bData);
-        setFlashDeals(fData);
-      } catch(err) { console.error('Featured fetch error:', err); }
-    })();
-  }, [activeCategory, activeCms]);
+  const bestSellers = (() => {
+    if (cmsPicks.selectedProductIds?.length > 0) {
+      const idSet = new Set(cmsPicks.selectedProductIds);
+      return allCategoryProducts.filter(p => idSet.has(p.id));
+    }
+    return [...allCategoryProducts]
+      .sort((a, b) => Number(b.price || 0) - Number(a.price || 0))
+      .slice(0, cmsPicks.maxDisplay || 8);
+  })();
 
   // Track recently viewed
   useEffect(() => {
@@ -997,10 +971,25 @@ export default function Home() {
         canonical="https://asmalabel.in/"
         schema={{
           "@context": "https://schema.org",
-          "@type": "WebSite",
+          "@type": "Store",
           "name": "Asmalabel",
           "alternateName": "Asma Label",
-          "url": "https://asmalabel.in/"
+          "url": "https://asmalabel.in/",
+          "logo": "https://asmalabel.in/logo.png",
+          "telephone": "+917013942909",
+          "priceRange": "₹₹",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Nellore",
+            "addressRegion": "Andhra Pradesh",
+            "postalCode": "524004",
+            "addressCountry": "IN"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "reviewCount": "240"
+          }
         }}
       />
 
@@ -1710,34 +1699,108 @@ export default function Home() {
         )}
 
         {!loading && products.length > 0 && (
-          <StaggerReveal>
-            <div className="sh-grid-products">
-              {[...products].sort((a, b) => {
-                if (sortBy === 'price-low') return a.price - b.price;
-                if (sortBy === 'price-high') return b.price - a.price;
-                if (sortBy === 'rating') return (b.rating || 4.8) - (a.rating || 4.8);
-                return 0;
-              }).map((p, idx) => (
-                <motion.div key={p.id} variants={sc} style={{ height: '100%', display: 'flex', flexDirection: 'column', minWidth: 0, width: '100%', maxWidth: '100%', boxSizing: 'border-box' }}>
-                  <ProductCard product={p} onQuickView={setQuickViewProduct} priority={idx < 6} />
-                </motion.div>
-              ))}
-            </div>
-          </StaggerReveal>
+          <div className="sh-grid-products">
+            {[...products].sort((a, b) => {
+              if (sortBy === 'price-low') return a.price - b.price;
+              if (sortBy === 'price-high') return b.price - a.price;
+              if (sortBy === 'rating') return (b.rating || 4.8) - (a.rating || 4.8);
+              return 0;
+            }).map((p, idx) => (
+              <div key={p.id} style={{ height: '100%', display: 'flex', flexDirection: 'column', minWidth: 0, width: '100%', maxWidth: '100%', boxSizing: 'border-box' }}>
+                <ProductCard product={p} onQuickView={setQuickViewProduct} priority={idx < 6} />
+              </div>
+            ))}
+          </div>
         )}
 
-        {!loading && products.length === 0 && (
-          <Reveal>
-            <div style={{textAlign:'center',padding:'80px 20px'}}>
-              <Scissors size={48} strokeWidth={1} color="#D0D0D0" style={{margin:'0 auto 20px'}}/>
-              <h3 style={{fontSize:'20px',fontWeight:800,color:'#0A0A0A',marginBottom:'8px'}}>
-                {searchQuery?`No results for "${searchQuery}"`:'No products yet'}
-              </h3>
-              <p style={{color:'#8E8E93',fontSize:'14px'}}>
-                {searchQuery?'Try a different search term':'Check back soon for new arrivals'}
-              </p>
+        {!loading && products.length === 0 && activeCategory === 'fashion' && sub === 'kids' && !searchQuery && (
+          <div style={{
+            maxWidth: '640px',
+            margin: '16px auto 32px',
+            padding: 'clamp(28px, 5vw, 44px) clamp(20px, 4vw, 36px)',
+            borderRadius: '28px',
+            background: 'linear-gradient(145deg, #FFF5F8 0%, #FFFFFF 55%, #EFF6FF 100%)',
+            border: '1.5px solid #FBCFE8',
+            boxShadow: '0 16px 40px rgba(219, 39, 119, 0.08)',
+            textAlign: 'center'
+          }}>
+            <div style={{
+              width: '68px', height: '68px', borderRadius: '50%',
+              background: 'linear-gradient(135deg, #EC4899, #8B5CF6)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              margin: '0 auto 18px', boxShadow: '0 8px 24px rgba(236, 72, 153, 0.28)'
+            }}>
+              <Baby size={32} color="#FFFFFF" />
             </div>
-          </Reveal>
+
+            <span style={{
+              display: 'inline-flex', alignItems: 'center', gap: '6px',
+              padding: '5px 14px', borderRadius: '99px',
+              background: '#FCE7F3', color: '#BE185D',
+              fontSize: '11px', fontWeight: 900, letterSpacing: '1px',
+              textTransform: 'uppercase', marginBottom: '12px'
+            }}>
+              <Sparkles size={12} /> Coming Soon · Kids Collection
+            </span>
+
+            <h3 style={{
+              fontSize: 'clamp(22px, 4vw, 30px)', fontWeight: 900,
+              color: '#0F172A', margin: '0 0 10px',
+              fontFamily: "'Playfair Display', Georgia, serif", letterSpacing: '-0.4px'
+            }}>
+              Kids Wear Collection Unveiling Soon!
+            </h3>
+
+            <p style={{
+              fontSize: '14px', color: '#475569', lineHeight: 1.7,
+              maxWidth: '480px', margin: '0 auto 24px', fontWeight: 500
+            }}>
+              We are crafting a charming new range of festive ethnic wear, soft cotton outfits, and everyday kids textiles. Tap below to get notified first on WhatsApp when it launches!
+            </p>
+
+            <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <a
+                href={`https://wa.me/917013942909?text=${encodeURIComponent("Hi Asmalabel! Please notify me as soon as the Kids Wear collection goes live! ✨")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: '8px',
+                  padding: '13px 24px', borderRadius: '99px',
+                  background: 'linear-gradient(135deg, #16A34A, #15803D)',
+                  color: '#FFFFFF', fontSize: '13.5px', fontWeight: 800,
+                  textDecoration: 'none', boxShadow: '0 8px 20px rgba(22, 163, 74, 0.28)'
+                }}
+              >
+                <MessageCircle size={17} /> Notify Me on WhatsApp
+              </a>
+
+              <button
+                type="button"
+                onClick={() => setSub('all')}
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: '6px',
+                  padding: '13px 22px', borderRadius: '99px',
+                  background: '#0F172A', color: '#FFFFFF',
+                  fontSize: '13.5px', fontWeight: 800, border: 'none',
+                  cursor: 'pointer'
+                }}
+              >
+                Browse Women&apos;s Collection <ArrowRight size={15} />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {!loading && products.length === 0 && !(activeCategory === 'fashion' && sub === 'kids' && !searchQuery) && (
+          <div style={{textAlign:'center',padding:'80px 20px'}}>
+            <Scissors size={48} strokeWidth={1} color="#D0D0D0" style={{margin:'0 auto 20px'}}/>
+            <h3 style={{fontSize:'20px',fontWeight:800,color:'#0A0A0A',marginBottom:'8px'}}>
+              {searchQuery?`No results for "${searchQuery}"`:'No products yet'}
+            </h3>
+            <p style={{color:'#8E8E93',fontSize:'14px'}}>
+              {searchQuery?'Try a different search term':'Check back soon for new arrivals'}
+            </p>
+          </div>
         )}
       </div>
 
@@ -1858,6 +1921,71 @@ export default function Home() {
             <Carousel>
               {recentlyViewed.map(p => <MiniCard key={p.id} product={p}/>)}
             </Carousel>
+          </div>
+        </div>
+      )}
+
+      {/* ══ TRUST & SOCIAL PROOF / DIRECT ORDER CONFIDENCE SECTION ══════════════════ */}
+      {!searchQuery && (
+        <div className="sh-container" style={{ margin: '40px auto 0', padding: '0 16px' }}>
+          <div style={{
+            background: '#FFFFFF',
+            borderRadius: '24px',
+            border: '1px solid #E2E8F0',
+            padding: 'clamp(22px, 4vw, 34px)',
+            boxShadow: '0 8px 28px rgba(15, 23, 42, 0.04)'
+          }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '22px' }}>
+              <div>
+                <span style={{ fontSize: '11px', fontWeight: 800, color: '#059669', textTransform: 'uppercase', letterSpacing: '1.2px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                  <ShieldCheck size={14} /> Verified Customer Trust · 4.9★ Storefront
+                </span>
+                <h2 style={{ fontSize: 'clamp(19px, 3vw, 25px)', fontWeight: 900, color: '#0F172A', margin: '4px 0 0', letterSpacing: '-0.4px' }}>
+                  Why 2,400+ Tailors &amp; Shoppers Order With Confidence
+                </h2>
+              </div>
+              <a
+                href={`https://wa.me/917013942909?text=${encodeURIComponent("Hi Asmalabel! I have a question before placing my order.")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: '8px',
+                  padding: '11px 20px', borderRadius: '99px',
+                  background: '#16A34A', color: '#FFFFFF',
+                  fontSize: '13px', fontWeight: 800, textDecoration: 'none',
+                  boxShadow: '0 6px 18px rgba(22, 163, 74, 0.25)',
+                  flexShrink: 0
+                }}
+              >
+                <MessageCircle size={16} /> Order Help on WhatsApp
+              </a>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
+              {[
+                { icon: BadgeCheck, color: '#16A34A', bg: '#F0FDF4', title: '100% Quality Inspected', desc: 'Every shear, needle pack, and outfit is hand-checked before dispatch.' },
+                { icon: Truck,      color: '#2563EB', bg: '#EFF6FF', title: 'Free Pan-India Shipping', desc: 'Dispatched within 24 hours from our Nellore center with live order tracking.' },
+                { icon: Shield,     color: '#7C3AED', bg: '#F5F3FF', title: 'Direct Verified UPI Pay', desc: 'Zero hidden gateway fees — instant verification & WhatsApp receipt.' },
+                { icon: Star,       color: '#D97706', bg: '#FFFBEB', title: 'Real Human Support',      desc: 'Questions on sizing or bulk tailoring orders? Reply in under 10 minutes.' },
+              ].map(({ icon: Icon, color, bg, title, desc }) => (
+                <div key={title} style={{
+                  padding: '16px', borderRadius: '16px',
+                  background: '#F8FAFC', border: '1px solid #E2E8F0',
+                  display: 'flex', alignItems: 'flex-start', gap: '12px'
+                }}>
+                  <div style={{
+                    width: '38px', height: '38px', borderRadius: '11px', background: bg,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
+                  }}>
+                    <Icon size={18} color={color} />
+                  </div>
+                  <div>
+                    <p style={{ fontSize: '13.5px', fontWeight: 800, color: '#0F172A', margin: '0 0 3px' }}>{title}</p>
+                    <p style={{ fontSize: '12px', color: '#64748B', margin: 0, lineHeight: 1.5 }}>{desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       )}

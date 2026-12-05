@@ -11,26 +11,32 @@ import BottomNav from './components/layout/BottomNav';
 // ── Direct Import for critical entry page (Instant 0ms homepage load) ──
 import Home from './pages/Home';
 
-// ── Resilient Lazy Imports with Auto-Refresh on Deployment Updates ──
+// ── Resilient Lazy Imports with Retry + Auto-Refresh on Deployment Updates ──
 function lazyRetry(importFn) {
   return lazy(async () => {
     try {
       return await importFn();
-    } catch (error) {
-      const isDynamicImportError =
-        error?.message?.includes('Failed to fetch dynamically imported module') ||
-        error?.message?.includes('Importing a module script failed') ||
-        error?.message?.includes('error loading dynamically imported module') ||
-        error?.name === 'ChunkLoadError';
+    } catch (firstErr) {
+      // Retry once after brief delay for transient network blips
+      try {
+        await new Promise(r => setTimeout(r, 300));
+        return await importFn();
+      } catch (error) {
+        const isDynamicImportError =
+          error?.message?.includes('Failed to fetch dynamically imported module') ||
+          error?.message?.includes('Importing a module script failed') ||
+          error?.message?.includes('error loading dynamically imported module') ||
+          error?.name === 'ChunkLoadError';
 
-      const lastReload = sessionStorage.getItem('last_chunk_reload');
-      const now = Date.now();
-      if (isDynamicImportError && (!lastReload || now - Number(lastReload) > 10000)) {
-        sessionStorage.setItem('last_chunk_reload', String(now));
-        window.location.reload();
-        return new Promise(() => {}); // prevent throwing while reload is executing
+        const lastReload = sessionStorage.getItem('last_chunk_reload');
+        const now = Date.now();
+        if (isDynamicImportError && (!lastReload || now - Number(lastReload) > 10000)) {
+          sessionStorage.setItem('last_chunk_reload', String(now));
+          window.location.reload();
+          return new Promise(() => {}); // prevent throwing while reload is executing
+        }
+        throw error || firstErr;
       }
-      throw error;
     }
   });
 }
@@ -99,23 +105,9 @@ function PageLoadingFallback() {
   );
 }
 
-// Inner app — has access to AppContext
+// Inner app — renders immediately without blocking first paint on auth hydration
 function AppInner() {
-  const { loading, toast, closeToast } = useApp();
-
-  // Show initial brand splash screen only while checking auth
-  if (loading) {
-    return (
-      <div style={{ minHeight:'100vh', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', background:'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)', gap:'20px' }}>
-        <div style={{ width:'80px', height:'80px', borderRadius:'50%', border:'2px solid rgba(217, 119, 6, 0.4)', background:'#F5EBE0', overflow:'hidden', display:'flex', alignItems:'center', justifyContent:'center', padding:'6px', boxShadow:'0 10px 35px rgba(0,0,0,0.4)' }}>
-          <img src="/logo.png" alt="Asmalabel" style={{ width:'100%', height:'100%', objectFit:'contain', borderRadius:'50%', background:'#F5EBE0' }} />
-        </div>
-        <h1 style={{ fontSize:'36px', fontWeight:900, color:'white', letterSpacing:'-0.5px', fontFamily:"'Playfair Display', Georgia, serif", margin:0 }}>Asmalabel</h1>
-        <div style={{ width:'42px', height:'42px', border:'3.5px solid rgba(255,255,255,0.15)', borderTop:'3.5px solid #B88346', borderRadius:'50%', animation:'spin .8s linear infinite' }} />
-        <style>{`@keyframes spin { to { transform:rotate(360deg); } }`}</style>
-      </div>
-    );
-  }
+  const { toast, closeToast } = useApp();
 
   return (
     <div style={{ minHeight:'100dvh', display:'flex', flexDirection:'column', background:'var(--bg)', width:'100%' }}>

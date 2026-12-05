@@ -5232,3 +5232,32 @@ button[title*="Move Down"] svg {
   }
 }
 
+/* ── GPU-Accelerated Product Card & Hover Micro-Interactions ── */
+@media (hover: hover) {
+  .sh-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.12) !important;
+    border-color: #CBD5E1 !important;
+  }
+  .sh-product-card:hover .sh-product-card-img {
+    transform: scale(1.04);
+  }
+  .sh-hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08) !important;
+  }
+  .card-action-btn:hover {
+    transform: scale(1.1);
+  }
+  .card-full-add-btn:hover:not(:disabled) {
+    transform: scale(1.02);
+  }
+}
+.card-action-btn:active {
+  transform: scale(0.9);
+}
+.card-full-add-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+

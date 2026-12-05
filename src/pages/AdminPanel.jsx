@@ -77,9 +77,19 @@ const ORDER_STATUS = [
 ];
 
 /* ── Print Label ──────────────────────────────────────────── */
+function escapeHtml(val) {
+  return String(val ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function printShippingLabel(order) {
   const addr = order.shipping_address || {};
-  const html = `<!DOCTYPE html><html><head><title>Label #${order.id.slice(0,8).toUpperCase()}</title>
+  const oid = escapeHtml(order.id.slice(0,8).toUpperCase());
+  const html = `<!DOCTYPE html><html><head><title>Label #${oid}</title>
   <style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;padding:20px}
   .wrap{max-width:580px;margin:0 auto;page-break-after:always;border:2px solid #000;padding:20px}
   .header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #000;padding-bottom:12px;margin-bottom:16px}
@@ -99,20 +109,21 @@ function printShippingLabel(order) {
   <div class="wrap">
   <div class="np" style="text-align:right;margin-bottom:14px"><button onclick="window.print()" style="padding:10px 24px;background:#000;color:white;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer">🖨 Print Label</button></div>
   <div class="header"><div><div class="brand">Asmalabel</div><div style="font-size:11px;color:#666;margin-top:2px">Ph: 7013942909 | as.businezzz@gmail.com</div></div>
-  <div class="oid">#${order.id.slice(0,8).toUpperCase()}<div style="font-size:11px;color:#666;font-weight:400;text-align:right;margin-top:3px">${new Date(order.created_at).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}</div></div></div>
-  <div class="box"><div class="lbl">📦 Deliver To</div><div class="name">${addr.fullName||'N/A'}</div>
-  <div class="ph">📞 +91 ${addr.phone||'N/A'}</div>
-  <div class="addr">${addr.houseNo||''}, ${addr.streetArea||''}<br>Near ${addr.landmark||'N/A'}<br>${addr.city||''}, ${addr.state||''}</div>
-  <div class="pin">PIN: ${addr.pincode||'N/A'}</div>${addr.email?`<div style="font-size:12px;color:#555;margin-top:6px">✉ ${addr.email}</div>`:''}</div>
+  <div class="oid">#${oid}<div style="font-size:11px;color:#666;font-weight:400;text-align:right;margin-top:3px">${escapeHtml(new Date(order.created_at).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}))}</div></div></div>
+  <div class="box"><div class="lbl">📦 Deliver To</div><div class="name">${escapeHtml(addr.fullName||'N/A')}</div>
+  <div class="ph">📞 +91 ${escapeHtml(addr.phone||'N/A')}</div>
+  <div class="addr">${escapeHtml(addr.houseNo||'')}, ${escapeHtml(addr.streetArea||'')}<br>Near ${escapeHtml(addr.landmark||'N/A')}<br>${escapeHtml(addr.city||'')}, ${escapeHtml(addr.state||'')}</div>
+  <div class="pin">PIN: ${escapeHtml(addr.pincode||'N/A')}</div>${addr.email?`<div style="font-size:12px;color:#555;margin-top:6px">✉ ${escapeHtml(addr.email)}</div>`:''}</div>
   <div class="box from"><div class="lbl">From</div><div class="fn">Shaik Asmath (Asmalabel)</div>
   <div class="fd">D.No. 25-2-1709,<br>Pragathi Nagar, Podalkur Road,<br>Nellore, Andhra Pradesh - 524004<br>Ph: 7013942909</div></div>
   <div class="box"><div class="lbl">Items</div><table><thead><tr><th>Product</th><th style="text-align:right">Qty</th><th style="text-align:right">Amount</th></tr></thead>
-  <tbody>${(order.items||[]).map(i=>`<tr><td>${i.name}</td><td style="text-align:right">${i.quantity}</td><td style="text-align:right">₹${(i.price*i.quantity).toFixed(0)}</td></tr>`).join('')}
-  <tr class="tot"><td colspan="2">Total</td><td style="text-align:right">₹${order.total_amount?.toFixed(0)}</td></tr></tbody></table>
+  <tbody>${(order.items||[]).map(i=>`<tr><td>${escapeHtml(i.name)}</td><td style="text-align:right">${Number(i.quantity||1)}</td><td style="text-align:right">₹${(Number(i.price||0)*Number(i.quantity||1)).toFixed(0)}</td></tr>`).join('')}
+  <tr class="tot"><td colspan="2">Total</td><td style="text-align:right">₹${Number(order.total_amount||0).toFixed(0)}</td></tr></tbody></table>
   <div class="badge">✓ Paid via UPI</div></div>
-  <div class="foot"><span>Order: ${order.id.slice(0,8).toUpperCase()} | ${new Date(order.created_at).toLocaleDateString('en-IN')} | ${order.status?.toUpperCase()}</span><span class="care">HANDLE WITH CARE</span></div>
+  <div class="foot"><span>Order: ${oid} | ${escapeHtml(new Date(order.created_at).toLocaleDateString('en-IN'))} | ${escapeHtml(order.status?.toUpperCase())}</span><span class="care">HANDLE WITH CARE</span></div>
   </div></body></html>`;
   const w = window.open('','_blank','width=700,height=900');
+  if (!w) return;
   w.document.write(html); w.document.close(); w.focus();
 }
 
@@ -136,6 +147,7 @@ const DEFAULT_FASHION_SUBCATS = [
   { key: 'ethnic', label: 'Ethnic & Kurtis', icon: 'Sparkles' },
   { key: 'fabrics', label: 'Fabrics & Textiles', icon: 'Layers' },
   { key: 'accessories', label: 'Accessories', icon: 'ShoppingBag' },
+  { key: 'kids', label: 'Kids Wear', icon: 'Baby' },
 ];
 
 /* ── Category & Subcategory Manager Modal ── */
@@ -2628,7 +2640,7 @@ function OrderCard({ order, onConfirm, onReject, onStatus, onDelete, confirming,
 
   function waMsg(msg) {
     const phone = addr.phone || '';
-    window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   }
 
   function handleCopyId(e) {
@@ -3630,7 +3642,7 @@ export default function AdminPanel() {
     try {
       await supabase.from('orders').update({ payment_status:'verified', status:'confirmed', verified_by:user.email, verified_at:new Date().toISOString() }).eq('id',order.id);
       const a = order.shipping_address||{};
-      window.open(`https://wa.me/91${a.phone}?text=${encodeURIComponent(`*PAYMENT VERIFIED - ${SHOP.shopName}*\n\nDear ${a.fullName},\n\nYour payment of Rs.${order.total_amount?.toFixed(0)} for Order #${order.id.slice(0,8).toUpperCase()} has been successfully verified!\n\n=========================================\nORDER SUMMARY:\n=========================================\nOrder ID: #${order.id.slice(0,8).toUpperCase()}\nAmount Paid: Rs.${order.total_amount?.toFixed(0)}\nPayment Method: UPI\nStatus: CONFIRMED\n\n=========================================\nNEXT STEPS:\n=========================================\n* Your order is being prepared\n* Estimated delivery: 3-7 business days\n* You will receive tracking details soon\n\nThank you for shopping with ${SHOP.shopName}!\n\nFor any queries, reply to this message or call us at +91 7013942909.\n\nHappy Shopping!`)}`, '_blank');
+      window.open(`https://wa.me/91${a.phone}?text=${encodeURIComponent(`*PAYMENT VERIFIED - ${SHOP.shopName}*\n\nDear ${a.fullName},\n\nYour payment of Rs.${order.total_amount?.toFixed(0)} for Order #${order.id.slice(0,8).toUpperCase()} has been successfully verified!\n\n=========================================\nORDER SUMMARY:\n=========================================\nOrder ID: #${order.id.slice(0,8).toUpperCase()}\nAmount Paid: Rs.${order.total_amount?.toFixed(0)}\nPayment Method: UPI\nStatus: CONFIRMED\n\n=========================================\nNEXT STEPS:\n=========================================\n* Your order is being prepared\n* Estimated delivery: 3-7 business days\n* You will receive tracking details soon\n\nThank you for shopping with ${SHOP.shopName}!\n\nFor any queries, reply to this message or call us at +91 7013942909.\n\nHappy Shopping!`)}`, '_blank', 'noopener,noreferrer');
       toast('Payment confirmed!','success');
       fetchOrders(); fetchCounts();
     } catch(err) { toast('Error: '+err.message,'error'); }
@@ -3641,7 +3653,7 @@ export default function AdminPanel() {
     try {
       await supabase.from('orders').update({ payment_status:'rejected', status:'payment_rejected', rejection_reason:reason||'Payment not verified' }).eq('id',order.id);
       const a = order.shipping_address||{};
-      window.open(`https://wa.me/91${a.phone}?text=${encodeURIComponent(`*PAYMENT FAILED - ${SHOP.shopName}*\n\nDear ${a.fullName},\n\nWe could not verify your payment for Order #${order.id.slice(0,8).toUpperCase()}.\n\n=========================================\nREASON:\n=========================================\n${reason||'Payment not received'}\n\n=========================================\nWHAT TO DO NEXT:\n=========================================\n* Please check your UPI app for transaction status\n* If amount was deducted, send us the screenshot\n* Or you can retry the payment\n\nContact us for immediate assistance:\nWhatsApp: +91 7013942909\nEmail: as.businezzz@gmail.com\n\nWe're here to help!`)}`, '_blank');
+      window.open(`https://wa.me/91${a.phone}?text=${encodeURIComponent(`*PAYMENT FAILED - ${SHOP.shopName}*\n\nDear ${a.fullName},\n\nWe could not verify your payment for Order #${order.id.slice(0,8).toUpperCase()}.\n\n=========================================\nREASON:\n=========================================\n${reason||'Payment not received'}\n\n=========================================\nWHAT TO DO NEXT:\n=========================================\n* Please check your UPI app for transaction status\n* If amount was deducted, send us the screenshot\n* Or you can retry the payment\n\nContact us for immediate assistance:\nWhatsApp: +91 7013942909\nEmail: as.businezzz@gmail.com\n\nWe're here to help!`)}`, '_blank', 'noopener,noreferrer');
       toast('Order rejected','warning');
       fetchOrders(); fetchCounts();
     } catch(err) { toast('Error: '+err.message,'error'); }
@@ -3736,31 +3748,32 @@ async function bulkConfirm() {
 
     function buildLabelHTML(order) {
       const addr = order.shipping_address || {};
+      const oid = escapeHtml(order.id.slice(0,8).toUpperCase());
       const items = (order.items||[]).map(i =>
-        `<tr><td>${i.name}</td><td>${i.quantity}</td><td align="right">Rs.${(i.price*i.quantity).toFixed(0)}</td></tr>`
+        `<tr><td>${escapeHtml(i.name)}</td><td>${Number(i.quantity||1)}</td><td align="right">Rs.${(Number(i.price||0)*Number(i.quantity||1)).toFixed(0)}</td></tr>`
       ).join('');
       return `<div class='label-card'>
-        <div class='lc-header'><span class='brand'>AS HUB</span><span class='oid'>ORDER #${order.id.slice(0,8).toUpperCase()}</span></div>
+        <div class='lc-header'><span class='brand'>Asmalabel</span><span class='oid'>ORDER #${oid}</span></div>
         <div class='box'>
           <p class='lbl'>DELIVER TO</p>
-          <p class='cname'>${addr.name||'Customer'}</p>
-          <p class='ph'>Ph: ${addr.phone||'N/A'}</p>
-          <p class='addr'>${[addr.house,addr.area,addr.city,addr.state].filter(Boolean).join(', ')}</p>
-          <p class='pin'>PIN: ${addr.pincode||''}</p>
+          <p class='cname'>${escapeHtml(addr.fullName||addr.name||'Customer')}</p>
+          <p class='ph'>Ph: ${escapeHtml(addr.phone||'N/A')}</p>
+          <p class='addr'>${escapeHtml([addr.houseNo||addr.house,addr.streetArea||addr.area,addr.city,addr.state].filter(Boolean).join(', '))}</p>
+          <p class='pin'>PIN: ${escapeHtml(addr.pincode||'')}</p>
         </div>
         <div class='box from'>
           <p class='lbl'>FROM (SHIPPER)</p>
-          <p class='fn'>AS HUB - Shaik Asmath</p>
+          <p class='fn'>Asmalabel - Shaik Asmath</p>
           <p class='fd'>D.No. 25-2-1709, Pragathi Nagar, Podalkur Road, Nellore, AP-524004 | Ph: 7013942909</p>
         </div>
         <div class='box items-box'>
           <p class='lbl'>ORDER ITEMS (${(order.items||[]).length})</p>
           <table><thead><tr><th>Item</th><th>Qty</th><th align="right">Price</th></tr></thead>
-          <tbody>${items}<tr class='tot'><td colspan='2'>TOTAL PAID (UPI)</td><td align="right">Rs.${order.total_amount}</td></tr></tbody></table>
-          ${order.utr_number?`<span class='badge'>UTR: ${order.utr_number}</span>`:''}
+          <tbody>${items}<tr class='tot'><td colspan='2'>TOTAL PAID (UPI)</td><td align="right">Rs.${Number(order.total_amount||0).toFixed(0)}</td></tr></tbody></table>
+          ${order.utr_number||order.utr?`<span class='badge'>UTR: ${escapeHtml(order.utr_number||order.utr)}</span>`:''}
         </div>
         <div class='ft'>
-          <span>PRINTED: ${new Date().toLocaleDateString('en-IN')} ${new Date().toLocaleTimeString('en-IN')}</span>
+          <span>PRINTED: ${escapeHtml(new Date().toLocaleDateString('en-IN'))} ${escapeHtml(new Date().toLocaleTimeString('en-IN'))}</span>
           <span class='care'>FRAGILE - HANDLE WITH CARE</span>
         </div>
       </div>`;

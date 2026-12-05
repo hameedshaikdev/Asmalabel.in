@@ -1,7 +1,6 @@
 import { useState, memo } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Heart, ShoppingCart, Star, Eye, Plus } from 'lucide-react';
+import { Heart, ShoppingCart, Star, Eye } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { getProductImage, parseProductTags } from '../../utils/productImages';
 
@@ -9,7 +8,6 @@ function ProductCardComponent({ product, onQuickView, priority = false }) {
   const { addToCart, addToWishlist, removeFromWishlist, isInWishlist } = useApp();
   const [added, setAdded] = useState(false);
   const [imgError, setImgError] = useState(false);
-  const [imgLoaded, setImgLoaded] = useState(false);
 
   if (!product) return null;
 
@@ -32,7 +30,8 @@ function ProductCardComponent({ product, onQuickView, priority = false }) {
   const handleWish = (e) => {
     e.preventDefault();
     if (!product.id) return;
-    inWishlist ? removeFromWishlist(product.id) : addToWishlist(product);
+    if (inWishlist) removeFromWishlist(product.id);
+    else addToWishlist(product);
   };
 
   const handleQuickViewClick = (e) => {
@@ -45,14 +44,9 @@ function ProductCardComponent({ product, onQuickView, priority = false }) {
     : getProductImage(product);
 
   return (
-    <Link to={`/product/${product.id}`} style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', height: '100%', width: '100%', minWidth: 0, boxSizing: 'border-box' }}>
-      <motion.div
-        whileHover={{
-          y: -5,
-          boxShadow: '0 16px 32px -10px rgba(15, 23, 42, 0.12)',
-          borderColor: '#CBD5E1'
-        }}
-        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+    <Link to={`/product/${product.id}`} className="sh-product-card-link" style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', height: '100%', width: '100%', minWidth: 0, boxSizing: 'border-box' }}>
+      <div
+        className="sh-product-card"
         style={{
           background: '#ffffff',
           borderRadius: '14px',
@@ -67,44 +61,26 @@ function ProductCardComponent({ product, onQuickView, priority = false }) {
           width: '100%',
           minWidth: 0,
           boxSizing: 'border-box',
-          transform: 'translateZ(0)',
-          contain: 'content',
+          transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease',
         }}>
 
-        {/* Image area with progressive shimmer loading & embedded rating pill */}
-        <div style={{ position: 'relative', width: '100%', aspectRatio: '1.02', overflow: 'hidden', background: '#F8FAFC', flexShrink: 0 }}>
-          {/* Shimmer skeleton placeholder while image loads */}
-          {!imgLoaded && !imgError && (
-            <div
-              className="sh-img-shimmer"
-              style={{
-                position: 'absolute', inset: 0,
-                background: 'linear-gradient(90deg, #F1F5F9 0%, #E2E8F0 50%, #F1F5F9 100%)',
-                backgroundSize: '200% 100%',
-                animation: 'shimmer 1.5s infinite',
-                zIndex: 1
-              }}
-            />
-          )}
-
-          <motion.img
+        {/* Image area */}
+        <div style={{ position: 'relative', width: '100%', aspectRatio: '1.02', overflow: 'hidden', background: '#FAF8FC', flexShrink: 0 }}>
+          <img
             src={imageUrl}
             alt={product.name || 'Product'}
             loading={priority ? 'eager' : 'lazy'}
-            decoding={priority ? 'sync' : 'async'}
-            fetchpriority={priority ? 'high' : 'low'}
-            onLoad={() => setImgLoaded(true)}
-            onError={() => { setImgError(true); setImgLoaded(true); }}
-            whileHover={{ scale: 1.04 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            decoding="async"
+            fetchPriority={priority ? 'high' : 'auto'}
+            onError={() => setImgError(true)}
+            className="sh-product-card-img"
             style={{
               width: '100%',
               height: '100%',
               objectFit: 'contain',
               background: '#FAF8FC',
               display: 'block',
-              opacity: imgLoaded ? 1 : 0,
-              transition: 'opacity 0.25s ease-in-out',
+              transition: 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
             }}
           />
 
@@ -163,10 +139,9 @@ function ProductCardComponent({ product, onQuickView, priority = false }) {
           )}
 
           {/* Top-Right Wishlist Button */}
-          <motion.button
+          <button
+            type="button"
             onClick={handleWish}
-            whileHover={{ scale: 1.12 }}
-            whileTap={{ scale: 0.88 }}
             title={inWishlist ? "Remove from Wishlist" : "Add to Wishlist"}
             className="card-action-btn card-wish-btn"
             style={{
@@ -177,17 +152,17 @@ function ProductCardComponent({ product, onQuickView, priority = false }) {
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               border: '1px solid rgba(226, 232, 240, 0.9)',
               cursor: 'pointer', boxShadow: '0 2px 6px rgba(0, 0, 0, 0.06)',
-              boxSizing: 'border-box', flexShrink: 0
+              boxSizing: 'border-box', flexShrink: 0,
+              transition: 'transform 0.15s ease'
             }}>
             <Heart size={13} fill={inWishlist ? '#EF4444' : 'none'} color={inWishlist ? '#EF4444' : '#475569'} />
-          </motion.button>
+          </button>
 
           {/* Top-Right Quick View Button */}
           {onQuickView && (
-            <motion.button
+            <button
+              type="button"
               onClick={handleQuickViewClick}
-              whileHover={{ scale: 1.12 }}
-              whileTap={{ scale: 0.88 }}
               title="Quick View"
               className="card-action-btn card-quickview-btn"
               style={{
@@ -198,10 +173,11 @@ function ProductCardComponent({ product, onQuickView, priority = false }) {
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 border: '1px solid rgba(226, 232, 240, 0.9)',
                 cursor: 'pointer', boxShadow: '0 2px 6px rgba(0, 0, 0, 0.06)',
-                boxSizing: 'border-box', flexShrink: 0
+                boxSizing: 'border-box', flexShrink: 0,
+                transition: 'transform 0.15s ease'
               }}>
               <Eye size={13} color="#475569" />
-            </motion.button>
+            </button>
           )}
         </div>
 
@@ -235,10 +211,9 @@ function ProductCardComponent({ product, onQuickView, priority = false }) {
           </div>
 
           {/* Compact Full-Width Add to Cart Button */}
-          <motion.button
+          <button
+            type="button"
             onClick={handleAdd}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.96 }}
             disabled={product.stock === 0}
             className="card-full-add-btn"
             style={{
@@ -263,7 +238,7 @@ function ProductCardComponent({ product, onQuickView, priority = false }) {
               border: 'none',
               cursor: product.stock === 0 ? 'not-allowed' : 'pointer',
               boxShadow: added ? '0 3px 10px rgba(16,185,129,.3)' : '0 2px 8px rgba(26,26,46,.2)',
-              transition: 'all 0.2s ease',
+              transition: 'transform 0.15s ease, background 0.2s ease',
               boxSizing: 'border-box'
             }}
           >
@@ -276,9 +251,9 @@ function ProductCardComponent({ product, onQuickView, priority = false }) {
                 <ShoppingCart size={12} strokeWidth={2.2} /> Add to Cart
               </>
             )}
-          </motion.button>
+          </button>
         </div>
-      </motion.div>
+      </div>
     </Link>
   );
 }

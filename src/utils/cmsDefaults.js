@@ -168,7 +168,8 @@ export const DEFAULT_CMS_DATA = {
       { id: 'tops',        label: 'Tops',        icon: 'Shirt',       active: true },
       { id: 'bottoms',     label: 'Bottoms',     icon: 'Layers',      active: true },
       { id: 'ethnic',      label: 'Ethnic',      icon: 'Sparkles',    active: true },
-      { id: 'accessories', icon: 'ShoppingBag', active: true },
+      { id: 'accessories', label: 'Accessories', icon: 'ShoppingBag', active: true },
+      { id: 'kids',        label: 'Kids Wear',   icon: 'Baby',        active: true },
     ]
   },
 

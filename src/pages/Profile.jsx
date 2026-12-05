@@ -223,7 +223,7 @@ export default function Profile() {
 
   function openWhatsAppHelp() {
     const msg = `Hello Asmalabel Support! 👋 I need assistance with my account / order.`;
-    window.open(`https://wa.me/${SHOP_WA}?text=${encodeURIComponent(msg)}`, '_blank');
+    window.open(`https://wa.me/${SHOP_WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   }
 
   if (loading || !user) return null;

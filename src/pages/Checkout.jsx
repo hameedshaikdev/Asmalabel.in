@@ -413,9 +413,9 @@ export default function Checkout() {
           color:       i.color || null,
           color_value: i.color_value || null,
           sku:         i.sku || null,
-          name:        i.name,
-          quantity:    i.quantity,
-          price:       i.price,
+          name:        String(i.name || 'Item').slice(0, 200),
+          quantity:    Math.max(1, Math.floor(Number(i.quantity) || 1)),
+          price:       Math.max(0, Number(i.price) || 0),
           image_url:   i.image_url || getProductImage(i),
         }))
       }]).select().single();
@@ -434,12 +434,25 @@ export default function Checkout() {
   async function handleScreenshotUpload(e) {
     const file = e.target.files[0];
     if (!file) return;
+    const allowedMimeTypes = {
+      'image/jpeg': 'jpg',
+      'image/png': 'png',
+      'image/webp': 'webp',
+    };
+    const safeExt = allowedMimeTypes[file.type];
+    if (!safeExt) {
+      alert('Please upload a valid image file (JPG, PNG, or WebP).');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      alert('Screenshot file must be smaller than 5 MB.');
+      return;
+    }
     setUploading(true);
     try {
-      const ext  = file.name.split('.').pop();
-      const path = `screenshots/${order.id}.${ext}`;
+      const path = `screenshots/${order.id}.${safeExt}`;
       const { error } = await supabase.storage
-        .from('payment-screenshots').upload(path, file, { upsert: true });
+        .from('payment-screenshots').upload(path, file, { upsert: true, contentType: file.type });
       if (error) throw error;
       const { data } = supabase.storage.from('payment-screenshots').getPublicUrl(path);
       setScreenshot(data.publicUrl);
@@ -495,7 +508,7 @@ export default function Checkout() {
         `Payment done via UPI - Please ship!`;
 
       clearCart();
-      window.open(`https://wa.me/${SHOP.whatsappNumber}?text=${msg}`, '_blank');
+      window.open(`https://wa.me/${SHOP.whatsappNumber}?text=${msg}`, '_blank', 'noopener,noreferrer');
       navigate(`/order-status/${order.id}`);
     } catch (err) {
       alert('Error submitting payment: ' + err.message);

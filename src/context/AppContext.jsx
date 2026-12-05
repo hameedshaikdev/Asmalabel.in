@@ -170,13 +170,19 @@ export function AppProvider({ children }) {
       ? data.collections.tailoring
       : DEFAULT_CMS_DATA.collections.tailoring;
 
+    const rawFashionSubs = Array.isArray(data.subcategories?.fashion) && data.subcategories.fashion.length > 0
+      ? data.subcategories.fashion.map(s => (s.id === 'accessories' && !s.label ? { ...s, label: 'Accessories' } : s))
+      : DEFAULT_CMS_DATA.subcategories.fashion;
+
+    const fashionSubsWithKids = rawFashionSubs.some(s => s.id === 'kids')
+      ? rawFashionSubs
+      : [...rawFashionSubs, { id: 'kids', label: 'Kids Wear', icon: 'Baby', active: true }];
+
     const subcategoriesData = {
       tailoring: Array.isArray(data.subcategories?.tailoring) && data.subcategories.tailoring.length > 0
         ? data.subcategories.tailoring
         : DEFAULT_CMS_DATA.subcategories.tailoring,
-      fashion: Array.isArray(data.subcategories?.fashion) && data.subcategories.fashion.length > 0
-        ? data.subcategories.fashion
-        : DEFAULT_CMS_DATA.subcategories.fashion,
+      fashion: fashionSubsWithKids,
     };
 
     const updated = {

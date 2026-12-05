@@ -27,12 +27,12 @@ const CW = { maxWidth:'1100px', margin:'0 auto', padding:'0 20px' };
 
 function R({ v=fu, children, style={} }) {
   const ref = useRef(null);
-  const ok  = useInView(ref, { once:true, margin:'-60px' });
+  const ok  = useInView(ref, { once:true, amount: 0.02 });
   return <motion.div ref={ref} initial="hidden" animate={ok?'visible':'hidden'} variants={v} style={style}>{children}</motion.div>;
 }
 function SR({ children, className='', style={} }) {
   const ref = useRef(null);
-  const ok  = useInView(ref, { once:true, margin:'-60px' });
+  const ok  = useInView(ref, { once:true, amount: 0.02 });
   return <motion.div ref={ref} initial="hidden" animate={ok?'visible':'hidden'} variants={sg} className={className} style={style}>{children}</motion.div>;
 }
 
@@ -71,29 +71,28 @@ function Accordion({ q, a }) {
 
 function FCard({ icon:Icon, title, desc, ic='#7C3AED', ib='#F5F3FF' }) {
   return (
-    <motion.div variants={si}
-      whileHover={{ y:-6, boxShadow:'0 16px 48px rgba(0,0,0,.10)' }}
-      transition={{ type:'spring', stiffness:300, damping:22 }}
-      className="about-card-item"
+    <div
+      className="about-card-item sh-hover-lift"
       style={{ background:'white', borderRadius:'20px', padding:'22px 20px',
-        border:'1px solid #F0F0F0', boxShadow:'0 2px 12px rgba(0,0,0,.06)' }}>
+        border:'1px solid #F0F0F0', boxShadow:'0 2px 12px rgba(0,0,0,.06)',
+        transition:'transform 0.22s ease, box-shadow 0.22s ease' }}>
       <div style={{ width:'44px', height:'44px', borderRadius:'14px', background:ib,
         display:'flex', alignItems:'center', justifyContent:'center', marginBottom:'14px' }}>
         <Icon size={20} strokeWidth={1.8} color={ic} />
       </div>
       <p style={{ fontSize:'14px', fontWeight:800, color:'#0A0A0A', marginBottom:'6px' }}>{title}</p>
       <p style={{ fontSize:'12px', color:'#8E8E93', lineHeight:1.6 }}>{desc}</p>
-    </motion.div>
+    </div>
   );
 }
 
 function RCard({ name, initials, bg, rating, text, product }) {
   return (
-    <motion.div variants={si}
-      whileHover={{ y:-5, boxShadow:'0 16px 48px rgba(0,0,0,.10)' }}
-      className="about-card-item"
+    <div
+      className="about-card-item sh-hover-lift"
       style={{ background:'white', borderRadius:'20px', padding:'20px',
-        border:'1px solid #F0F0F0', boxShadow:'0 2px 12px rgba(0,0,0,.06)' }}>
+        border:'1px solid #F0F0F0', boxShadow:'0 2px 12px rgba(0,0,0,.06)',
+        transition:'transform 0.22s ease, box-shadow 0.22s ease' }}>
       <div style={{ display:'flex', alignItems:'center', gap:'10px', marginBottom:'12px' }}>
         <div style={{ width:'40px', height:'40px', borderRadius:'50%', background:bg,
           display:'flex', alignItems:'center', justifyContent:'center',
@@ -111,7 +110,7 @@ function RCard({ name, initials, bg, rating, text, product }) {
       <p style={{ fontSize:'11px', color:'#8E8E93', display:'flex', alignItems:'center', gap:'4px' }}>
         <Package size={11}/> {product}
       </p>
-    </motion.div>
+    </div>
   );
 }
 
@@ -130,13 +129,18 @@ export default function About() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let active = true;
+    const timeoutId = setTimeout(() => {
+      if (active) setLoading(false);
+    }, 4500);
+
     async function fetchSocialStats() {
       try {
         const { data, error } = await supabase
           .from('social_media_stats')
           .select('*');
         if (error) throw error;
-        if (data && data.length > 0) {
+        if (active && data && data.length > 0) {
           const merged = { ...FALLBACK };
           data.forEach(item => {
             if (merged[item.platform]) {
@@ -154,10 +158,12 @@ export default function About() {
         // silently fall back to FALLBACK values already set in state
         console.error('Social stats fetch error:', err);
       } finally {
-        setLoading(false);
+        clearTimeout(timeoutId);
+        if (active) setLoading(false);
       }
     }
     fetchSocialStats();
+    return () => { active = false; clearTimeout(timeoutId); };
   }, []);
 
   const FEATURES = [
@@ -221,49 +227,48 @@ export default function About() {
       {/* HERO */}
       <div style={{ background:'linear-gradient(160deg,#1A1A2E 0%,#0F3460 100%)',
         position:'relative', overflow:'hidden', padding:'56px 20px 64px' }}>
-        <motion.div animate={{ scale:[1,1.3,1], opacity:[.3,.5,.3] }}
-          transition={{ duration:8, repeat:Infinity }}
-          style={{ position:'absolute', width:'500px', height:'500px', borderRadius:'50%',
-            background:'radial-gradient(circle,rgba(192,132,252,.3) 0%,transparent 70%)',
+        <div
+          style={{ position:'absolute', width:'460px', height:'460px', borderRadius:'50%',
+            background:'radial-gradient(circle,rgba(192,132,252,.26) 0%,transparent 70%)',
             top:'-150px', right:'-100px', pointerEvents:'none' }} />
         <div style={CW}>
-          <motion.div initial="hidden" animate="visible" variants={sg}>
-            <motion.div variants={fu} style={{ marginBottom:'14px' }}>
+          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
+            <div style={{ marginBottom:'14px' }}>
               <Badge color='#C084FC' bg='rgba(192,132,252,.15)' icon={Users}>
-                Trusted by 2,000+ Customers
+                Trusted by 2,400+ Customers
               </Badge>
-            </motion.div>
-            <motion.h1 variants={fu}
+            </div>
+            <h1
               style={{ fontSize:'clamp(28px,5vw,56px)', fontWeight:900, color:'white',
                 letterSpacing:'-1.5px', lineHeight:1.1, marginBottom:'12px', maxWidth:'700px' }}>
               About <span style={{ color:'#C084FC' }}>Asmalabel</span>
-            </motion.h1>
-            <motion.p variants={fu}
-              style={{ fontSize:'clamp(14px,1.8vw,17px)', color:'rgba(255,255,255,.65)',
+            </h1>
+            <p
+              style={{ fontSize:'clamp(14px,1.8vw,17px)', color:'rgba(255,255,255,.7)',
                 maxWidth:'520px', lineHeight:1.7, marginBottom:'32px' }}>
               Premium tailoring tools and curated women's fashion delivered across India.
-            </motion.p>
-            <motion.div variants={sg} className="about-stats-row sh-scroll-hide">
+            </p>
+            <div className="about-stats-row sh-scroll-hide">
               {[
                 {icon:Star, stat:'4.9', label:'Rating'},
                 {icon:Package, stat:'500+', label:'Products'},
                 {icon:Truck, stat:'Pan India', label:'Delivery'},
-                {icon:Users, stat:'2,000+', label:'Customers'},
+                {icon:Users, stat:'2,400+', label:'Customers'},
               ].map(({ icon:Icon, stat, label }) => (
-                <motion.div key={label} variants={fu}
+                <div key={label}
                   style={{ display:'flex', alignItems:'center', gap:'8px', flexShrink:0 }}>
                   <div style={{ width:'38px', height:'38px', borderRadius:'12px',
-                    background:'rgba(255,255,255,.1)', backdropFilter:'blur(8px)',
+                    background:'rgba(255,255,255,.1)',
                     display:'flex', alignItems:'center', justifyContent:'center' }}>
                     <Icon size={16} strokeWidth={1.8} color='#C084FC' />
                   </div>
                   <div>
                     <p style={{ fontSize:'16px', fontWeight:900, color:'white', lineHeight:1, margin:0 }}>{stat}</p>
-                    <p style={{ fontSize:'10px', color:'rgba(255,255,255,.5)', marginTop:'2px', margin:0 }}>{label}</p>
+                    <p style={{ fontSize:'10px', color:'rgba(255,255,255,.55)', marginTop:'2px', margin:0 }}>{label}</p>
                   </div>
-                </motion.div>
+                </div>
               ))}
-            </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>
@@ -393,18 +398,13 @@ export default function About() {
                   </svg>
                 ),
               },
-            ].map((s, i) => (
-              <motion.a
+            ].map((s) => (
+              <a
                 key={s.key}
                 href={s.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                initial={{ opacity:0, y:20 }}
-                whileInView={{ opacity:1, y:0 }}
-                viewport={{ once:true }}
-                transition={{ delay: i * 0.08, duration: 0.4 }}
-                whileHover={{ y:-4, boxShadow:'0 14px 32px rgba(15, 23, 42, 0.08)', borderColor:'#94A3B8' }}
-                className="social-card"
+                className="social-card sh-hover-lift"
                 style={{
                   background: '#FFFFFF',
                   borderRadius: '22px',
@@ -417,7 +417,8 @@ export default function About() {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '18px',
-                  fontFamily: "'Plus Jakarta Sans', sans-serif"
+                  fontFamily: "'Plus Jakarta Sans', sans-serif",
+                  transition: 'transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease'
                 }}>
 
                 {/* Left: Pure Brand Icon Image (Zoomed) */}
@@ -459,7 +460,7 @@ export default function About() {
                   </span>
                 </div>
 
-              </motion.a>
+              </a>
             ))}
 
           </div>
@@ -512,10 +513,9 @@ export default function About() {
             <R v={fr}>
               <div style={{ background:'linear-gradient(160deg,#1A1A2E,#0F3460)',
                 borderRadius:'24px', padding:'28px 24px', position:'relative', overflow:'hidden' }}>
-                <motion.div animate={{ scale:[1,1.3,1], opacity:[.2,.4,.2] }}
-                  transition={{ duration:6, repeat:Infinity }}
+                <div
                   style={{ position:'absolute', width:'200px', height:'200px', borderRadius:'50%',
-                    background:'radial-gradient(circle,rgba(192,132,252,.3) 0%,transparent 70%)',
+                    background:'radial-gradient(circle,rgba(192,132,252,.25) 0%,transparent 70%)',
                     top:'-50px', right:'-50px', pointerEvents:'none' }} />
                 
                 {/* Horizontal scroll on mobile for dark card items */}
@@ -562,16 +562,16 @@ export default function About() {
                title:"India's Most Trusted Fashion Hub",
                text:'To become the most trusted destination for tailoring tools and women\'s fashion in India, known for unmatched quality, transparency, and customer delight.'},
             ].map(item => (
-              <motion.div key={item.label} variants={si}
-                whileHover={{ y:-4, boxShadow:'0 16px 40px rgba(0,0,0,.08)' }}
-                className="about-card-item"
+              <div key={item.label}
+                className="about-card-item sh-hover-lift"
                 style={{ background:'white', borderRadius:'22px', padding:'24px',
-                  border:'1px solid #F0F0F0', boxShadow:'0 2px 12px rgba(0,0,0,.05)', flex:1 }}>
+                  border:'1px solid #F0F0F0', boxShadow:'0 2px 12px rgba(0,0,0,.05)', flex:1,
+                  transition:'transform 0.22s ease, box-shadow 0.22s ease' }}>
                 <Badge color={item.color} bg={item.bg} icon={item.icon}>{item.label}</Badge>
                 <h3 style={{ fontSize:'18px', fontWeight:900, color:'#0A0A0A',
                   letterSpacing:'-.4px', margin:'12px 0 8px' }}>{item.title}</h3>
                 <p style={{ fontSize:'13px', color:'#555', lineHeight:1.65 }}>{item.text}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -754,10 +754,9 @@ export default function About() {
                 borderRadius:'24px', padding:'28px 24px', height:'100%', minHeight:'240px',
                 display:'flex', flexDirection:'column', justifyContent:'center',
                 position:'relative', overflow:'hidden' }}>
-                <motion.div animate={{ scale:[1,1.2,1], opacity:[.2,.4,.2] }}
-                  transition={{ duration:6, repeat:Infinity }}
+                <div
                   style={{ position:'absolute', width:'200px', height:'200px', borderRadius:'50%',
-                    background:'radial-gradient(circle,rgba(192,132,252,.3) 0%,transparent 70%)',
+                    background:'radial-gradient(circle,rgba(192,132,252,.25) 0%,transparent 70%)',
                     top:'-50px', right:'-50px', pointerEvents:'none' }} />
                 <p style={{ fontSize:'11px', fontWeight:800, textTransform:'uppercase',
                   letterSpacing:'2px', color:'#C084FC', marginBottom:'10px' }}>Need Help?</p>

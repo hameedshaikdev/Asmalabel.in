@@ -22,7 +22,8 @@ import {
   Star,
   Bookmark,
   Cpu,
-  Gift
+  Gift,
+  Baby
 } from 'lucide-react';
 
 const ICON_MAP = {
@@ -49,7 +50,8 @@ const ICON_MAP = {
   Star,
   Bookmark,
   Cpu,
-  Gift
+  Gift,
+  Baby
 };
 
 const CategoryFilter = ({ categories = [], selected, onSelect }) => (

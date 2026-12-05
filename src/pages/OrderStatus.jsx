@@ -164,7 +164,7 @@ export default function OrderStatus() {
       `💰 Amount: ₹${totalAmount.toFixed(0)}%0A` +
       `📋 Status: ${order.status}%0A%0A` +
       `Please assist me.`;
-    window.open(`https://wa.me/${SHOP_WA}?text=${msg}`, '_blank');
+    window.open(`https://wa.me/${SHOP_WA}?text=${msg}`, '_blank', 'noopener,noreferrer');
   }
 
   function handleBuyAgain() {
