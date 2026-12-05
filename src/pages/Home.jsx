@@ -1744,11 +1744,12 @@ export default function Home() {
             </span>
 
             <h3 style={{
-              fontSize: 'clamp(22px, 4vw, 30px)', fontWeight: 900,
+              fontSize: 'clamp(22px, 4vw, 28px)', fontWeight: 700,
               color: '#0F172A', margin: '0 0 10px',
-              fontFamily: "'Playfair Display', Georgia, serif", letterSpacing: '-0.4px'
+              fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+              letterSpacing: '-0.025em'
             }}>
-              Kids Wear Collection Unveiling Soon!
+              Kids Wear Collection Unveiling Soon
             </h3>
 
             <p style={{
@@ -1940,7 +1941,15 @@ export default function Home() {
                 <span style={{ fontSize: '11px', fontWeight: 800, color: '#059669', textTransform: 'uppercase', letterSpacing: '1.2px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                   <ShieldCheck size={14} /> Verified Customer Trust · 4.9★ Storefront
                 </span>
-                <h2 style={{ fontSize: 'clamp(19px, 3vw, 25px)', fontWeight: 900, color: '#0F172A', margin: '4px 0 0', letterSpacing: '-0.4px' }}>
+                <h2 style={{
+                  fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+                  fontSize: 'clamp(19px, 2.8vw, 24px)',
+                  fontWeight: 700,
+                  color: '#0F172A',
+                  margin: '6px 0 0',
+                  letterSpacing: '-0.025em',
+                  lineHeight: 1.25
+                }}>
                   Why 2,400+ Tailors &amp; Shoppers Order With Confidence
                 </h2>
               </div>
@@ -1980,7 +1989,7 @@ export default function Home() {
                     <Icon size={18} color={color} />
                   </div>
                   <div>
-                    <p style={{ fontSize: '13.5px', fontWeight: 800, color: '#0F172A', margin: '0 0 3px' }}>{title}</p>
+                    <p style={{ fontSize: '13.5px', fontWeight: 700, color: '#0F172A', margin: '0 0 3px', letterSpacing: '-0.01em' }}>{title}</p>
                     <p style={{ fontSize: '12px', color: '#64748B', margin: 0, lineHeight: 1.5 }}>{desc}</p>
                   </div>
                 </div>
@@ -2029,11 +2038,15 @@ export default function Home() {
 
           {/* Heading */}
           <h2 style={{
-            fontSize: 'clamp(20px,3.5vw,25px)', fontWeight: 900,
-            color: '#0F172A', marginBottom: '14px', letterSpacing: '-0.4px',
+            fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+            fontSize: 'clamp(20px, 3vw, 25px)',
+            fontWeight: 700,
+            color: '#0F172A',
+            marginBottom: '12px',
+            letterSpacing: '-0.025em',
             lineHeight: 1.3
           }}>
-            Asmalabel — Crafting Quality Tailoring &amp; Women's Fashion
+            Asmalabel — Crafting Quality Tailoring &amp; Women&apos;s Fashion
           </h2>
 
           {/* Text Description */}
@@ -2059,7 +2072,7 @@ export default function Home() {
                 padding: '8px 18px', borderRadius: '99px',
                 background: '#FFFFFF', border: '1px solid #E5D5C3',
                 boxShadow: '0 2px 6px rgba(0, 0, 0, 0.02)',
-                color: '#1E293B', fontSize: '12.5px', fontWeight: 750
+                color: '#1E293B', fontSize: '12.5px', fontWeight: 600
               }}>
                 <Icon size={14} color="#B88346" />
                 <span>{text}</span>
