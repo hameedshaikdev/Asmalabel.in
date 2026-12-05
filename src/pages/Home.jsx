@@ -995,152 +995,156 @@ export default function Home() {
 
       {/* ══ HERO ═════════════════════════════════════════════════ */}
       <div className="hero-container-wrap hero-compact" style={{
-        background: isDark ? c.grad : 'linear-gradient(180deg, #F4F2ED 0%, #F1EDE5 52%, #EDE7DC 100%)',
+        background: isDark ? c.grad : '#FAF6EE',
         position:'relative', overflow:'hidden',
         display:'flex', flexDirection:'column', justifyContent:'center', transition:'background .6s ease',
         marginTop: '-1px', borderTop: 'none' }}>
 
-        {/* ── Tailoring: Desktop Atelier Framed Showcase Card (min-width: 769px only; mobile untouched) ── */}
+        {/* ── Tailoring: Full-bleed Desktop Atelier Hero (min-width: 769px only; mobile untouched) ── */}
         {!isDark && (
-          <div className="tailoring-desktop-hero-outer" style={{
-            width: '100%', maxWidth: '1248px', margin: '0 auto',
-            padding: '18px 24px 76px', position: 'relative', zIndex: 1
-          }}>
+          <div className="tailoring-desktop-hero-outer" style={{ width: '100%', position: 'relative' }}>
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 position: 'relative',
-                minHeight: '452px',
-                borderRadius: '28px',
-                background: 'linear-gradient(135deg, #FAF8F4 0%, #F5F1E8 100%)',
-                border: '1px solid rgba(214, 202, 184, 0.72)',
-                boxShadow: '0 24px 56px -14px rgba(30, 41, 59, 0.10), 0 4px 16px rgba(184, 131, 70, 0.06)',
-                overflow: 'hidden',
+                width: '100%',
+                minHeight: '530px',
                 display: 'flex',
-                alignItems: 'center'
+                alignItems: 'center',
+                paddingBottom: '48px',
+                overflow: 'hidden'
               }}
             >
-              {/* Full-bleed diagonal atelier photography with seamless ivory feather blend on left */}
+              {/* Full-height uncropped diagonal atelier image aligned cleanly on right + seamless ivory blend */}
               <div style={{
-                position: 'absolute', inset: 0,
-                pointerEvents: 'none', userSelect: 'none', zIndex: 0
+                position: 'absolute', top: 0, right: 0, bottom: '48px', left: 0,
+                pointerEvents: 'none', userSelect: 'none', zIndex: 0,
+                display: 'flex', justifyContent: 'flex-end', alignItems: 'center'
               }}>
                 <img
                   src="/images/tailoring_hero_atelier.jpg"
                   alt={c.illustrationAlt}
                   style={{
-                    width: '100%', height: '100%',
-                    objectFit: 'cover', objectPosition: 'right center',
+                    height: '100%',
+                    width: 'auto',
+                    maxWidth: '100%',
+                    objectFit: 'contain',
+                    objectPosition: 'right center',
                     display: 'block'
                   }}
                   onError={e => { e.target.src = '/images/tailoring_hero_ivory.jpg'; }}
                 />
+                {/* Seamless left blend into warm ivory canvas */}
                 <div style={{
                   position: 'absolute', inset: 0,
-                  background: 'linear-gradient(90deg, #FAF6EE 0%, rgba(250, 246, 238, 0.92) 32%, rgba(250, 246, 238, 0.35) 48%, rgba(250, 246, 238, 0) 60%)'
+                  background: 'linear-gradient(90deg, #FAF6EE 0%, #FAF6EE 34%, rgba(250, 246, 238, 0.85) 45%, rgba(250, 246, 238, 0) 58%)'
+                }} />
+                {/* Soft top feather blending smoothly from header switcher (#F4F2ED) */}
+                <div style={{
+                  position: 'absolute', top: 0, left: 0, right: 0, height: '44px',
+                  background: 'linear-gradient(180deg, #F4F2ED 0%, rgba(250, 246, 238, 0) 100%)'
                 }} />
               </div>
 
-              {/* Left Atelier Typography & Action Row (matching img2 exactly) */}
-              <div style={{
-                position: 'relative', zIndex: 2,
-                padding: '50px 58px', maxWidth: '610px', width: '100%'
-              }}>
-                <p style={{
-                  fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
-                  fontSize: '13.5px', fontWeight: 500,
-                  letterSpacing: '0.07em', textTransform: 'uppercase',
-                  color: '#96734B', margin: '0 0 12px'
-                }}>
-                  PROFESSIONAL TAILORING ATELIER
-                </p>
+              {/* Left Atelier Typography & Action Row aligned with site container */}
+              <div className="sh-container" style={{ position: 'relative', zIndex: 2, width: '100%', paddingTop: '40px', paddingBottom: '44px' }}>
+                <div style={{ maxWidth: '580px', width: '100%' }}>
+                  <p style={{
+                    fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                    fontSize: '13.5px', fontWeight: 500,
+                    letterSpacing: '0.07em', textTransform: 'uppercase',
+                    color: '#96734B', margin: '0 0 12px'
+                  }}>
+                    PROFESSIONAL TAILORING ATELIER
+                  </p>
 
-                <h1 style={{
-                  fontFamily: "'Source Serif 4', Georgia, serif",
-                  fontSize: 'clamp(54px, 4.9vw, 72px)', fontWeight: 700,
-                  lineHeight: 1.03, letterSpacing: '-0.02em',
-                  color: '#1A2430', margin: '0 0 14px'
-                }}>
-                  Master<br />Your Craft.
-                </h1>
+                  <h1 style={{
+                    fontFamily: "'Source Serif 4', Georgia, serif",
+                    fontSize: 'clamp(52px, 4.9vw, 72px)', fontWeight: 700,
+                    lineHeight: 1.03, letterSpacing: '-0.02em',
+                    color: '#1A2430', margin: '0 0 14px'
+                  }}>
+                    Master<br />Your Craft.
+                  </h1>
 
-                <p style={{
-                  fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
-                  fontSize: 'clamp(21px, 1.95vw, 27px)', fontWeight: 400,
-                  lineHeight: 1.3, letterSpacing: '-0.01em',
-                  color: '#25313E', margin: '0 0 32px'
-                }}>
-                  Professional Tailoring Tools
-                </p>
+                  <p style={{
+                    fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                    fontSize: 'clamp(21px, 1.95vw, 27px)', fontWeight: 400,
+                    lineHeight: 1.3, letterSpacing: '-0.01em',
+                    color: '#25313E', margin: '0 0 32px'
+                  }}>
+                    Professional Tailoring Tools
+                  </p>
 
-                <div style={{
-                  display: 'flex', alignItems: 'center',
-                  gap: '14px', flexWrap: 'wrap'
-                }}>
-                  <button
-                    type="button"
-                    onClick={() => scrollTo(productsRef)}
-                    className="tailoring-desktop-cta"
-                    style={{
-                      borderRadius: '9999px',
-                      padding: '14px 40px',
-                      background: 'linear-gradient(135deg, #253344 0%, #161F2A 100%)',
-                      color: '#F5EFE6',
-                      fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
-                      fontSize: '16px', fontWeight: 500,
-                      letterSpacing: '0.01em',
-                      border: '1px solid rgba(184, 138, 82, 0.48)',
-                      boxShadow: '0 10px 24px rgba(15, 23, 42, 0.22)',
-                      cursor: 'pointer',
-                      whiteSpace: 'nowrap',
-                      transition: 'transform 0.2s ease, box-shadow 0.2s ease'
-                    }}
-                  >
-                    Shop Now
-                  </button>
-
-                  {[
-                    ['Precision', 'Forged Steel'],
-                    ['Master Tailor', 'Approved']
-                  ].map(([line1, line2]) => (
+                  <div style={{
+                    display: 'flex', alignItems: 'center',
+                    gap: '14px', flexWrap: 'wrap'
+                  }}>
                     <button
-                      key={line1}
                       type="button"
-                      onClick={() => scrollTo(filterRef)}
-                      className="tailoring-desktop-pill-card"
+                      onClick={() => scrollTo(productsRef)}
+                      className="tailoring-desktop-cta"
                       style={{
-                        borderRadius: '12px',
-                        padding: '10px 20px',
-                        background: 'rgba(255, 255, 255, 0.86)',
-                        backdropFilter: 'blur(10px)',
-                        WebkitBackdropFilter: 'blur(10px)',
-                        border: '1px solid rgba(226, 220, 210, 0.88)',
-                        boxShadow: '0 4px 12px rgba(30, 41, 59, 0.05)',
-                        textAlign: 'left',
+                        borderRadius: '9999px',
+                        padding: '14px 40px',
+                        background: 'linear-gradient(135deg, #253344 0%, #161F2A 100%)',
+                        color: '#F5EFE6',
+                        fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                        fontSize: '16px', fontWeight: 500,
+                        letterSpacing: '0.01em',
+                        border: '1px solid rgba(184, 138, 82, 0.48)',
+                        boxShadow: '0 10px 24px rgba(15, 23, 42, 0.22)',
                         cursor: 'pointer',
-                        transition: 'transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease'
+                        whiteSpace: 'nowrap',
+                        transition: 'transform 0.2s ease, box-shadow 0.2s ease'
                       }}
                     >
-                      <span style={{
-                        display: 'block',
-                        fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
-                        fontSize: '13.5px', fontWeight: 500,
-                        lineHeight: 1.32, color: '#222E3A'
-                      }}>
-                        {line1}
-                      </span>
-                      <span style={{
-                        display: 'block',
-                        fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
-                        fontSize: '13.5px', fontWeight: 500,
-                        lineHeight: 1.32, color: '#222E3A'
-                      }}>
-                        {line2}
-                      </span>
+                      Shop Now
                     </button>
-                  ))}
+
+                    {[
+                      ['Precision', 'Forged Steel'],
+                      ['Master Tailor', 'Approved']
+                    ].map(([line1, line2]) => (
+                      <button
+                        key={line1}
+                        type="button"
+                        onClick={() => scrollTo(filterRef)}
+                        className="tailoring-desktop-pill-card"
+                        style={{
+                          borderRadius: '12px',
+                          padding: '10px 20px',
+                          background: 'rgba(255, 255, 255, 0.86)',
+                          backdropFilter: 'blur(10px)',
+                          WebkitBackdropFilter: 'blur(10px)',
+                          border: '1px solid rgba(226, 220, 210, 0.88)',
+                          boxShadow: '0 4px 12px rgba(30, 41, 59, 0.05)',
+                          textAlign: 'left',
+                          cursor: 'pointer',
+                          transition: 'transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease'
+                        }}
+                      >
+                        <span style={{
+                          display: 'block',
+                          fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                          fontSize: '13.5px', fontWeight: 500,
+                          lineHeight: 1.32, color: '#222E3A'
+                        }}>
+                          {line1}
+                        </span>
+                        <span style={{
+                          display: 'block',
+                          fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                          fontSize: '13.5px', fontWeight: 500,
+                          lineHeight: 1.32, color: '#222E3A'
+                        }}>
+                          {line2}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
             </motion.div>
