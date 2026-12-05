@@ -995,40 +995,81 @@ export default function Home() {
 
       {/* ══ HERO ═════════════════════════════════════════════════ */}
       <div className="hero-container-wrap hero-compact" style={{
-        background: isDark ? c.grad : 'linear-gradient(180deg, #F4F2ED 0%, #FAF6EE 18%, #FAF6EE 100%)',
+        background: isDark ? c.grad : 'linear-gradient(180deg, #F4F2ED 0%, #F7F3E8 12%, #F5F1E6 58%, #F2EEE3 100%)',
         position:'relative', overflow:'hidden',
         display:'flex', flexDirection:'column', justifyContent:'center', transition:'background .6s ease',
         marginTop: '-1px', borderTop: 'none' }}>
 
-        {/* ── Tailoring: Warm Ivory & Gold Desktop Hero centered in 2-col container (min-width: 769px only; mobile untouched) ── */}
+        {/* ── Tailoring: Seamless Integrated Warm Ivory & Gold Desktop Hero (min-width: 769px only; mobile untouched) ── */}
         {!isDark && (
           <div className="tailoring-desktop-hero-outer" style={{ width: '100%', position: 'relative' }}>
             <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 position: 'relative',
                 width: '100%',
-                minHeight: '500px',
+                minHeight: '515px',
                 display: 'flex',
                 alignItems: 'center',
-                paddingBottom: '48px'
+                paddingBottom: '48px',
+                overflow: 'hidden'
               }}
             >
+              {/* Full-height integrated studio photo anchored inside max-width stage with exact edge color match & 4-side feathering */}
+              <div style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                right: 0,
+                bottom: '48px',
+                zIndex: 0,
+                pointerEvents: 'none',
+                userSelect: 'none'
+              }}>
+                <div style={{
+                  maxWidth: '1320px',
+                  width: '100%',
+                  height: '100%',
+                  margin: '0 auto',
+                  display: 'flex',
+                  justifyContent: 'flex-end',
+                  alignItems: 'center',
+                  position: 'relative'
+                }}>
+                  <img
+                    src="/images/tailoring_hero_atelier.jpg"
+                    alt={c.illustrationAlt}
+                    style={{
+                      height: '100%',
+                      width: 'auto',
+                      maxWidth: '100%',
+                      objectFit: 'contain',
+                      objectPosition: 'right center',
+                      display: 'block',
+                      WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, #000 18%, #000 95%, transparent 100%)',
+                      maskImage: 'linear-gradient(90deg, transparent 0%, #000 18%, #000 95%, transparent 100%)'
+                    }}
+                    onError={e => { e.target.src = '/images/tailoring_hero_ivory.jpg'; }}
+                  />
+                </div>
+                {/* Soft top feather blending seamlessly into header switcher bottom (#F4F2ED) */}
+                <div style={{
+                  position: 'absolute', top: 0, left: 0, right: 0, height: '42px',
+                  background: 'linear-gradient(180deg, #F4F2ED 0%, rgba(247, 243, 232, 0) 100%)'
+                }} />
+              </div>
+
               <div className="sh-container" style={{
                 position: 'relative',
                 zIndex: 2,
                 width: '100%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '24px',
-                paddingTop: '24px',
-                paddingBottom: '28px'
+                paddingTop: '28px',
+                paddingBottom: '32px'
               }}>
                 {/* Left Column: Gold Eyebrow, Source Serif 4 Title & Dark Charcoal CTA */}
-                <div style={{ flex: '1 1 46%', maxWidth: '560px', minWidth: '320px', position: 'relative', zIndex: 3 }}>
+                <div style={{ maxWidth: '580px', width: '100%', position: 'relative', zIndex: 3 }}>
                   <p style={{
                     fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
                     fontSize: '13.5px', fontWeight: 500,
@@ -1123,35 +1164,6 @@ export default function Home() {
                       </button>
                     ))}
                   </div>
-                </div>
-
-                {/* Right Column: Gold-Handled Tools Photo centered smoothly inside container */}
-                <div style={{
-                  flex: '1 1 54%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  position: 'relative',
-                  marginLeft: '-60px',
-                  pointerEvents: 'none',
-                  userSelect: 'none'
-                }}>
-                  <img
-                    src="/images/tailoring_hero_atelier.jpg"
-                    alt={c.illustrationAlt}
-                    style={{
-                      width: '100%',
-                      maxWidth: '720px',
-                      height: 'auto',
-                      maxHeight: '420px',
-                      objectFit: 'contain',
-                      objectPosition: 'center center',
-                      display: 'block',
-                      WebkitMaskImage: 'radial-gradient(ellipse 92% 90% at 62% 50%, #000 66%, transparent 100%)',
-                      maskImage: 'radial-gradient(ellipse 92% 90% at 62% 50%, #000 66%, transparent 100%)'
-                    }}
-                    onError={e => { e.target.src = '/images/tailoring_hero_ivory.jpg'; }}
-                  />
                 </div>
               </div>
             </motion.div>
