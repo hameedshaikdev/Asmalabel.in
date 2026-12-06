@@ -33,31 +33,41 @@ export default function Wishlist() {
 
           {/* Empty Hero Card */}
           <div style={{
-            background: '#FFFFFF', borderRadius: '28px', padding: '56px 24px',
-            textAlign: 'center', border: '1.5px solid #E2E8F0',
-            boxShadow: '0 20px 45px rgba(15, 23, 42, 0.05)', marginBottom: '48px',
+            background: 'linear-gradient(180deg, #FFFFFF 0%, #FDF9F2 100%)', borderRadius: '28px', padding: '52px 24px',
+            textAlign: 'center', border: '1.5px solid #E5D6BE',
+            boxShadow: '0 20px 45px rgba(154, 107, 50, 0.08)', marginBottom: '48px',
             maxWidth: '680px', margin: '0 auto 48px'
           }}>
             <div style={{
-              width: '90px', height: '90px', borderRadius: '50%', background: '#F8FAFC',
-              display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px',
-              border: '1px solid #E2E8F0', boxShadow: '0 4px 12px rgba(0,0,0,0.03)'
+              width: '90px', height: '90px', borderRadius: '50%', background: '#FAF3E6',
+              display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 18px',
+              border: '1px solid #E5D5BA', boxShadow: '0 6px 16px rgba(154, 107, 50, 0.08)'
             }}>
-              <Heart size={42} color="#0F172A" strokeWidth={1.5} />
+              <Heart size={40} color="#9A6B32" strokeWidth={1.6} />
             </div>
-            <h2 style={{ fontSize: '26px', fontWeight: 900, color: '#0F172A', marginBottom: '8px', letterSpacing: '-0.5px' }}>
+            <span style={{
+              display: 'inline-block', marginBottom: '10px',
+              fontSize: '10.5px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1.6px',
+              color: '#8A5C24', background: '#FAF3E6', border: '1px solid #E5D5BA',
+              padding: '4px 12px', borderRadius: '9999px'
+            }}>
+              Saved Essentials
+            </span>
+            <h2 style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontSize: '28px', fontWeight: 700, color: '#1E293B', marginBottom: '8px', letterSpacing: '-0.02em' }}>
               Your Wishlist is Empty
             </h2>
-            <p style={{ color: '#64748B', marginBottom: '28px', fontSize: '15px', fontWeight: 500, lineHeight: 1.6 }}>
+            <p style={{ color: '#64748B', marginBottom: '26px', fontSize: '14.5px', fontWeight: 400, lineHeight: 1.6 }}>
               Explore our boutique collection and tap the ♡ icon on any item to save your favorites for later.
             </p>
             <button
               onClick={() => navigate('/')}
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: '8px',
-                padding: '14px 28px', borderRadius: '16px', background: '#0F172A',
-                color: '#FFFFFF', fontWeight: 900, fontSize: '14.5px', border: 'none',
-                cursor: 'pointer', boxShadow: '0 4px 14px rgba(15,23,42,0.15)', transition: 'all .2s ease'
+                padding: '14px 30px', borderRadius: '9999px',
+                background: 'linear-gradient(135deg, #243447 0%, #16202C 100%)',
+                color: '#FAF7F2', fontWeight: 600, fontSize: '14.5px',
+                border: '1px solid rgba(184, 131, 70, 0.45)',
+                cursor: 'pointer', boxShadow: '0 10px 24px rgba(15, 23, 42, 0.16)', transition: 'all .2s ease'
               }}
             >
               <span>Explore Collection</span>
@@ -70,14 +80,14 @@ export default function Wishlist() {
             <div style={{ marginBottom: '48px' }}>
               <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: '18px' }}>
                 <div>
-                  <h3 style={{ fontSize: '22px', fontWeight: 900, color: '#0F172A', margin: '0 0 4px', letterSpacing: '-0.4px' }}>
+                  <h3 style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontSize: '22px', fontWeight: 700, color: '#1E293B', margin: '0 0 4px', letterSpacing: '-0.02em' }}>
                     Suggested for You
                   </h3>
                   <p style={{ fontSize: '13px', color: '#64748B', margin: 0, fontWeight: 500 }}>
                     Handpicked tailored essentials &amp; trending boutique items
                   </p>
                 </div>
-                <Link to="/" style={{ color: '#0F172A', fontWeight: 800, fontSize: '13px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <Link to="/" style={{ color: '#8A5C24', fontWeight: 700, fontSize: '13px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#FAF5EC', border: '1px solid #E8DCCB', padding: '5px 12px', borderRadius: '9999px' }}>
                   View All <ChevronRight size={14} />
                 </Link>
               </div>
@@ -94,42 +104,43 @@ export default function Wishlist() {
                   return (
                     <div key={p.id} style={{
                       width: '210px', flexShrink: 0, scrollSnapAlign: 'start',
-                      background: '#FFFFFF', borderRadius: '18px', border: '1px solid #E2E8F0',
+                      background: '#FFFDF9', borderRadius: '18px', border: '1px solid #E5D6BE',
                       padding: '12px', display: 'flex', flexDirection: 'column',
-                      boxShadow: '0 4px 16px rgba(15, 23, 42, 0.04)', boxSizing: 'border-box',
+                      boxShadow: '0 6px 18px rgba(154, 107, 50, 0.06)', boxSizing: 'border-box',
                       transition: 'all .2s ease'
                     }}>
-                      <div style={{ width: '100%', aspectRatio: '1', borderRadius: '14px', overflow: 'hidden', background: '#F8FAFC', marginBottom: '10px', position: 'relative' }}>
+                      <div style={{ width: '100%', aspectRatio: '1', borderRadius: '14px', overflow: 'hidden', background: '#FAF6EE', border: '1px solid #EFE6D8', marginBottom: '10px', position: 'relative' }}>
                         <img src={getProductImage(p)} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                         {p.category && (
-                          <span style={{ position: 'absolute', top: '8px', left: '8px', background: '#0F172A', color: 'white', fontSize: '9px', fontWeight: 800, padding: '3px 8px', borderRadius: '6px', textTransform: 'uppercase', letterSpacing: '.4px' }}>
+                          <span style={{ position: 'absolute', top: '8px', left: '8px', background: 'rgba(255, 253, 249, 0.94)', color: '#8A5C24', border: '1px solid #DFCEB4', fontSize: '9px', fontWeight: 800, padding: '3px 8px', borderRadius: '6px', textTransform: 'uppercase', letterSpacing: '.4px', backdropFilter: 'blur(4px)' }}>
                             {p.category === 'tailoring' ? 'TAILORING' : 'POPULAR'}
                           </span>
                         )}
                       </div>
-                      <p style={{ fontSize: '13.5px', fontWeight: 800, color: '#0F172A', margin: '0 0 8px', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', lineHeight: 1.35, minHeight: '36px' }}>
+                      <p style={{ fontSize: '13.5px', fontWeight: 700, color: '#1E293B', margin: '0 0 8px', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', lineHeight: 1.35, minHeight: '36px' }}>
                         {p.name}
                       </p>
                       <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', marginBottom: '6px' }}>
-                        <span style={{ fontSize: '15px', fontWeight: 900, color: '#0F172A' }}>₹{pPrice.toFixed(0)}</span>
+                        <span style={{ fontSize: '15px', fontWeight: 800, color: '#0F172A' }}>₹{pPrice.toFixed(0)}</span>
                         {pOrig > pPrice && (
                           <span style={{ fontSize: '12px', color: '#94A3B8', textDecoration: 'line-through', fontWeight: 500 }}>₹{pOrig.toFixed(0)}</span>
                         )}
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '12px' }}>
                         <span style={{ fontSize: '11px', fontWeight: 800, color: '#16A34A' }}>{pDisc}% off</span>
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '2px', fontSize: '10px', fontWeight: 800, color: '#334155', background: '#F1F5F9', padding: '2px 6px', borderRadius: '6px', border: '1px solid #E2E8F0' }}>
-                          <BadgeCheck size={11} color="#0F172A" /> Assured
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '2px', fontSize: '10px', fontWeight: 700, color: '#8A5C24', background: '#FAF5EC', padding: '2px 6px', borderRadius: '6px', border: '1px solid #E8DCCB' }}>
+                          <BadgeCheck size={11} color="#9A6B32" /> Assured
                         </span>
                       </div>
                       <button
                         onClick={() => addToCart(p, 1)}
                         style={{
                           marginTop: 'auto', width: '100%', padding: '10px 0', borderRadius: '10px',
-                          background: '#0F172A', border: 'none', color: '#FFFFFF',
-                          fontWeight: 800, fontSize: '13px', cursor: 'pointer',
+                          background: 'linear-gradient(135deg, #243447 0%, #16202C 100%)',
+                          border: '1px solid rgba(184, 131, 70, 0.4)', color: '#FAF7F2',
+                          fontWeight: 700, fontSize: '13px', cursor: 'pointer',
                           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
-                          boxShadow: '0 2px 8px rgba(15,23,42,0.1)', transition: 'all .2s'
+                          boxShadow: '0 4px 12px rgba(15,23,42,0.12)', transition: 'all .2s'
                         }}
                       >
                         <ShoppingCart size={14} />
@@ -180,13 +191,21 @@ export default function Wishlist() {
 
         {/* ── Page Header ── */}
         <div style={{ textAlign: 'center', marginBottom: '36px' }}>
+          <span style={{
+            display: 'inline-block', marginBottom: '10px',
+            fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1.6px',
+            color: '#8A5C24', background: '#FAF3E6', border: '1px solid #E5D5BA',
+            padding: '4px 14px', borderRadius: '9999px'
+          }}>
+            Curated Favorites
+          </span>
           <h1 style={{
             fontSize: 'clamp(26px, 4vw, 36px)',
-            fontWeight: 900,
-            color: '#0F172A',
+            fontWeight: 700,
+            color: '#1E293B',
             margin: '0 0 6px',
-            letterSpacing: '-0.8px',
-            fontFamily: '"Playfair Display", "Cinzel", "Cormorant Garamond", Georgia, serif'
+            letterSpacing: '-0.02em',
+            fontFamily: "'Source Serif 4', Georgia, serif"
           }}>
             My Wishlist Collection
           </h1>
@@ -213,24 +232,24 @@ export default function Wishlist() {
               <div
                 key={product.id}
                 style={{
-                  background: '#FFFFFF',
+                  background: '#FFFDF9',
                   borderRadius: '24px',
-                  border: '1.5px solid #E2E8F0',
+                  border: '1.5px solid #E5D6BE',
                   padding: '14px',
                   display: 'flex',
                   flexDirection: 'column',
-                  boxShadow: '0 10px 30px rgba(15, 23, 42, 0.04)',
+                  boxShadow: '0 10px 28px rgba(154, 107, 50, 0.06)',
                   position: 'relative',
                   boxSizing: 'border-box',
                   transition: 'all 0.25s ease'
                 }}
                 onMouseEnter={e => {
                   e.currentTarget.style.transform = 'translateY(-4px)';
-                  e.currentTarget.style.boxShadow = '0 18px 40px rgba(15, 23, 42, 0.08)';
+                  e.currentTarget.style.boxShadow = '0 18px 40px rgba(154, 107, 50, 0.12)';
                 }}
                 onMouseLeave={e => {
                   e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 10px 30px rgba(15, 23, 42, 0.04)';
+                  e.currentTarget.style.boxShadow = '0 10px 28px rgba(154, 107, 50, 0.06)';
                 }}
               >
                 {/* Image Box */}
@@ -240,7 +259,8 @@ export default function Wishlist() {
                   aspectRatio: '1',
                   borderRadius: '16px',
                   overflow: 'hidden',
-                  background: '#F8FAFC',
+                  background: '#FAF6EE',
+                  border: '1px solid #EFE6D8',
                   marginBottom: '14px'
                 }}>
                   <Link to={`/product/${product.id}`} style={{ display: 'block', width: '100%', height: '100%' }}>
@@ -333,13 +353,12 @@ export default function Wishlist() {
                   }}
                   style={{
                     width: '100%', padding: '11px 0', borderRadius: '12px',
-                    background: '#0F172A', color: '#FFFFFF', fontWeight: 800,
-                    fontSize: '13.5px', border: 'none', cursor: 'pointer',
+                    background: 'linear-gradient(135deg, #243447 0%, #16202C 100%)',
+                    color: '#FAF7F2', fontWeight: 700,
+                    fontSize: '13.5px', border: '1px solid rgba(184, 131, 70, 0.4)', cursor: 'pointer',
                     display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
                     boxShadow: '0 4px 12px rgba(15,23,42,0.12)', transition: 'all .2s ease'
                   }}
-                  onMouseEnter={e => e.currentTarget.style.background = '#1E293B'}
-                  onMouseLeave={e => e.currentTarget.style.background = '#0F172A'}
                 >
                   <ShoppingCart size={15} />
                   <span>Add to cart</span>
@@ -353,7 +372,7 @@ export default function Wishlist() {
         {suggested.length > 0 && (
           <div style={{ marginTop: '56px', marginBottom: '40px' }}>
             <div style={{ marginBottom: '18px' }}>
-              <h3 style={{ fontSize: '22px', fontWeight: 900, color: '#0F172A', margin: '0 0 4px', letterSpacing: '-0.4px' }}>
+              <h3 style={{ fontFamily: "'Source Serif 4', Georgia, serif", fontSize: '22px', fontWeight: 700, color: '#1E293B', margin: '0 0 4px', letterSpacing: '-0.02em' }}>
                 Suggested for You
               </h3>
               <p style={{ fontSize: '13px', color: '#64748B', margin: 0, fontWeight: 500 }}>
@@ -373,36 +392,37 @@ export default function Wishlist() {
                 return (
                   <div key={p.id} style={{
                     width: '210px', flexShrink: 0, scrollSnapAlign: 'start',
-                    background: '#FFFFFF', borderRadius: '18px', border: '1px solid #E2E8F0',
+                    background: '#FFFDF9', borderRadius: '18px', border: '1px solid #E5D6BE',
                     padding: '12px', display: 'flex', flexDirection: 'column',
-                    boxShadow: '0 4px 16px rgba(15, 23, 42, 0.04)', boxSizing: 'border-box'
+                    boxShadow: '0 6px 18px rgba(154, 107, 50, 0.06)', boxSizing: 'border-box'
                   }}>
-                    <div style={{ width: '100%', aspectRatio: '1', borderRadius: '14px', overflow: 'hidden', background: '#F8FAFC', marginBottom: '10px', position: 'relative' }}>
+                    <div style={{ width: '100%', aspectRatio: '1', borderRadius: '14px', overflow: 'hidden', background: '#FAF6EE', border: '1px solid #EFE6D8', marginBottom: '10px', position: 'relative' }}>
                       <img src={getProductImage(p)} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     </div>
-                    <p style={{ fontSize: '13.5px', fontWeight: 800, color: '#0F172A', margin: '0 0 8px', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', lineHeight: 1.35, minHeight: '36px' }}>
+                    <p style={{ fontSize: '13.5px', fontWeight: 700, color: '#1E293B', margin: '0 0 8px', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', lineHeight: 1.35, minHeight: '36px' }}>
                       {p.name}
                     </p>
                     <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', marginBottom: '6px' }}>
-                      <span style={{ fontSize: '15px', fontWeight: 900, color: '#0F172A' }}>₹{pPrice.toFixed(0)}</span>
+                      <span style={{ fontSize: '15px', fontWeight: 800, color: '#0F172A' }}>₹{pPrice.toFixed(0)}</span>
                       {pOrig > pPrice && (
                         <span style={{ fontSize: '12px', color: '#94A3B8', textDecoration: 'line-through', fontWeight: 500 }}>₹{pOrig.toFixed(0)}</span>
                       )}
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '12px' }}>
                       <span style={{ fontSize: '11px', fontWeight: 800, color: '#16A34A' }}>{pDisc}% off</span>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '2px', fontSize: '10px', fontWeight: 800, color: '#334155', background: '#F1F5F9', padding: '2px 6px', borderRadius: '6px', border: '1px solid #E2E8F0' }}>
-                        <BadgeCheck size={11} color="#0F172A" /> Assured
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '2px', fontSize: '10px', fontWeight: 700, color: '#8A5C24', background: '#FAF5EC', padding: '2px 6px', borderRadius: '6px', border: '1px solid #E8DCCB' }}>
+                        <BadgeCheck size={11} color="#9A6B32" /> Assured
                       </span>
                     </div>
                     <button
                       onClick={() => addToCart(p, 1)}
                       style={{
                         marginTop: 'auto', width: '100%', padding: '10px 0', borderRadius: '10px',
-                        background: '#0F172A', border: 'none', color: '#FFFFFF',
-                        fontWeight: 800, fontSize: '13px', cursor: 'pointer',
+                        background: 'linear-gradient(135deg, #243447 0%, #16202C 100%)',
+                        border: '1px solid rgba(184, 131, 70, 0.4)', color: '#FAF7F2',
+                        fontWeight: 700, fontSize: '13px', cursor: 'pointer',
                         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
-                        boxShadow: '0 2px 8px rgba(15,23,42,0.1)', transition: 'all .2s'
+                        boxShadow: '0 4px 12px rgba(15,23,42,0.12)', transition: 'all .2s'
                       }}
                     >
                       <ShoppingCart size={14} />

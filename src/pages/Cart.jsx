@@ -114,10 +114,18 @@ export default function Cart() {
         <div className="sh-container">
 
           {/* Empty Cart Banner */}
-          <div style={{ background:'#FFFFFF', borderRadius:'24px', padding:'40px 24px', textAlign:'center', border:'1px solid #E2E8F0', boxShadow:'0 12px 30px -8px rgba(15, 23, 42, 0.06)', marginBottom:'32px' }}>
-            <div style={{ width:'84px', height:'84px', borderRadius:'50%', background:'#FAF5EC', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 18px', border:'1px solid #EAE0D0' }}>
+          <div style={{ background:'linear-gradient(180deg, #FFFFFF 0%, #FDF9F2 100%)', borderRadius:'24px', padding:'40px 24px', textAlign:'center', border:'1.5px solid #E5D6BE', boxShadow:'0 16px 38px -10px rgba(154, 107, 50, 0.09)', marginBottom:'32px' }}>
+            <div style={{ width:'84px', height:'84px', borderRadius:'50%', background:'#FAF3E6', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 14px', border:'1px solid #E5D5BA', boxShadow:'0 6px 16px rgba(154, 107, 50, 0.08)' }}>
               <ShoppingCart size={36} color="#9A6B32" strokeWidth={1.65} />
             </div>
+            <span style={{
+              display:'inline-block', marginBottom:'10px',
+              fontSize:'10.5px', fontWeight:700, textTransform:'uppercase', letterSpacing:'1.6px',
+              color:'#8A5C24', background:'#FAF3E6', border:'1px solid #E5D5BA',
+              padding:'4px 12px', borderRadius:'9999px'
+            }}>
+              Shopping Bag
+            </span>
             <h2 style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontSize:'26px', fontWeight:700, color:'#1E293B', marginBottom:'8px', letterSpacing:'-0.02em' }}>Your cart is empty!</h2>
             <p style={{ color:'#475569', marginBottom:'22px', fontSize:'14px', fontWeight:400 }}>Explore our curated tailoring tools and women's fashion to get started.</p>
             <button onClick={() => navigate('/')} style={{
@@ -152,39 +160,40 @@ export default function Cart() {
                   return (
                     <div key={p.id} style={{
                       width:'175px', flexShrink:0, scrollSnapAlign:'start',
-                      background:'#FFFFFF', borderRadius:'14px', border:'1px solid #E2E8F0',
-                      padding:'10px', display:'flex', flexDirection:'column', boxShadow:'0 2px 8px rgba(15,23,42,0.03)',
+                      background:'#FFFDF9', borderRadius:'14px', border:'1px solid #E5D6BE',
+                      padding:'10px', display:'flex', flexDirection:'column', boxShadow:'0 4px 14px rgba(154,107,50,0.06)',
                       boxSizing:'border-box'
                     }}>
-                      <div style={{ width:'100%', aspectRatio:'1', borderRadius:'10px', overflow:'hidden', background:'#F8FAFC', marginBottom:'8px', position:'relative' }}>
+                      <div style={{ width:'100%', aspectRatio:'1', borderRadius:'10px', overflow:'hidden', background:'#FAF6EE', border:'1px solid #EFE6D8', marginBottom:'8px', position:'relative' }}>
                         <img src={getProductImage(p)} alt={p.name} style={{ width:'100%', height:'100%', objectFit:'cover' }} />
                         {p.category && (
-                          <span style={{ position:'absolute', top:'6px', left:'6px', background:'#0F172A', color:'white', fontSize:'8.5px', fontWeight:800, padding:'2px 6px', borderRadius:'4px', textTransform:'uppercase', letterSpacing:'.4px' }}>
+                          <span style={{ position:'absolute', top:'6px', left:'6px', background:'rgba(255, 253, 249, 0.94)', color:'#8A5C24', border:'1px solid #DFCEB4', fontSize:'8.5px', fontWeight:800, padding:'2px 6px', borderRadius:'4px', textTransform:'uppercase', letterSpacing:'.4px', backdropFilter:'blur(4px)' }}>
                             {p.category === 'tailoring' ? 'TAILORING' : 'POPULAR'}
                           </span>
                         )}
                       </div>
-                      <p style={{ fontSize:'12.5px', fontWeight:800, color:'#0F172A', margin:'0 0 6px', overflow:'hidden', display:'-webkit-box', WebkitLineClamp:2, WebkitBoxOrient:'vertical', lineHeight:1.3, minHeight:'32px' }}>
+                      <p style={{ fontSize:'12.5px', fontWeight:700, color:'#1E293B', margin:'0 0 6px', overflow:'hidden', display:'-webkit-box', WebkitLineClamp:2, WebkitBoxOrient:'vertical', lineHeight:1.3, minHeight:'32px' }}>
                         {p.name}
                       </p>
                       <div style={{ display:'flex', alignItems:'baseline', gap:'6px', marginBottom:'4px' }}>
-                        <span style={{ fontSize:'14px', fontWeight:900, color:'#0F172A' }}>₹{pPrice.toFixed(0)}</span>
+                        <span style={{ fontSize:'14px', fontWeight:800, color:'#0F172A' }}>₹{pPrice.toFixed(0)}</span>
                         {pOrig > pPrice && (
                           <span style={{ fontSize:'11.5px', color:'#94A3B8', textDecoration:'line-through', fontWeight:500 }}>₹{pOrig.toFixed(0)}</span>
                         )}
                       </div>
                       <div style={{ display:'flex', alignItems:'center', gap:'6px', marginBottom:'10px' }}>
                         <span style={{ fontSize:'11px', fontWeight:800, color:'#16A34A' }}>{pDisc}% off</span>
-                        <span style={{ display:'inline-flex', alignItems:'center', gap:'2px', fontSize:'9.5px', fontWeight:800, color:'#334155', background:'#F1F5F9', padding:'1px 5px', borderRadius:'4px', border:'1px solid #E2E8F0' }}>
-                          <BadgeCheck size={10} color="#0F172A" /> Assured
+                        <span style={{ display:'inline-flex', alignItems:'center', gap:'2px', fontSize:'9.5px', fontWeight:700, color:'#8A5C24', background:'#FAF5EC', padding:'1px 5px', borderRadius:'4px', border:'1px solid #E8DCCB' }}>
+                          <BadgeCheck size={10} color="#9A6B32" /> Assured
                         </span>
                       </div>
                       <button
                         onClick={() => addToCart(p, 1)}
                         style={{
                           marginTop:'auto', width:'100%', padding:'8px 0', borderRadius:'8px',
-                          background:'#0F172A', border:'1px solid #0F172A', color:'#FFFFFF',
-                          fontWeight:800, fontSize:'12px', cursor:'pointer', transition:'all .2s'
+                          background:'linear-gradient(135deg, #243447 0%, #16202C 100%)',
+                          border:'1px solid rgba(184, 131, 70, 0.4)', color:'#FAF7F2',
+                          fontWeight:700, fontSize:'12px', cursor:'pointer', transition:'all .2s'
                         }}
                       >
                         Add to cart
@@ -200,7 +209,7 @@ export default function Cart() {
           {recentlyViewedProducts.length > 0 && (
             <div style={{ marginBottom:'32px' }}>
               <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:'14px' }}>
-                <h3 style={{ fontSize:'18px', fontWeight:900, color:'#0F172A', margin:0, letterSpacing:'-0.3px' }}>
+                <h3 style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontSize:'20px', fontWeight:700, color:'#1E293B', margin:0, letterSpacing:'-0.01em' }}>
                   Recently Viewed
                 </h3>
               </div>
@@ -214,28 +223,28 @@ export default function Cart() {
                   return (
                     <div key={p.id} style={{
                       width:'175px', flexShrink:0, scrollSnapAlign:'start',
-                      background:'#FFFFFF', borderRadius:'14px', border:'1px solid #E2E8F0',
-                      padding:'10px', display:'flex', flexDirection:'column', boxShadow:'0 2px 8px rgba(15,23,42,0.03)',
+                      background:'#FFFDF9', borderRadius:'14px', border:'1px solid #E5D6BE',
+                      padding:'10px', display:'flex', flexDirection:'column', boxShadow:'0 4px 14px rgba(154,107,50,0.06)',
                       boxSizing:'border-box'
                     }}>
                       {/* Image Box with Subtle Badge */}
-                      <div style={{ width:'100%', aspectRatio:'1', borderRadius:'10px', overflow:'hidden', background:'#F8FAFC', position:'relative', marginBottom:'8px' }}>
+                      <div style={{ width:'100%', aspectRatio:'1', borderRadius:'10px', overflow:'hidden', background:'#FAF6EE', border:'1px solid #EFE6D8', position:'relative', marginBottom:'8px' }}>
                         <img src={getProductImage(p)} alt={p.name} style={{ width:'100%', height:'100%', objectFit:'cover' }} />
                         {p.category && (
-                          <span style={{ position:'absolute', top:'6px', left:'6px', background:'#0F172A', color:'white', fontSize:'8.5px', fontWeight:800, padding:'2px 6px', borderRadius:'4px', textTransform:'uppercase', letterSpacing:'.4px' }}>
+                          <span style={{ position:'absolute', top:'6px', left:'6px', background:'rgba(255, 253, 249, 0.94)', color:'#8A5C24', border:'1px solid #DFCEB4', fontSize:'8.5px', fontWeight:800, padding:'2px 6px', borderRadius:'4px', textTransform:'uppercase', letterSpacing:'.4px', backdropFilter:'blur(4px)' }}>
                             {p.category === 'tailoring' ? 'NEW ARRIVAL' : 'FEATURED'}
                           </span>
                         )}
                       </div>
 
                       {/* Title */}
-                      <p style={{ fontSize:'12.5px', fontWeight:800, color:'#0F172A', margin:'0 0 6px', overflow:'hidden', display:'-webkit-box', WebkitLineClamp:2, WebkitBoxOrient:'vertical', lineHeight:1.3, minHeight:'32px' }}>
+                      <p style={{ fontSize:'12.5px', fontWeight:700, color:'#1E293B', margin:'0 0 6px', overflow:'hidden', display:'-webkit-box', WebkitLineClamp:2, WebkitBoxOrient:'vertical', lineHeight:1.3, minHeight:'32px' }}>
                         {p.name}
                       </p>
 
                       {/* Price & Discount Tag */}
                       <div style={{ display:'flex', alignItems:'baseline', gap:'6px', flexWrap:'wrap', marginBottom:'4px' }}>
-                        <span style={{ fontSize:'14px', fontWeight:900, color:'#0F172A' }}>₹{pPrice.toFixed(0)}</span>
+                        <span style={{ fontSize:'14px', fontWeight:800, color:'#0F172A' }}>₹{pPrice.toFixed(0)}</span>
                         {pOrig > pPrice && (
                           <span style={{ fontSize:'11.5px', color:'#94A3B8', textDecoration:'line-through', fontWeight:500 }}>₹{pOrig.toFixed(0)}</span>
                         )}
@@ -244,8 +253,8 @@ export default function Cart() {
                       {/* Green Tag & Verified Assured Badge */}
                       <div style={{ display:'flex', alignItems:'center', gap:'6px', marginBottom:'10px' }}>
                         <span style={{ fontSize:'11px', fontWeight:800, color:'#16A34A' }}>{pDisc}% off</span>
-                        <span style={{ display:'inline-flex', alignItems:'center', gap:'2px', fontSize:'9.5px', fontWeight:800, color:'#334155', background:'#F1F5F9', padding:'1px 5px', borderRadius:'4px', border:'1px solid #E2E8F0' }}>
-                          <BadgeCheck size={10} color="#0F172A" /> Assured
+                        <span style={{ display:'inline-flex', alignItems:'center', gap:'2px', fontSize:'9.5px', fontWeight:700, color:'#8A5C24', background:'#FAF5EC', padding:'1px 5px', borderRadius:'4px', border:'1px solid #E8DCCB' }}>
+                          <BadgeCheck size={10} color="#9A6B32" /> Assured
                         </span>
                       </div>
 
@@ -254,8 +263,9 @@ export default function Cart() {
                         onClick={() => addToCart(p, 1)}
                         style={{
                           marginTop:'auto', width:'100%', padding:'8px 0', borderRadius:'8px',
-                          background:'#0F172A', border:'1px solid #0F172A', color:'#FFFFFF',
-                          fontWeight:800, fontSize:'12px', cursor:'pointer', transition:'all .2s'
+                          background:'linear-gradient(135deg, #243447 0%, #16202C 100%)',
+                          border:'1px solid rgba(184, 131, 70, 0.4)', color:'#FAF7F2',
+                          fontWeight:700, fontSize:'12px', cursor:'pointer', transition:'all .2s'
                         }}
                       >
                         Add to cart
