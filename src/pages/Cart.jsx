@@ -109,14 +109,14 @@ export default function Cart() {
     const suggestedProducts = recommended.slice(2, 10);
 
     return (
-      <div style={{ background:'linear-gradient(180deg, #F3ECE0 0%, #EDE2CF 55%, #E6D8C1 100%)', minHeight:'100vh', padding:'28px 0 72px', fontFamily:"'Inter', 'Plus Jakarta Sans', sans-serif" }}>
+      <div style={{ background:'linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%)', minHeight:'100vh', padding:'28px 0 72px', fontFamily:"'Inter', 'Plus Jakarta Sans', sans-serif" }}>
         <SEO title="Shopping Cart | Asmalabel" robots="noindex, nofollow" canonical="https://asmalabel.in/cart" />
         <div className="sh-container">
 
           {/* Empty Cart Banner */}
-          <div style={{ background:'#FFFDF9', borderRadius:'24px', padding:'40px 24px', textAlign:'center', border:'1.5px solid #D9C8AE', boxShadow:'0 16px 36px -10px rgba(138, 92, 36, 0.12)', marginBottom:'32px' }}>
-            <div style={{ width:'84px', height:'84px', borderRadius:'50%', background:'#F3E7D2', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 18px', border:'1px solid #D9C8AE' }}>
-              <ShoppingCart size={36} color="#8A5C24" strokeWidth={1.65} />
+          <div style={{ background:'#FFFFFF', borderRadius:'24px', padding:'40px 24px', textAlign:'center', border:'1px solid #E2E8F0', boxShadow:'0 12px 30px -8px rgba(15, 23, 42, 0.06)', marginBottom:'32px' }}>
+            <div style={{ width:'84px', height:'84px', borderRadius:'50%', background:'#FAF5EC', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 18px', border:'1px solid #EAE0D0' }}>
+              <ShoppingCart size={36} color="#9A6B32" strokeWidth={1.65} />
             </div>
             <h2 style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontSize:'26px', fontWeight:700, color:'#1E293B', marginBottom:'8px', letterSpacing:'-0.02em' }}>Your cart is empty!</h2>
             <p style={{ color:'#475569', marginBottom:'22px', fontSize:'14px', fontWeight:400 }}>Explore our curated tailoring tools and women's fashion to get started.</p>
@@ -270,11 +270,11 @@ export default function Cart() {
           {/* ── Why is Cash on Delivery (COD) Not Available? (Matching Image 1) ── */}
           <div style={{
             marginTop: '24px',
-            background: 'linear-gradient(135deg, #FFFDF7 0%, #FAF2E6 50%, #F5E8D3 100%)',
+            background: 'linear-gradient(135deg, #FFFDF9 0%, #FAF5EC 100%)',
             borderRadius: '24px',
-            border: '1.5px solid #EBDCCB',
+            border: '1px solid #E8DCCB',
             padding: '28px 24px',
-            boxShadow: '0 8px 24px rgba(180, 130, 70, 0.08)',
+            boxShadow: '0 8px 24px rgba(15, 23, 42, 0.05)',
             position: 'relative',
             width: '100%',
             boxSizing: 'border-box'
@@ -283,14 +283,14 @@ export default function Cart() {
               <div style={{
                 display: 'inline-flex', alignItems: 'center', gap: '6px',
                 padding: '5px 14px', borderRadius: '99px',
-                background: '#FFFFFF', border: '1px solid #E2D3BF',
-                color: '#8A6133', fontSize: '11px', fontWeight: 800,
+                background: '#FFFFFF', border: '1px solid #E5D6BE',
+                color: '#8A5C24', fontSize: '11px', fontWeight: 800,
                 textTransform: 'uppercase', letterSpacing: '0.8px'
               }}>
-                <Sparkles size={13} color="#B88346" />
+                <Sparkles size={13} color="#9A6B32" />
                 <span>COMING SOON</span>
               </div>
-              <span style={{ fontSize: '12px', fontWeight: 800, color: '#8A6133' }}>
+              <span style={{ fontSize: '12px', fontWeight: 800, color: '#8A5C24' }}>
                 COD Policy Notice
               </span>
             </div>
@@ -310,19 +310,19 @@ export default function Cart() {
   }
 
   return (
-    <div style={{ background:'linear-gradient(180deg, #F3ECE0 0%, #EDE2CF 55%, #E6D8C1 100%)', minHeight:'100vh', padding:'32px 0 72px', fontFamily:"'Inter', 'Plus Jakarta Sans', sans-serif" }}>
+    <div style={{ background:'linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%)', minHeight:'100vh', padding:'32px 0 72px', fontFamily:"'Inter', 'Plus Jakarta Sans', sans-serif" }}>
       <SEO title="Shopping Cart | Asmalabel" robots="noindex, nofollow" canonical="https://asmalabel.in/cart" />
       <div className="sh-container">
 
         {/* Header */}
         <div style={{ marginBottom:'28px' }}>
-          <span style={{ fontSize:'11px', fontWeight:700, textTransform:'uppercase', letterSpacing:'1.8px', color:'#8A5C24', background:'rgba(154,107,50,0.16)', border:'1px solid rgba(154,107,50,0.3)', padding:'5px 13px', borderRadius:'9999px', display:'inline-block' }}>
+          <span style={{ fontSize:'11px', fontWeight:700, textTransform:'uppercase', letterSpacing:'1.8px', color:'#8A5C24', background:'#FAF5EC', border:'1px solid #E8DCCB', padding:'5px 13px', borderRadius:'9999px', display:'inline-block' }}>
             Shopping Bag
           </span>
-          <h1 style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontSize:'clamp(28px, 3.2vw, 36px)', fontWeight:700, color:'#1E293B', letterSpacing:'-0.02em', lineHeight:1.15, marginTop:'10px', marginBottom:0 }}>
+          <h1 style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontSize:'clamp(28px, 3.2vw, 36px)', fontWeight:700, color:'#0F172A', letterSpacing:'-0.02em', lineHeight:1.15, marginTop:'10px', marginBottom:0 }}>
             Review Your Order
           </h1>
-          <p style={{ color:'#5C4B37', marginTop:'4px', fontSize:'14px', fontWeight:500 }}>{safeCart.length} item{safeCart.length !== 1 ? 's' : ''} in your cart</p>
+          <p style={{ color:'#64748B', marginTop:'4px', fontSize:'14px', fontWeight:500 }}>{safeCart.length} item{safeCart.length !== 1 ? 's' : ''} in your cart</p>
         </div>
 
         {/* Two Column Layout: Cart Items & Order Summary */}
@@ -335,11 +335,11 @@ export default function Cart() {
             <div style={{
               background: pricing.isMinOrderMet
                 ? 'linear-gradient(135deg, #F0FDF4 0%, #ECFDF5 100%)'
-                : 'linear-gradient(135deg, #FAF3E6 0%, #EFE2CA 100%)',
-              border: pricing.isMinOrderMet ? '1.5px solid #BBF7D0' : '1.5px solid #D6BE99',
+                : 'linear-gradient(135deg, #FFFDF9 0%, #FAF3E6 100%)',
+              border: pricing.isMinOrderMet ? '1px solid #BBF7D0' : '1px solid #E8DCCB',
               borderRadius: '20px',
               padding: '18px 20px',
-              boxShadow: '0 10px 26px -6px rgba(138, 92, 36, 0.1)',
+              boxShadow: '0 6px 20px -4px rgba(15, 23, 42, 0.05)',
               display: 'flex',
               flexDirection: 'column',
               gap: '12px'
@@ -455,9 +455,9 @@ export default function Cart() {
               const itemQty = Number(item?.quantity || 1);
 
               return (
-                <div key={item.id || Math.random()} className="cart-item-row" style={{ background:'#FFFDF9', borderRadius:'20px', padding:'16px', display:'flex', gap:'14px', boxShadow:'0 12px 30px -8px rgba(138,92,36,0.1)', border:'1.5px solid #D9C8AE', alignItems:'flex-start', position:'relative', boxSizing:'border-box', width:'100%' }}>
+                <div key={item.id || Math.random()} className="cart-item-row" style={{ background:'#FFFFFF', borderRadius:'20px', padding:'16px', display:'flex', gap:'14px', boxShadow:'0 8px 24px -6px rgba(15,23,42,0.06)', border:'1px solid #E2E8F0', alignItems:'flex-start', position:'relative', boxSizing:'border-box', width:'100%' }}>
                   {/* Image */}
-                  <div className="cart-item-img" style={{ width:'84px', height:'84px', borderRadius:'14px', overflow:'hidden', background:'#F5EDE0', border:'1px solid #DFCEB4', flexShrink:0 }}>
+                  <div className="cart-item-img" style={{ width:'84px', height:'84px', borderRadius:'14px', overflow:'hidden', background:'#F8FAFC', border:'1px solid #E2E8F0', flexShrink:0 }}>
                     <img src={getProductImage(item)} alt={item.name || 'Item'}
                       style={{ width:'100%', height:'100%', objectFit:'cover' }} />
                   </div>
@@ -546,11 +546,11 @@ export default function Cart() {
 
                 {fbtExpanded && (
                   <div style={{
-                    background: '#FFFDF9',
+                    background: '#FFFFFF',
                     borderRadius: '20px',
-                    border: '1.5px solid #D9C8AE',
+                    border: '1px solid #E2E8F0',
                     overflow: 'hidden',
-                    boxShadow: '0 10px 26px -6px rgba(138, 92, 36, 0.11)'
+                    boxShadow: '0 8px 24px -6px rgba(15, 23, 42, 0.06)'
                   }}>
 
                     {/* 1. Primary Product in Cart */}
@@ -558,13 +558,13 @@ export default function Cart() {
                       <div style={{
                         padding: '14px 16px',
                         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                        gap: '12px', background: '#F7EFE2', borderBottom: '1px solid #DFCEB4'
+                        gap: '12px', background: '#FAF7F0', borderBottom: '1px solid #E2E8F0'
                       }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0, flex: 1 }}>
                           <div style={{
                             width: '64px', height: '64px', borderRadius: '12px',
-                            overflow: 'hidden', background: '#FAF6EE', flexShrink: 0,
-                            border: '1px solid #D9C8AE'
+                            overflow: 'hidden', background: '#F8FAFC', flexShrink: 0,
+                            border: '1px solid #E2E8F0'
                           }}>
                             <img
                               src={getProductImage(safeCart[0])}
@@ -727,8 +727,8 @@ export default function Cart() {
           {/* Right Column: Order Summary Atelier Card */}
           <div style={{ display:'flex', flexDirection:'column', gap:'16px' }}>
 
-            <div className="cart-summary-card" style={{ background:'#FFFDF9', borderRadius:'24px', padding:'26px', boxShadow:'0 20px 44px -10px rgba(138,92,36,0.12)', border:'1.5px solid #D9C8AE', height:'fit-content' }}>
-              <h2 style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontWeight:700, fontSize:'22px', color:'#1E293B', marginBottom:'20px', letterSpacing:'-0.02em' }}>Order Summary</h2>
+            <div className="cart-summary-card" style={{ background:'#FFFFFF', borderRadius:'24px', padding:'26px', boxShadow:'0 16px 36px -10px rgba(15,23,42,0.08)', border:'1px solid #E2E8F0', height:'fit-content' }}>
+              <h2 style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontWeight:700, fontSize:'22px', color:'#0F172A', marginBottom:'20px', letterSpacing:'-0.02em' }}>Order Summary</h2>
 
               {pricing.totalSavings > 0 && (
                 <div style={{ display:'flex', alignItems:'center', gap:'8px', background:'#F0FDF4', border:'1px solid #BBF7D0', borderRadius:'9999px', padding:'10px 16px', marginBottom:'20px' }}>
@@ -744,13 +744,13 @@ export default function Cart() {
                   ...(pricing.totalSavings > 0 ? [['Discount Savings', `-₹${pricing.totalSavings.toFixed(0)}`, '#15803D']] : []),
                 ].map(([label, value, color]) => (
                   <div key={label} style={{ display:'flex', justifyContent:'space-between', alignItems:'center' }}>
-                    <span style={{ fontSize:'14px', color:'#5C4B37', fontWeight:500 }}>{label}</span>
-                    <span style={{ fontSize:'14px', fontWeight:600, color: color || '#1E293B' }}>{value}</span>
+                    <span style={{ fontSize:'14px', color:'#475569', fontWeight:500 }}>{label}</span>
+                    <span style={{ fontSize:'14px', fontWeight:600, color: color || '#0F172A' }}>{value}</span>
                   </div>
                 ))}
-                <div style={{ borderTop:'1px solid #DFCEB4', paddingTop:'14px', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
-                  <span style={{ fontWeight:700, fontSize:'16px', color:'#1E293B' }}>Total Payable</span>
-                  <span style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontWeight:700, fontSize:'26px', color:'#1E293B', letterSpacing:'-0.02em' }}>₹{pricing.finalPayable.toFixed(0)}</span>
+                <div style={{ borderTop:'1px solid #E2E8F0', paddingTop:'14px', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+                  <span style={{ fontWeight:700, fontSize:'16px', color:'#0F172A' }}>Total Payable</span>
+                  <span style={{ fontFamily:"'Source Serif 4', Georgia, serif", fontWeight:700, fontSize:'26px', color:'#0F172A', letterSpacing:'-0.02em' }}>₹{pricing.finalPayable.toFixed(0)}</span>
                 </div>
               </div>
 
@@ -766,11 +766,11 @@ export default function Cart() {
                   height: '52px',
                   background: pricing.isMinOrderMet
                     ? 'linear-gradient(135deg, #243447 0%, #16202C 100%)'
-                    : '#E8DAC2',
-                  color: pricing.isMinOrderMet ? '#FAF7F2' : '#5C4326',
+                    : '#E2E8F0',
+                  color: pricing.isMinOrderMet ? '#FAF7F2' : '#475569',
                   border: pricing.isMinOrderMet
                     ? '1px solid rgba(184, 131, 70, 0.45)'
-                    : '1px solid #CDB693',
+                    : '1px solid #CBD5E1',
                   cursor: 'pointer',
                   boxShadow: pricing.isMinOrderMet ? '0 10px 24px rgba(15,23,42,0.18)' : 'none',
                   fontSize: '14.5px',
@@ -871,11 +871,11 @@ export default function Cart() {
         {/* ── Why is Cash on Delivery (COD) Not Available? (Matching Image 1) ── */}
         <div style={{
           marginTop: '36px',
-          background: 'linear-gradient(135deg, #FAF3E6 0%, #EFE2CA 50%, #E7D6B8 100%)',
+          background: 'linear-gradient(135deg, #FFFDF9 0%, #FAF5EC 100%)',
           borderRadius: '24px',
-          border: '1.5px solid #D6BE99',
+          border: '1px solid #E8DCCB',
           padding: '28px 24px',
-          boxShadow: '0 10px 26px rgba(138, 92, 36, 0.12)',
+          boxShadow: '0 8px 24px rgba(15, 23, 42, 0.05)',
           position: 'relative',
           width: '100%',
           boxSizing: 'border-box'
@@ -884,11 +884,11 @@ export default function Cart() {
             <div style={{
               display: 'inline-flex', alignItems: 'center', gap: '6px',
               padding: '5px 14px', borderRadius: '99px',
-              background: '#FFFDF9', border: '1px solid #D6BE99',
+              background: '#FFFFFF', border: '1px solid #E5D6BE',
               color: '#8A5C24', fontSize: '11px', fontWeight: 800,
               textTransform: 'uppercase', letterSpacing: '0.8px'
             }}>
-              <Sparkles size={13} color="#8A5C24" />
+              <Sparkles size={13} color="#9A6B32" />
               <span>COMING SOON</span>
             </div>
             <span style={{ fontSize: '12px', fontWeight: 800, color: '#8A5C24' }}>
