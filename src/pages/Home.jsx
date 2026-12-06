@@ -1010,20 +1010,20 @@ export default function Home() {
               style={{
                 position: 'relative',
                 width: '100%',
-                minHeight: '515px',
+                minHeight: 'clamp(480px, 36.5vw, 535px)',
                 display: 'flex',
                 alignItems: 'center',
-                paddingBottom: '48px',
+                paddingBottom: '0',
                 overflow: 'hidden'
               }}
             >
-              {/* Full-height integrated studio photo anchored flush to right corner with zero right gap */}
+              {/* Full-height integrated wide atelier photo anchored flush right, spanning center-to-corner */}
               <div style={{
                 position: 'absolute',
                 top: 0,
                 left: 0,
                 right: 0,
-                bottom: '48px',
+                bottom: 0,
                 zIndex: 0,
                 display: 'flex',
                 justifyContent: 'flex-end',
@@ -1032,7 +1032,7 @@ export default function Home() {
                 userSelect: 'none'
               }}>
                 <img
-                  src="/images/tailoring_hero_atelier.jpg"
+                  src="/images/tailoring_hero_atelier.jpg?v=2"
                   alt={c.illustrationAlt}
                   style={{
                     height: '100%',
@@ -1041,8 +1041,8 @@ export default function Home() {
                     objectFit: 'contain',
                     objectPosition: 'right center',
                     display: 'block',
-                    WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, #000 28%, #000 100%)',
-                    maskImage: 'linear-gradient(90deg, transparent 0%, #000 28%, #000 100%)'
+                    WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, #000 30%, #000 100%)',
+                    maskImage: 'linear-gradient(90deg, transparent 0%, #000 30%, #000 100%)'
                   }}
                   onError={e => { e.target.src = '/images/tailoring_hero_ivory.jpg'; }}
                 />
@@ -1057,8 +1057,8 @@ export default function Home() {
                 position: 'relative',
                 zIndex: 2,
                 width: '100%',
-                paddingTop: '28px',
-                paddingBottom: '32px'
+                paddingTop: '34px',
+                paddingBottom: '38px'
               }}>
                 {/* Left Column: Gold Eyebrow, Source Serif 4 Title & Dark Charcoal CTA */}
                 <div style={{ maxWidth: '580px', width: '100%', position: 'relative', zIndex: 3 }}>
