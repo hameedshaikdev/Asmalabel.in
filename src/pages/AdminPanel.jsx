@@ -35,8 +35,15 @@ export const PRESET_SIZES = [
   '1.6mm', '2.4mm', '3.2mm', '4.8mm', '6.4mm', '8.0mm', 'Inches', 'S', 'M', 'L', 'XL', 'Free Size'
 ];
 
+export const KIDS_PRESET_SIZES = [
+  '0-6 Months', '6 Months', '1 Year', '1-2 Years', '2-3 Years', '3-4 Years', '4-5 Years', '5-7 Years', '8-10 Years'
+];
+
 export function extractSizeFromName(name) {
   if (!name || typeof name !== 'string') return '';
+  // Match kids age / months / years: e.g. "For 6 Months", "6 Months", "1 Year", "2-3 Years"
+  const kidsAgeMatch = name.match(/\b(?:for\s+)?(\d+(?:\s*[-–]\s*\d+)?\s*(?:months?|mos?|years?|yrs?))\b/i);
+  if (kidsAgeMatch) return kidsAgeMatch[0].trim();
   // Match multi-dimensional inches/mm/cm: 12 x 22 inches, 12x22 inch, 10 x 15 cm, 12" x 22"
   const multiDimMatch = name.match(/(\d+(?:\.\d+)?\s*(?:["']|\s)?\s*[xX*×]\s*\d+(?:\.\d+)?\s*(?:inches|inch|in|mm|cm|["'])?)/i);
   if (multiDimMatch) return multiDimMatch[1].trim();
@@ -589,7 +596,7 @@ function ProductModal({ product, onClose, onSave }) {
     active: targetProduct?.active??true,
   });
   const [customSubCat, setCustomSubCat] = useState(() => {
-    return !!(targetProduct?.sub_category && !['machines','scissors','threads','needles','measuring','presser_feet','dresses','tops','bottoms','ethnic','accessories'].includes(targetProduct.sub_category));
+    return !!(targetProduct?.sub_category && !['machines','scissors','threads','needles','measuring','presser_feet','other_tools','dresses','tops','bottoms','ethnic','fabrics','accessories','kids'].includes(normalizeCategoryKey(targetProduct.sub_category)));
   });
   const [catalogProducts, setCatalogProducts] = useState([]);
   const [uploading, setUploading] = useState(false);
@@ -598,6 +605,7 @@ function ProductModal({ product, onClose, onSave }) {
   const [colorInputText, setColorInputText] = useState('');
   const [colorPickerVal, setColorPickerVal] = useState('#0F172A');
   const [varUrlInputs, setVarUrlInputs] = useState({});
+  const [customSizeInput, setCustomSizeInput] = useState('');
 
   // ── Import Uploaded Products as Variants Modal States ──
   const [showImportModal, setShowImportModal] = useState(false);
@@ -1372,7 +1380,7 @@ function ProductModal({ product, onClose, onSave }) {
                 })()}
                 <option value="custom">✏️ + Type New Subcategory...</option>
               </select>
-              {(customSubCat || (form.sub_category && !['machines','scissors','threads','needles','measuring','presser_feet','other_tools','dresses','tops','bottoms','ethnic','fabrics','accessories'].includes(normalizeCategoryKey(form.sub_category)))) && (
+              {(customSubCat || (form.sub_category && !['machines','scissors','threads','needles','measuring','presser_feet','other_tools','dresses','tops','bottoms','ethnic','fabrics','accessories','kids'].includes(normalizeCategoryKey(form.sub_category)))) && (
                 <input placeholder="Type custom subcategory (e.g. blouses)"
                   value={form.sub_category}
                   onChange={e => setForm(p => ({ ...p, sub_category: e.target.value }))}
@@ -1752,6 +1760,76 @@ function ProductModal({ product, onClose, onSave }) {
               </label>
             </div>
 
+            {/* Direct Custom Text Size Quick-Adder when Variants not expanded yet */}
+            {!form.variants_enabled && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', paddingTop: '8px', borderTop: '1px dashed #E2E8F0' }}>
+                {normalizeCategoryKey(form.sub_category) === 'kids' && (
+                  <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap', alignItems: 'center' }}>
+                    <span style={{ fontSize: '10.5px', fontWeight: 800, color: '#475569', marginRight: '2px' }}>👶 Quick Kids Sizes:</span>
+                    {KIDS_PRESET_SIZES.slice(0, 6).map(ks => (
+                      <button
+                        key={ks}
+                        type="button"
+                        onClick={() => handleAddVariant(ks)}
+                        style={{
+                          padding: '3px 8px',
+                          borderRadius: '6px',
+                          background: '#F8FAFC',
+                          border: '1px solid #CBD5E1',
+                          color: '#0F172A',
+                          fontSize: '11px',
+                          fontWeight: 700,
+                          cursor: 'pointer'
+                        }}
+                      >
+                        + {ks}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <div style={{ display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' }}>
+                  <input
+                    placeholder="Add custom text size (e.g. For 1 Year, For 6 Months, 2-3 Years)..."
+                    value={customSizeInput}
+                    onChange={e => setCustomSizeInput(e.target.value)}
+                    onKeyDown={e => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const trimmed = customSizeInput.trim();
+                        if (trimmed) {
+                          handleAddVariant(trimmed);
+                          setCustomSizeInput('');
+                        }
+                      }
+                    }}
+                    style={{ ...S, flex: 1, minWidth: '180px', background: '#F8FAFC', fontSize: '12px', fontWeight: 600 }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const trimmed = customSizeInput.trim();
+                      if (!trimmed) return;
+                      handleAddVariant(trimmed);
+                      setCustomSizeInput('');
+                    }}
+                    style={{
+                      padding: '9px 14px',
+                      borderRadius: '9px',
+                      background: '#0F172A',
+                      color: '#FFFFFF',
+                      fontWeight: 800,
+                      fontSize: '11.5px',
+                      border: 'none',
+                      cursor: 'pointer',
+                      whiteSpace: 'nowrap'
+                    }}
+                  >
+                    + Add Size
+                  </button>
+                </div>
+              </div>
+            )}
+
             {/* Variant List Body */}
             {form.variants_enabled && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', paddingTop: '10px', borderTop: '1px solid #E2E8F0' }}>
@@ -1962,7 +2040,11 @@ function ProductModal({ product, onClose, onSave }) {
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
                       <div style={{ minWidth: 0 }}>
                         <label style={{ fontSize: '11px', fontWeight: 800, color: '#0F172A', display: 'block', marginBottom: '4px' }}>
-                          {form.category === 'tailoring' ? '📏 Sizing Menu (mm, inches, pack)' : '👗 Sizing Menu (XS, S, M, L, XL)'} *
+                          {form.category === 'tailoring'
+                            ? '📏 Sizing Menu (mm, inches, pack)'
+                            : (normalizeCategoryKey(form.sub_category) === 'kids'
+                              ? '👶 Kids Size (Months, Years, Custom Text)'
+                              : '👗 Sizing Menu (XS, S, M, L, Kids, Custom)')} *
                         </label>
                         
                         {/* Primary Dropdown Menu (No button pills) */}
@@ -2049,11 +2131,22 @@ function ProductModal({ product, onClose, onSave }) {
                                 <option value="42">42</option>
                                 <option value="44">44</option>
                               </optgroup>
-                              <optgroup label="🧒 Kids & Custom">
-                                <option value="Kids (2-4 Yrs)">Kids (2-4 Yrs)</option>
-                                <option value="Kids (5-7 Yrs)">Kids (5-7 Yrs)</option>
-                                <option value="Kids (8-10 Yrs)">Kids (8-10 Yrs)</option>
-                                <option value="Kids (11-14 Yrs)">Kids (11-14 Yrs)</option>
+                              <optgroup label="👶 Kids Wear (Months & Years)">
+                                <option value="Newborn">Newborn</option>
+                                <option value="0-3 Months">0-3 Months</option>
+                                <option value="3-6 Months">3-6 Months</option>
+                                <option value="6 Months">6 Months</option>
+                                <option value="6-12 Months">6-12 Months</option>
+                                <option value="1 Year">1 Year</option>
+                                <option value="1-2 Years">1-2 Years</option>
+                                <option value="2-3 Years">2-3 Years</option>
+                                <option value="3-4 Years">3-4 Years</option>
+                                <option value="4-5 Years">4-5 Years</option>
+                                <option value="5-7 Years">5-7 Years</option>
+                                <option value="8-10 Years">8-10 Years</option>
+                                <option value="11-14 Years">11-14 Years</option>
+                              </optgroup>
+                              <optgroup label="🧵 Fabric / Special">
                                 <option value="Unstitched">Unstitched / Fabric Material</option>
                               </optgroup>
                             </>
@@ -2063,12 +2156,14 @@ function ProductModal({ product, onClose, onSave }) {
                           )}
                         </select>
 
-                        {/* Direct Editable Input for Custom values like "12 x 22 Inches" */}
+                        {/* Direct Editable Input for Any Custom Text Size */}
                         <input
-                          placeholder="Or type custom (e.g. 12 x 22 Inches)..."
+                          placeholder={form.category === 'tailoring'
+                            ? 'Or type custom size (e.g. 12 x 22 Inches)...'
+                            : 'Or type custom size (e.g. For 1 Year, For 6 Months, 2-3 Yrs)...'}
                           value={v.size || ''}
                           onChange={e => handleUpdateVariant(vIdx, 'size', e.target.value)}
-                          style={{ ...S, width: '100%', fontSize: '12px', background: '#F8FAFC', color: '#0F172A', fontWeight: 600 }}
+                          style={{ ...S, width: '100%', fontSize: '12px', background: '#FFFFFF', color: '#0F172A', fontWeight: 600 }}
                         />
                       </div>
 
@@ -2273,15 +2368,19 @@ function ProductModal({ product, onClose, onSave }) {
                 ))}
 
                 {/* Clean Category-Specific Quick Add Bar */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', background: '#F8FAFC', padding: '12px', borderRadius: '14px', border: '1px solid #E2E8F0' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', background: '#F8FAFC', padding: '12px', borderRadius: '14px', border: '1px solid #E2E8F0' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '6px' }}>
                     <span style={{ fontSize: '11px', fontWeight: 800, color: '#0F172A' }}>
-                      ⚡ 1-Tap Quick Add:
+                      {normalizeCategoryKey(form.sub_category) === 'kids'
+                        ? '👶 Kids 1-Tap Quick Add:'
+                        : '⚡ 1-Tap Quick Add:'}
                     </span>
                     <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
                       {(form.category === 'tailoring'
                         ? ['1.6mm', '2.4mm', '3.2mm', '4.8mm', '6.4mm', '8.0mm', 'Inches', 'Standard']
-                        : ['S', 'M', 'L', 'XL', '2XL', 'Free Size']
+                        : (normalizeCategoryKey(form.sub_category) === 'kids'
+                          ? KIDS_PRESET_SIZES
+                          : ['S', 'M', 'L', 'XL', '2XL', 'Free Size'])
                       ).map(qs => (
                         <button
                           key={qs}
@@ -2305,6 +2404,48 @@ function ProductModal({ product, onClose, onSave }) {
                         </button>
                       ))}
                     </div>
+                  </div>
+
+                  {/* Custom Text Size Quick-Creator (For 1 Year, For 6 Months, etc.) */}
+                  <div style={{ display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' }}>
+                    <input
+                      placeholder="Type custom text size (e.g. For 1 Year, For 6 Months, 2-3 Years)..."
+                      value={customSizeInput}
+                      onChange={e => setCustomSizeInput(e.target.value)}
+                      onKeyDown={e => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          const trimmed = customSizeInput.trim();
+                          if (trimmed) {
+                            handleAddVariant(trimmed);
+                            setCustomSizeInput('');
+                          }
+                        }
+                      }}
+                      style={{ ...S, flex: 1, minWidth: '180px', background: '#FFFFFF', fontSize: '12px', fontWeight: 600 }}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const trimmed = customSizeInput.trim();
+                        if (!trimmed) return;
+                        handleAddVariant(trimmed);
+                        setCustomSizeInput('');
+                      }}
+                      style={{
+                        padding: '9px 14px',
+                        borderRadius: '9px',
+                        background: '#0F172A',
+                        color: '#FFFFFF',
+                        fontWeight: 800,
+                        fontSize: '11.5px',
+                        border: 'none',
+                        cursor: 'pointer',
+                        whiteSpace: 'nowrap'
+                      }}
+                    >
+                      + Add Custom Size
+                    </button>
                   </div>
 
                   {/* Action Buttons Row: Add Custom & Import Existing */}

@@ -99,7 +99,7 @@ export default function TrackOrder() {
   const badge = result ? (STATUS_LABELS[result.status] || { label: result.status, color: '#475569', bg: '#F1F5F9' }) : null;
 
   return (
-    <div style={{ minHeight: '85vh', background: 'linear-gradient(180deg, #F3ECE0 0%, #EDE2CF 60%, #E6D8C1 100%)', padding: '40px 16px 88px', fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif" }}>
+    <div style={{ minHeight: '85vh', background: 'linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%)', padding: '40px 16px 88px', fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif" }}>
       <SEO
         title="Track Your Order | Asmalabel"
         description="Track your Asmalabel tailoring tools or fashion order live using your Order ID and mobile number."
@@ -111,31 +111,31 @@ export default function TrackOrder() {
           <div style={{
             width: '58px', height: '58px', borderRadius: '18px',
             background: 'linear-gradient(135deg, #243447 0%, #16202C 100%)', color: '#E6C38E',
-            border: '1px solid rgba(184, 131, 70, 0.45)',
+            border: '1px solid rgba(184, 131, 70, 0.4)',
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-            marginBottom: '14px', boxShadow: '0 10px 24px rgba(30, 41, 59, 0.16)'
+            marginBottom: '14px', boxShadow: '0 10px 24px rgba(15, 23, 42, 0.14)'
           }}>
             <Truck size={26} />
           </div>
           <h1 style={{
             fontFamily: "'Source Serif 4', Georgia, serif",
             fontSize: 'clamp(26px, 4vw, 34px)', fontWeight: 700,
-            color: '#1E293B', margin: '0 0 6px', letterSpacing: '-0.02em'
+            color: '#0F172A', margin: '0 0 6px', letterSpacing: '-0.02em'
           }}>
             Track Your Order
           </h1>
-          <p style={{ fontSize: '14px', color: '#5C4B37', margin: 0, fontWeight: 500 }}>
+          <p style={{ fontSize: '14px', color: '#64748B', margin: 0, fontWeight: 500 }}>
             Enter your Order ID and registered mobile number for live order updates.
           </p>
         </div>
 
         <form onSubmit={handleTrack} style={{
-          background: '#FFFDF9', borderRadius: '22px', padding: '26px',
-          border: '1.5px solid #D9C8AE', boxShadow: '0 14px 36px -10px rgba(138, 92, 36, 0.12)',
+          background: '#FFFFFF', borderRadius: '22px', padding: '26px',
+          border: '1px solid #E2E8F0', boxShadow: '0 12px 32px -8px rgba(15, 23, 42, 0.06)',
           display: 'flex', flexDirection: 'column', gap: '16px'
         }}>
           <div>
-            <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#5C4326', marginBottom: '6px', letterSpacing: '0.2px' }}>
+            <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '6px', letterSpacing: '0.2px' }}>
               Order ID
             </label>
             <input
@@ -145,14 +145,14 @@ export default function TrackOrder() {
               placeholder="e.g. A1B2C3D4"
               style={{
                 width: '100%', padding: '12px 14px', borderRadius: '12px',
-                border: '1.5px solid #DCCBB1', fontSize: '14px', fontWeight: 600,
-                background: '#F7F0E3', color: '#1E293B', boxSizing: 'border-box'
+                border: '1.5px solid #E2E8F0', fontSize: '14px', fontWeight: 600,
+                background: '#F8FAFC', color: '#0F172A', boxSizing: 'border-box'
               }}
             />
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#5C4326', marginBottom: '6px', letterSpacing: '0.2px' }}>
+            <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#334155', marginBottom: '6px', letterSpacing: '0.2px' }}>
               Registered Mobile Number
             </label>
             <input
@@ -163,8 +163,8 @@ export default function TrackOrder() {
               maxLength={13}
               style={{
                 width: '100%', padding: '12px 14px', borderRadius: '12px',
-                border: '1.5px solid #DCCBB1', fontSize: '14px', fontWeight: 600,
-                background: '#F7F0E3', color: '#1E293B', boxSizing: 'border-box'
+                border: '1.5px solid #E2E8F0', fontSize: '14px', fontWeight: 600,
+                background: '#F8FAFC', color: '#0F172A', boxSizing: 'border-box'
               }}
             />
           </div>
@@ -186,7 +186,7 @@ export default function TrackOrder() {
               width: '100%', padding: '14px', borderRadius: '9999px',
               background: 'linear-gradient(135deg, #243447 0%, #16202C 100%)', color: '#FAF7F2',
               border: '1px solid rgba(184, 131, 70, 0.45)',
-              boxShadow: '0 10px 24px rgba(15, 23, 42, 0.18)',
+              boxShadow: '0 10px 24px rgba(15, 23, 42, 0.16)',
               fontSize: '14.5px', fontWeight: 600, cursor: 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px'
             }}
@@ -198,16 +198,16 @@ export default function TrackOrder() {
 
         {result && (
           <div style={{
-            marginTop: '18px', background: '#FFFDF9', borderRadius: '22px',
-            padding: '22px', border: '1.5px solid #D9C8AE',
-            boxShadow: '0 12px 32px rgba(138, 92, 36, 0.1)'
+            marginTop: '18px', background: '#FFFFFF', borderRadius: '22px',
+            padding: '22px', border: '1px solid #E2E8F0',
+            boxShadow: '0 12px 32px rgba(15, 23, 42, 0.06)'
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '12px', flexWrap: 'wrap' }}>
               <div>
                 <p style={{ fontSize: '11px', fontWeight: 700, color: '#8A5C24', margin: '0 0 2px', textTransform: 'uppercase' }}>
                   Order #{result.id.slice(0, 8).toUpperCase()}
                 </p>
-                <p style={{ fontSize: '17px', fontWeight: 800, color: '#1E293B', margin: 0 }}>
+                <p style={{ fontSize: '17px', fontWeight: 800, color: '#0F172A', margin: 0 }}>
                   ₹{Number(result.total_amount || 0).toFixed(0)} · {result.customer_name || 'Customer'}
                 </p>
               </div>
@@ -222,7 +222,7 @@ export default function TrackOrder() {
 
             <div style={{ fontSize: '12.5px', color: '#475569', display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '16px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Clock size={14} color="#8A5C24" />
+                <Clock size={14} color="#64748B" />
                 <span>Placed on {new Date(result.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
               </div>
               {(result.city || result.state) && (
@@ -232,7 +232,7 @@ export default function TrackOrder() {
                 </div>
               )}
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Package size={14} color="#8A5C24" />
+                <Package size={14} color="#64748B" />
                 <span>{Array.isArray(result.items) ? result.items.length : 1} item(s)</span>
               </div>
             </div>
@@ -242,7 +242,7 @@ export default function TrackOrder() {
               onClick={() => navigate(`/order-status/${result.id}`)}
               style={{
                 width: '100%', padding: '12px', borderRadius: '9999px',
-                background: '#FAF3E6', color: '#8A5C24', border: '1px solid #DFCAAB',
+                background: '#FAF5EC', color: '#8A5C24', border: '1px solid #E5D6BE',
                 fontSize: '13.5px', fontWeight: 700, cursor: 'pointer',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px'
               }}
@@ -254,7 +254,7 @@ export default function TrackOrder() {
 
         <div style={{ textAlign: 'center', marginTop: '22px', display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center' }}>
           {user && (
-            <Link to="/orders" style={{ fontSize: '13px', fontWeight: 700, color: '#8A5C24', textDecoration: 'none' }}>
+            <Link to="/orders" style={{ fontSize: '13px', fontWeight: 700, color: '#0F172A', textDecoration: 'none' }}>
               View all my orders →
             </Link>
           )}
@@ -269,7 +269,7 @@ export default function TrackOrder() {
           >
             <MessageCircle size={14} /> Need help? Message us on WhatsApp
           </a>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: '#786348' }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: '#64748B' }}>
             <ShieldCheck size={12} /> Protected by Order ID + Phone Verification
           </span>
         </div>

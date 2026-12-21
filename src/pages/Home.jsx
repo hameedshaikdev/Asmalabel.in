@@ -5,7 +5,7 @@ import {
   Scissors, Package, Sparkles, ArrowRight, ChevronDown,
   Star, Truck, Users, Shield, ShieldCheck, Heart, ShoppingCart,
   Zap, TrendingUp, ChevronLeft, ChevronRight, Clock,
-  Eye, BadgeCheck, SlidersHorizontal, ArrowUpDown, Baby, MessageCircle
+  Eye, BadgeCheck, SlidersHorizontal, ArrowUpDown, MessageCircle
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { supabase } from '../config/supabase';
@@ -1935,86 +1935,7 @@ export default function Home() {
           </div>
         )}
 
-        {!loading && products.length === 0 && activeCategory === 'fashion' && sub === 'kids' && !searchQuery && (
-          <div style={{
-            maxWidth: '640px',
-            margin: '16px auto 32px',
-            padding: 'clamp(28px, 5vw, 44px) clamp(20px, 4vw, 36px)',
-            borderRadius: '28px',
-            background: 'linear-gradient(145deg, #FFF5F8 0%, #FFFFFF 55%, #EFF6FF 100%)',
-            border: '1.5px solid #FBCFE8',
-            boxShadow: '0 16px 40px rgba(219, 39, 119, 0.08)',
-            textAlign: 'center'
-          }}>
-            <div style={{
-              width: '68px', height: '68px', borderRadius: '50%',
-              background: 'linear-gradient(135deg, #EC4899, #8B5CF6)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              margin: '0 auto 18px', boxShadow: '0 8px 24px rgba(236, 72, 153, 0.28)'
-            }}>
-              <Baby size={32} color="#FFFFFF" />
-            </div>
-
-            <span style={{
-              display: 'inline-flex', alignItems: 'center', gap: '6px',
-              padding: '5px 14px', borderRadius: '99px',
-              background: '#FCE7F3', color: '#BE185D',
-              fontSize: '11px', fontWeight: 900, letterSpacing: '1px',
-              textTransform: 'uppercase', marginBottom: '12px'
-            }}>
-              <Sparkles size={12} /> Coming Soon · Kids Collection
-            </span>
-
-            <h3 style={{
-              fontSize: 'clamp(22px, 4vw, 28px)', fontWeight: 700,
-              color: '#0F172A', margin: '0 0 10px',
-              fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
-              letterSpacing: '-0.025em'
-            }}>
-              Kids Wear Collection Unveiling Soon
-            </h3>
-
-            <p style={{
-              fontSize: '14px', color: '#475569', lineHeight: 1.7,
-              maxWidth: '480px', margin: '0 auto 24px', fontWeight: 500
-            }}>
-              We are crafting a charming new range of festive ethnic wear, soft cotton outfits, and everyday kids textiles. Tap below to get notified first on WhatsApp when it launches!
-            </p>
-
-            <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <a
-                href={`https://wa.me/917013942909?text=${encodeURIComponent("Hi Asmalabel! Please notify me as soon as the Kids Wear collection goes live! ✨")}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: 'inline-flex', alignItems: 'center', gap: '8px',
-                  padding: '13px 24px', borderRadius: '99px',
-                  background: 'linear-gradient(135deg, #16A34A, #15803D)',
-                  color: '#FFFFFF', fontSize: '13.5px', fontWeight: 800,
-                  textDecoration: 'none', boxShadow: '0 8px 20px rgba(22, 163, 74, 0.28)'
-                }}
-              >
-                <MessageCircle size={17} /> Notify Me on WhatsApp
-              </a>
-
-              <button
-                type="button"
-                onClick={() => setSub('all')}
-                style={{
-                  display: 'inline-flex', alignItems: 'center', gap: '6px',
-                  padding: '13px 22px', borderRadius: '99px',
-                  background: '#0F172A', color: '#FFFFFF',
-                  fontSize: '13.5px', fontWeight: 800, border: 'none',
-                  cursor: 'pointer'
-                }}
-              >
-                Browse Women&apos;s Collection <ArrowRight size={15} />
-              </button>
-            </div>
-          </div>
-        )}
-
-        {!loading && products.length === 0 && !(activeCategory === 'fashion' && sub === 'kids' && !searchQuery) && (
+        {!loading && products.length === 0 && (
           <div style={{textAlign:'center',padding:'80px 20px'}}>
             <Scissors size={48} strokeWidth={1} color="#D0D0D0" style={{margin:'0 auto 20px'}}/>
             <h3 style={{fontSize:'20px',fontWeight:800,color:'#0A0A0A',marginBottom:'8px'}}>

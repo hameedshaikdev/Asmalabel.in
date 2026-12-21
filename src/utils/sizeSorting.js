@@ -37,6 +37,19 @@ export function parseSizeToNumber(sizeStr) {
     return apparelOrder[s];
   }
 
+  // 1b. Kids wear age sizing: e.g. "Newborn", "6 Months", "For 6 Months", "0-6 Months", "1 Year", "For 1 Year", "2-3 Years"
+  if (/\b(?:newborn|nb)\b/.test(s)) {
+    return 999;
+  }
+  const ageRangeMatch = s.match(/(\d+(?:\.\d+)?)\s*(?:[-–to]+\s*(\d+(?:\.\d+)?)\s*)?(months?|mos?|mths?|years?|yrs?|yr)\b/);
+  if (ageRangeMatch) {
+    const firstVal = parseFloat(ageRangeMatch[1]);
+    const secondVal = ageRangeMatch[2] ? parseFloat(ageRangeMatch[2]) : firstVal;
+    const unit = ageRangeMatch[3];
+    const inMonths = unit.startsWith('y') ? (firstVal * 12 + secondVal * 0.01) : (firstVal + secondVal * 0.01);
+    return 1000 + inMonths;
+  }
+
   // 2. Multi-dimensional: e.g. "12 x 22 inches", "10 x 15 cm", "12*22"
   const multiMatch = s.match(/(\d+(?:\.\d+)?)\s*(?:["']|\s)?\s*[xX*×]\s*(\d+(?:\.\d+)?)/);
   if (multiMatch) {
