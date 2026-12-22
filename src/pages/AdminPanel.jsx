@@ -67,20 +67,20 @@ const SHOP = {
 };
 
 const NAV = [
-  { key:'dashboard', label:'Dashboard', icon:LayoutDashboard },
-  { key:'orders',    label:'Orders',    icon:ShoppingBag },
-  { key:'products',  label:'Products',  icon:Package },
+  { key: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { key: 'orders', label: 'Orders', icon: ShoppingBag },
+  { key: 'products', label: 'Products', icon: Package },
 ];
 
 /* ── Unified Neutral Slate Status Palette (No loud rainbow colors) ── */
 const ORDER_STATUS = [
-  { key:'all_pending',       label:'All New',   color:'#334155' },
-  { key:'payment_submitted', label:'Verify',    color:'#2563EB' },
-  { key:'confirmed',         label:'Confirmed', color:'#0F172A' },
-  { key:'preparing',         label:'Preparing', color:'#475569' },
-  { key:'shipped',           label:'Shipped',   color:'#1E293B' },
-  { key:'delivered',         label:'Delivered', color:'#059669' },
-  { key:'payment_rejected',  label:'Rejected',  color:'#DC2626' },
+  { key: 'payment_submitted', label: 'To Verify', color: '#2563EB' },
+  { key: 'pending_payment', label: 'Unpaid Dropouts', color: '#B45309' },
+  { key: 'confirmed', label: 'Confirmed', color: '#0F172A' },
+  { key: 'preparing', label: 'Preparing', color: '#475569' },
+  { key: 'shipped', label: 'Shipped', color: '#1E293B' },
+  { key: 'delivered', label: 'Delivered', color: '#059669' },
+  { key: 'payment_rejected', label: 'Rejected', color: '#DC2626' },
 ];
 
 /* ── Print Label ──────────────────────────────────────────── */
@@ -95,7 +95,7 @@ function escapeHtml(val) {
 
 function printShippingLabel(order) {
   const addr = order.shipping_address || {};
-  const oid = escapeHtml(order.id.slice(0,8).toUpperCase());
+  const oid = escapeHtml(order.id.slice(0, 8).toUpperCase());
   const html = `<!DOCTYPE html><html><head><title>Label #${oid}</title>
   <style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;padding:20px}
   .wrap{max-width:580px;margin:0 auto;page-break-after:always;border:2px solid #000;padding:20px}
@@ -116,20 +116,20 @@ function printShippingLabel(order) {
   <div class="wrap">
   <div class="np" style="text-align:right;margin-bottom:14px"><button onclick="window.print()" style="padding:10px 24px;background:#000;color:white;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer">🖨 Print Label</button></div>
   <div class="header"><div><div class="brand">Asmalabel</div><div style="font-size:11px;color:#666;margin-top:2px">Ph: 7013942909 | as.businezzz@gmail.com</div></div>
-  <div class="oid">#${oid}<div style="font-size:11px;color:#666;font-weight:400;text-align:right;margin-top:3px">${escapeHtml(new Date(order.created_at).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}))}</div></div></div>
-  <div class="box"><div class="lbl">📦 Deliver To</div><div class="name">${escapeHtml(addr.fullName||'N/A')}</div>
-  <div class="ph">📞 +91 ${escapeHtml(addr.phone||'N/A')}</div>
-  <div class="addr">${escapeHtml(addr.houseNo||'')}, ${escapeHtml(addr.streetArea||'')}<br>Near ${escapeHtml(addr.landmark||'N/A')}<br>${escapeHtml(addr.city||'')}, ${escapeHtml(addr.state||'')}</div>
-  <div class="pin">PIN: ${escapeHtml(addr.pincode||'N/A')}</div>${addr.email?`<div style="font-size:12px;color:#555;margin-top:6px">✉ ${escapeHtml(addr.email)}</div>`:''}</div>
+  <div class="oid">#${oid}<div style="font-size:11px;color:#666;font-weight:400;text-align:right;margin-top:3px">${escapeHtml(new Date(order.created_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }))}</div></div></div>
+  <div class="box"><div class="lbl">📦 Deliver To</div><div class="name">${escapeHtml(addr.fullName || 'N/A')}</div>
+  <div class="ph">📞 +91 ${escapeHtml(addr.phone || 'N/A')}</div>
+  <div class="addr">${escapeHtml(addr.houseNo || '')}, ${escapeHtml(addr.streetArea || '')}<br>Near ${escapeHtml(addr.landmark || 'N/A')}<br>${escapeHtml(addr.city || '')}, ${escapeHtml(addr.state || '')}</div>
+  <div class="pin">PIN: ${escapeHtml(addr.pincode || 'N/A')}</div>${addr.email ? `<div style="font-size:12px;color:#555;margin-top:6px">✉ ${escapeHtml(addr.email)}</div>` : ''}</div>
   <div class="box from"><div class="lbl">From</div><div class="fn">Shaik Asmath (Asmalabel)</div>
   <div class="fd">D.No. 25-2-1709,<br>Pragathi Nagar, Podalkur Road,<br>Nellore, Andhra Pradesh - 524004<br>Ph: 7013942909</div></div>
   <div class="box"><div class="lbl">Items</div><table><thead><tr><th>Product</th><th style="text-align:right">Qty</th><th style="text-align:right">Amount</th></tr></thead>
-  <tbody>${(order.items||[]).map(i=>`<tr><td>${escapeHtml(i.name)}</td><td style="text-align:right">${Number(i.quantity||1)}</td><td style="text-align:right">₹${(Number(i.price||0)*Number(i.quantity||1)).toFixed(0)}</td></tr>`).join('')}
-  <tr class="tot"><td colspan="2">Total</td><td style="text-align:right">₹${Number(order.total_amount||0).toFixed(0)}</td></tr></tbody></table>
+  <tbody>${(order.items || []).map(i => `<tr><td>${escapeHtml(i.name)}</td><td style="text-align:right">${Number(i.quantity || 1)}</td><td style="text-align:right">₹${(Number(i.price || 0) * Number(i.quantity || 1)).toFixed(0)}</td></tr>`).join('')}
+  <tr class="tot"><td colspan="2">Total</td><td style="text-align:right">₹${Number(order.total_amount || 0).toFixed(0)}</td></tr></tbody></table>
   <div class="badge">✓ Paid via UPI</div></div>
   <div class="foot"><span>Order: ${oid} | ${escapeHtml(new Date(order.created_at).toLocaleDateString('en-IN'))} | ${escapeHtml(order.status?.toUpperCase())}</span><span class="care">HANDLE WITH CARE</span></div>
   </div></body></html>`;
-  const w = window.open('','_blank','width=700,height=900');
+  const w = window.open('', '_blank', 'width=700,height=900');
   if (!w) return;
   w.document.write(html); w.document.close(); w.focus();
 }
@@ -277,7 +277,7 @@ function CategoryManagerModal({
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(15, 23, 42, 0.65)', backdropFilter: 'blur(4px)', padding: '16px', boxSizing: 'border-box' }}>
       <div style={{ background: '#FFFFFF', borderRadius: '18px', width: '100%', maxWidth: '540px', maxHeight: '90vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: '0 20px 40px rgba(0,0,0,0.2)', border: '1px solid #E2E8F0' }}>
-        
+
         {/* Header */}
         <div style={{ padding: '16px 20px', borderBottom: '1px solid #F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#FFFFFF' }}>
           <div>
@@ -327,7 +327,7 @@ function CategoryManagerModal({
 
         {/* Modal Body */}
         <div style={{ padding: '16px 20px', overflowY: 'auto', flex: 1, display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          
+
           {/* Add New Subcategory Form */}
           <form onSubmit={handleAdd} style={{ background: '#F8FAFC', padding: '12px 14px', borderRadius: '12px', border: '1px solid #E2E8F0', display: 'flex', gap: '8px' }}>
             <input
@@ -459,8 +459,8 @@ function AdminProductCard({ p, onEdit, onDuplicate, onToggleActive, onDelete }) 
   const stockStatus = p.stock === 0
     ? { label: 'Out of Stock', c: '#DC2626', bg: '#FEF2F2' }
     : p.stock <= 5
-    ? { label: `Low: ${p.stock}`, c: '#D97706', bg: '#FFFBEB' }
-    : { label: `${p.stock} in stock`, c: '#059669', bg: '#ECFDF5' };
+      ? { label: `Low: ${p.stock}`, c: '#D97706', bg: '#FFFBEB' }
+      : { label: `${p.stock} in stock`, c: '#059669', bg: '#ECFDF5' };
 
   const isTailoring = (p.category || '').toLowerCase() === 'tailoring' || p.category !== 'fashion';
   const categoryBadge = isTailoring
@@ -573,12 +573,12 @@ function ProductModal({ product, onClose, onSave }) {
     : (Array.isArray(parsed.video_links) ? parsed.video_links : []);
 
   const [form, setForm] = useState({
-    name: targetProduct?.name||'',
-    description: parsed.cleanDesc||'',
-    price: targetProduct?.price||'',
-    original_price: targetProduct?.original_price||'',
-    badge: parsed.badge||'',
-    discount_tag: parsed.discount_tag||'',
+    name: targetProduct?.name || '',
+    description: parsed.cleanDesc || '',
+    price: targetProduct?.price || '',
+    original_price: targetProduct?.original_price || '',
+    badge: parsed.badge || '',
+    discount_tag: parsed.discount_tag || '',
     colors: (Array.isArray(parsed.colors) && parsed.colors.length > 0) ? parsed.colors : (targetProduct?.colors || []),
     variants_enabled: Boolean(initialVariants && initialVariants.length > 0),
     variants: initialVariants,
@@ -587,16 +587,16 @@ function ProductModal({ product, onClose, onSave }) {
     bundle_discount: parsed.bundle?.discountPct ?? 5,
     bundle_subtitle: parsed.bundle?.subtitle || '',
     category: targetProduct?.category || defaultCategory,
-    sub_category: targetProduct?.sub_category||'',
-    unit: targetProduct?.unit||'',
-    stock: targetProduct?.stock||'',
-    image_url: targetProduct?.image_url||'',
+    sub_category: targetProduct?.sub_category || '',
+    unit: targetProduct?.unit || '',
+    stock: targetProduct?.stock || '',
+    image_url: targetProduct?.image_url || '',
     images: initialImages,
     video_links: initialVideos,
-    active: targetProduct?.active??true,
+    active: targetProduct?.active ?? true,
   });
   const [customSubCat, setCustomSubCat] = useState(() => {
-    return !!(targetProduct?.sub_category && !['machines','scissors','threads','needles','measuring','presser_feet','other_tools','dresses','tops','bottoms','ethnic','fabrics','accessories','kids'].includes(normalizeCategoryKey(targetProduct.sub_category)));
+    return !!(targetProduct?.sub_category && !['machines', 'scissors', 'threads', 'needles', 'measuring', 'presser_feet', 'other_tools', 'dresses', 'tops', 'bottoms', 'ethnic', 'fabrics', 'accessories', 'kids'].includes(normalizeCategoryKey(targetProduct.sub_category)));
   });
   const [catalogProducts, setCatalogProducts] = useState([]);
   const [uploading, setUploading] = useState(false);
@@ -641,17 +641,17 @@ function ProductModal({ product, onClose, onSave }) {
   }
   async function handleMainImg(e) {
     const f = e.target.files[0]; if (!f) return; setUploading(true);
-    try { const url = await upload(f); setForm(p=>({...p,image_url:url})); } catch(e){alert('Upload failed')} finally{setUploading(false);}
+    try { const url = await upload(f); setForm(p => ({ ...p, image_url: url })); } catch (e) { alert('Upload failed') } finally { setUploading(false); }
   }
   async function handleMoreImgs(e) {
     const files = Array.from(e.target.files); if (!files.length) return; setUploading(true);
-    try { const urls=await Promise.all(files.map(upload)); setForm(p=>({...p,images:[...(p.images||[]),...urls]})); } catch(e){alert('Upload failed')} finally{setUploading(false);}
+    try { const urls = await Promise.all(files.map(upload)); setForm(p => ({ ...p, images: [...(p.images || []), ...urls] })); } catch (e) { alert('Upload failed') } finally { setUploading(false); }
   }
   function handleRemoveImg(index) {
-    setForm(p => ({...p, images: p.images.filter((_, i) => i !== index)}));
+    setForm(p => ({ ...p, images: p.images.filter((_, i) => i !== index) }));
   }
   function handleMakeCover(url) {
-    setForm(p => ({...p, image_url: url}));
+    setForm(p => ({ ...p, image_url: url }));
   }
 
   function handleAddColorOption() {
@@ -697,11 +697,11 @@ function ProductModal({ product, onClose, onSave }) {
   function handleAddVariant(initialSize = '') {
     setForm(p => {
       let currentList = [...(p.variants || [])];
-      
+
       // If no variants exist yet, automatically add the main product as the pre-filled default variant!
       if (currentList.length === 0) {
         const defaultVar = createMainDefaultVariant(p);
-        
+
         // If initialSize is requested and doesn't match default size, add defaultVar + newVar together
         if (initialSize && initialSize !== defaultVar.size) {
           currentList.push(defaultVar);
@@ -1009,7 +1009,7 @@ function ProductModal({ product, onClose, onSave }) {
   }
 
   async function handleSubmit(e) {
-    e.preventDefault(); if (!form.name||!form.price){alert('Name and price required');return;}
+    e.preventDefault(); if (!form.name || !form.price) { alert('Name and price required'); return; }
     setSaving(true);
     try {
       let finalDesc = (form.description || '')
@@ -1186,112 +1186,116 @@ function ProductModal({ product, onClose, onSave }) {
 
       toast(isEdit ? 'Product updated!' : 'Product added!', 'success');
       onSave();
-    } catch(err) {
+    } catch (err) {
       toast('Error: ' + err.message, 'error');
     } finally {
       setSaving(false);
     }
   }
 
-  const S = {width:'100%',padding:'9px 12px',borderRadius:'10px',border:'1.5px solid #E2E8F0',fontSize:'13px',fontFamily:'inherit',outline:'none',boxSizing:'border-box'};
+  const S = { width: '100%', padding: '9px 12px', borderRadius: '10px', border: '1.5px solid #E2E8F0', fontSize: '13px', fontFamily: 'inherit', outline: 'none', boxSizing: 'border-box' };
 
   return (
-    <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,.5)',zIndex:1000,display:'flex',alignItems:'flex-end',justifyContent:'center',backdropFilter:'blur(4px)'}}
-      onClick={e=>e.target===e.currentTarget&&onClose()}>
-      <motion.div initial={{y:'100%'}} animate={{y:0}} exit={{y:'100%'}} transition={{type:'spring',damping:30,stiffness:300}}
-        style={{background:'white',borderRadius:'20px 20px 0 0',width:'100%',maxWidth:'560px',maxHeight:'90vh',overflowY:'auto',padding:'20px 20px 40px'}}>
-        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'16px'}}>
-          <h2 style={{fontSize:'16px',fontWeight:800,color:'#0A0A0A'}}>{isEdit?'Edit Product':'Add Product'}</h2>
-          <button onClick={onClose} style={{background:'#F4F4F8',border:'none',cursor:'pointer',borderRadius:'8px',padding:'6px',display:'flex'}}><X size={18}/></button>
+    <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.5)', zIndex: 1000, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', backdropFilter: 'blur(4px)' }}
+      onClick={e => e.target === e.currentTarget && onClose()}>
+      <motion.div initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+        style={{ background: 'white', borderRadius: '20px 20px 0 0', width: '100%', maxWidth: '560px', maxHeight: '90vh', overflowY: 'auto', padding: '20px 20px 40px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+          <h2 style={{ fontSize: '16px', fontWeight: 800, color: '#0A0A0A' }}>{isEdit ? 'Edit Product' : 'Add Product'}</h2>
+          <button onClick={onClose} style={{ background: '#F4F4F8', border: 'none', cursor: 'pointer', borderRadius: '8px', padding: '6px', display: 'flex' }}><X size={18} /></button>
         </div>
-        <form onSubmit={handleSubmit} style={{display:'flex',flexDirection:'column',gap:'12px'}}>
+        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {/* Main & Multiple Gallery Images Section */}
-          <div style={{ background:'#F8FAFC', padding:'12px', borderRadius:'14px', border:'1px solid #E2E8F0' }}>
-            <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'8px' }}>
-              <label style={{ fontSize:'11px', fontWeight:800, color:'#1A1A2E', textTransform:'uppercase', letterSpacing:'.5px' }}>
+          <div style={{ background: '#F8FAFC', padding: '12px', borderRadius: '14px', border: '1px solid #E2E8F0' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+              <label style={{ fontSize: '11px', fontWeight: 800, color: '#1A1A2E', textTransform: 'uppercase', letterSpacing: '.5px' }}>
                 🖼️ Multiple Product Images (Cover + Gallery)
               </label>
-              <span style={{ fontSize:'11px', fontWeight:700, color:'#64748B' }}>
+              <span style={{ fontSize: '11px', fontWeight: 700, color: '#64748B' }}>
                 {(form.image_url ? 1 : 0) + (form.images?.length || 0)} Total Images
               </span>
             </div>
 
             {/* Upload Buttons Row */}
-            <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'8px', marginBottom:'10px' }}>
-              <label style={{ padding:'10px', borderRadius:'10px', border:'2px dashed #CBD5E1', background:'white', textAlign:'center', cursor:'pointer', fontSize:'12px', fontWeight:700, color:'#334155', display:'flex', alignItems:'center', justifyContent:'center', gap:'6px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '10px' }}>
+              <label style={{ padding: '10px', borderRadius: '10px', border: '2px dashed #CBD5E1', background: 'white', textAlign: 'center', cursor: 'pointer', fontSize: '12px', fontWeight: 700, color: '#334155', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                 📸 Upload Main Cover
-                <input type="file" accept="image/*" style={{ display:'none' }} onChange={handleMainImg} disabled={uploading} />
+                <input type="file" accept="image/*" style={{ display: 'none' }} onChange={handleMainImg} disabled={uploading} />
               </label>
 
-              <label style={{ padding:'10px', borderRadius:'10px', border:'2px dashed #93C5FD', background:'#EFF6FF', textAlign:'center', cursor:'pointer', fontSize:'12px', fontWeight:700, color:'#2563EB', display:'flex', alignItems:'center', justifyContent:'center', gap:'6px' }}>
+              <label style={{ padding: '10px', borderRadius: '10px', border: '2px dashed #93C5FD', background: '#EFF6FF', textAlign: 'center', cursor: 'pointer', fontSize: '12px', fontWeight: 700, color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                 🖼️ + Add Multiple Images
-                <input type="file" accept="image/*" multiple style={{ display:'none' }} onChange={handleMoreImgs} disabled={uploading} />
+                <input type="file" accept="image/*" multiple style={{ display: 'none' }} onChange={handleMoreImgs} disabled={uploading} />
               </label>
             </div>
 
             {/* Image Thumbnails Strip */}
-            <div style={{ display:'flex', gap:'8px', overflowX:'auto', paddingBottom:'4px' }} className="sh-scroll-hide">
+            <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '4px' }} className="sh-scroll-hide">
               {form.image_url && (
-                <div style={{ position:'relative', width:'68px', height:'68px', borderRadius:'10px', overflow:'hidden', border:'2px solid #3B82F6', flexShrink:0, boxShadow:'0 2px 6px rgba(59,130,246,.25)' }}>
-                  <img src={form.image_url} alt="Main" style={{ width:'100%', height:'100%', objectFit:'cover' }} />
-                  <span style={{ position:'absolute', bottom:0, left:0, right:0, background:'rgba(59,130,246,.95)', color:'white', fontSize:'8px', fontWeight:900, textAlign:'center', padding:'2px 0', textTransform:'uppercase' }}>Main Cover</span>
+                <div style={{ position: 'relative', width: '68px', height: '68px', borderRadius: '10px', overflow: 'hidden', border: '2px solid #3B82F6', flexShrink: 0, boxShadow: '0 2px 6px rgba(59,130,246,.25)' }}>
+                  <img src={form.image_url} alt="Main" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <span style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'rgba(59,130,246,.95)', color: 'white', fontSize: '8px', fontWeight: 900, textAlign: 'center', padding: '2px 0', textTransform: 'uppercase' }}>Main Cover</span>
                 </div>
               )}
 
               {form.images?.map((url, i) => (
-                <div key={i} style={{ position:'relative', width:'68px', height:'68px', borderRadius:'10px', overflow:'hidden', border:'1px solid #E2E8F0', flexShrink:0, background:'white' }}>
-                  <img src={url} alt={`Gallery ${i}`} style={{ width:'100%', height:'100%', objectFit:'cover' }} />
+                <div key={i} style={{ position: 'relative', width: '68px', height: '68px', borderRadius: '10px', overflow: 'hidden', border: '1px solid #E2E8F0', flexShrink: 0, background: 'white' }}>
+                  <img src={url} alt={`Gallery ${i}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   <button type="button" title="Set as Main Cover" onClick={() => handleMakeCover(url)}
-                    style={{ position:'absolute', top:'3px', left:'3px', background:'rgba(0,0,0,.65)', color:'white', border:'none', borderRadius:'4px', padding:'2px 4px', fontSize:'8px', cursor:'pointer', fontWeight:700 }}>
+                    style={{ position: 'absolute', top: '3px', left: '3px', background: 'rgba(0,0,0,.65)', color: 'white', border: 'none', borderRadius: '4px', padding: '2px 4px', fontSize: '8px', cursor: 'pointer', fontWeight: 700 }}>
                     ★ Cover
                   </button>
                   <button type="button" title="Remove image" onClick={() => handleRemoveImg(i)}
-                    style={{ position:'absolute', top:'3px', right:'3px', background:'#EF4444', color:'white', border:'none', borderRadius:'50%', width:'18px', height:'18px', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center' }}>
+                    style={{ position: 'absolute', top: '3px', right: '3px', background: '#EF4444', color: 'white', border: 'none', borderRadius: '50%', width: '18px', height: '18px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <X size={10} />
                   </button>
                 </div>
               ))}
             </div>
           </div>
-          <div><input placeholder="Product Name *" value={form.name} onChange={e=>setForm(p=>({...p,name:e.target.value}))} required style={S}/></div>
-          <textarea placeholder="Description" value={form.description} onChange={e=>setForm(p=>({...p,description:e.target.value}))} rows={2} style={{...S,resize:'vertical'}}/>
-          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'10px'}}>
+          <div><input placeholder="Product Name *" value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))} required style={S} /></div>
+          <textarea placeholder="Description" value={form.description} onChange={e => setForm(p => ({ ...p, description: e.target.value }))} rows={2} style={{ ...S, resize: 'vertical' }} />
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
             <div>
-              <label style={{fontSize:'10px',fontWeight:700,color:'#64748B',textTransform:'uppercase',display:'block',marginBottom:'3px'}}>Selling Price (₹) *</label>
-              <input type="number" placeholder="Selling Price ₹ *" value={form.price} onChange={e=>setForm(p=>({...p,price:e.target.value}))} required style={S}/>
+              <label style={{ fontSize: '10px', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', display: 'block', marginBottom: '3px' }}>Selling Price (₹) *</label>
+              <input type="number" placeholder="Selling Price ₹ *" value={form.price} onChange={e => setForm(p => ({ ...p, price: e.target.value }))} required style={S} />
             </div>
             <div>
-              <label style={{fontSize:'10px',fontWeight:700,color:'#64748B',textTransform:'uppercase',display:'block',marginBottom:'3px'}}>Original MRP (₹ Strikeoff)</label>
-              <input type="number" placeholder="Original MRP ₹" value={form.original_price} onChange={e=>setForm(p=>({...p,original_price:e.target.value}))} style={S}/>
+              <label style={{ fontSize: '10px', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', display: 'block', marginBottom: '3px' }}>Original MRP (₹ Strikeoff)</label>
+              <input type="number" placeholder="Original MRP ₹" value={form.original_price} onChange={e => setForm(p => ({ ...p, original_price: e.target.value }))} style={S} />
             </div>
           </div>
 
           {/* Dual Product Tags Section (Badge Tag + Written Percentage Tag) */}
-          <div style={{ background:'#F8FAFC', padding:'12px', borderRadius:'14px', border:'1px solid #E2E8F0', display:'flex', flexDirection:'column', gap:'10px' }}>
+          <div style={{ background: '#F8FAFC', padding: '12px', borderRadius: '14px', border: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {/* Tag 1: Main Badge */}
             <div>
-              <label style={{fontSize:'11px',fontWeight:800,color:'#1A1A2E',textTransform:'uppercase',display:'block',marginBottom:'4px',letterSpacing:'.5px'}}>
+              <label style={{ fontSize: '11px', fontWeight: 800, color: '#1A1A2E', textTransform: 'uppercase', display: 'block', marginBottom: '4px', letterSpacing: '.5px' }}>
                 🔥 1. Main Badge Tag (Top Left)
               </label>
               <input placeholder="Type or tap pill badge (e.g. 🔥 SALE, ✨ NEW)"
                 value={form.badge}
-                onChange={e=>setForm(p=>({...p,badge:e.target.value}))}
-                style={{...S, marginBottom:'6px'}}/>
+                onChange={e => setForm(p => ({ ...p, badge: e.target.value }))}
+                style={{ ...S, marginBottom: '6px' }} />
 
-              <div style={{display:'flex',gap:'5px',flexWrap:'wrap'}}>
-                {['🔥 SALE','✨ NEW','⭐ BESTSELLER','⚡ FLASH DEAL','🔥 HOT DEAL'].map(t => (
-                  <button key={t} type="button" onClick={() => setForm(p => ({...p, badge: t}))}
-                    style={{ padding:'3px 9px', borderRadius:'9999px', fontSize:'10px', fontWeight:800,
-                      cursor:'pointer', border: form.badge === t ? '1.5px solid #1A1A2E' : '1px solid #CBD5E1',
+              <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
+                {['🔥 SALE', '✨ NEW', '⭐ BESTSELLER', '⚡ FLASH DEAL', '🔥 HOT DEAL'].map(t => (
+                  <button key={t} type="button" onClick={() => setForm(p => ({ ...p, badge: t }))}
+                    style={{
+                      padding: '3px 9px', borderRadius: '9999px', fontSize: '10px', fontWeight: 800,
+                      cursor: 'pointer', border: form.badge === t ? '1.5px solid #1A1A2E' : '1px solid #CBD5E1',
                       background: form.badge === t ? '#1A1A2E' : 'white',
-                      color: form.badge === t ? 'white' : '#475569', transition:'all .2s' }}>
+                      color: form.badge === t ? 'white' : '#475569', transition: 'all .2s'
+                    }}>
                     {t}
                   </button>
                 ))}
                 {form.badge && (
-                  <button type="button" onClick={() => setForm(p => ({...p, badge: ''}))}
-                    style={{ padding:'3px 9px', borderRadius:'9999px', fontSize:'10px', fontWeight:800,
-                      cursor:'pointer', border:'1px solid #FECDD3', background:'#FFF1F2', color:'#EF4444' }}>
+                  <button type="button" onClick={() => setForm(p => ({ ...p, badge: '' }))}
+                    style={{
+                      padding: '3px 9px', borderRadius: '9999px', fontSize: '10px', fontWeight: 800,
+                      cursor: 'pointer', border: '1px solid #FECDD3', background: '#FFF1F2', color: '#EF4444'
+                    }}>
                     ✕ Clear Badge
                   </button>
                 )}
@@ -1300,37 +1304,41 @@ function ProductModal({ product, onClose, onSave }) {
 
             {/* Tag 2: Written Percentage Tag */}
             <div>
-              <label style={{fontSize:'11px',fontWeight:800,color:'#E94560',textTransform:'uppercase',display:'block',marginBottom:'4px',letterSpacing:'.5px'}}>
+              <label style={{ fontSize: '11px', fontWeight: 800, color: '#E94560', textTransform: 'uppercase', display: 'block', marginBottom: '4px', letterSpacing: '.5px' }}>
                 🏷️ 2. Written Percentage Tag (Top Right)
               </label>
-              <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'8px',marginBottom:'6px'}}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '6px' }}>
                 <input placeholder="Percentage tag (e.g. -17% OFF)"
                   value={form.discount_tag}
-                  onChange={e=>setForm(p=>({...p,discount_tag:e.target.value}))}
-                  style={S}/>
+                  onChange={e => setForm(p => ({ ...p, discount_tag: e.target.value }))}
+                  style={S} />
 
                 {form.price && form.original_price && Number(form.original_price) > Number(form.price) && (
                   <button type="button"
-                    onClick={() => setForm(p => ({...p, discount_tag: `-${Math.round((1 - Number(p.price) / Number(p.original_price)) * 100)}% OFF`}))}
-                    style={{ padding:'8px 10px', borderRadius:'10px', background:'#FFF1F2', border:'1px solid #FECDD3', color:'#E94560', fontWeight:800, fontSize:'11px', cursor:'pointer' }}>
+                    onClick={() => setForm(p => ({ ...p, discount_tag: `-${Math.round((1 - Number(p.price) / Number(p.original_price)) * 100)}% OFF` }))}
+                    style={{ padding: '8px 10px', borderRadius: '10px', background: '#FFF1F2', border: '1px solid #FECDD3', color: '#E94560', fontWeight: 800, fontSize: '11px', cursor: 'pointer' }}>
                     Auto: -{Math.round((1 - Number(form.price) / Number(form.original_price)) * 100)}% OFF
                   </button>
                 )}
               </div>
-              <div style={{display:'flex',gap:'5px',flexWrap:'wrap'}}>
-                {['-10% OFF','-17% OFF','-25% OFF','-30% OFF','-50% OFF'].map(pTag => (
-                  <button key={pTag} type="button" onClick={() => setForm(p => ({...p, discount_tag: pTag}))}
-                    style={{ padding:'3px 9px', borderRadius:'9999px', fontSize:'10px', fontWeight:800,
-                      cursor:'pointer', border: form.discount_tag === pTag ? '1.5px solid #E94560' : '1px solid #FECDD3',
+              <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
+                {['-10% OFF', '-17% OFF', '-25% OFF', '-30% OFF', '-50% OFF'].map(pTag => (
+                  <button key={pTag} type="button" onClick={() => setForm(p => ({ ...p, discount_tag: pTag }))}
+                    style={{
+                      padding: '3px 9px', borderRadius: '9999px', fontSize: '10px', fontWeight: 800,
+                      cursor: 'pointer', border: form.discount_tag === pTag ? '1.5px solid #E94560' : '1px solid #FECDD3',
                       background: form.discount_tag === pTag ? '#E94560' : '#FFF1F2',
-                      color: form.discount_tag === pTag ? 'white' : '#E94560', transition:'all .2s' }}>
+                      color: form.discount_tag === pTag ? 'white' : '#E94560', transition: 'all .2s'
+                    }}>
                     {pTag}
                   </button>
                 ))}
                 {form.discount_tag && (
-                  <button type="button" onClick={() => setForm(p => ({...p, discount_tag: ''}))}
-                    style={{ padding:'3px 9px', borderRadius:'9999px', fontSize:'10px', fontWeight:800,
-                      cursor:'pointer', border:'1px solid #FECDD3', background:'#FFF1F2', color:'#EF4444' }}>
+                  <button type="button" onClick={() => setForm(p => ({ ...p, discount_tag: '' }))}
+                    style={{
+                      padding: '3px 9px', borderRadius: '9999px', fontSize: '10px', fontWeight: 800,
+                      cursor: 'pointer', border: '1px solid #FECDD3', background: '#FFF1F2', color: '#EF4444'
+                    }}>
                     ✕ Clear Tag
                   </button>
                 )}
@@ -1338,8 +1346,8 @@ function ProductModal({ product, onClose, onSave }) {
             </div>
           </div>
 
-          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'10px'}}>
-            <select value={form.category} onChange={e=>setForm(p=>({...p,category:e.target.value,sub_category:''}))} style={S}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+            <select value={form.category} onChange={e => setForm(p => ({ ...p, category: e.target.value, sub_category: '' }))} style={S}>
               <option value="tailoring">🪡 Tailoring</option>
               <option value="fashion">👗 Fashion</option>
             </select>
@@ -1375,31 +1383,31 @@ function ProductModal({ product, onClose, onSave }) {
                       <option key={k} value={k}>{l}</option>
                     ));
                   } catch {
-                    return (form.category==='tailoring'?['machines','scissors','threads','needles','measuring','presser_feet','other_tools']:['dresses','tops','bottoms','ethnic','accessories']).map(s=><option key={s} value={s}>{s}</option>);
+                    return (form.category === 'tailoring' ? ['machines', 'scissors', 'threads', 'needles', 'measuring', 'presser_feet', 'other_tools'] : ['dresses', 'tops', 'bottoms', 'ethnic', 'accessories']).map(s => <option key={s} value={s}>{s}</option>);
                   }
                 })()}
                 <option value="custom">✏️ + Type New Subcategory...</option>
               </select>
-              {(customSubCat || (form.sub_category && !['machines','scissors','threads','needles','measuring','presser_feet','other_tools','dresses','tops','bottoms','ethnic','fabrics','accessories','kids'].includes(normalizeCategoryKey(form.sub_category)))) && (
+              {(customSubCat || (form.sub_category && !['machines', 'scissors', 'threads', 'needles', 'measuring', 'presser_feet', 'other_tools', 'dresses', 'tops', 'bottoms', 'ethnic', 'fabrics', 'accessories', 'kids'].includes(normalizeCategoryKey(form.sub_category)))) && (
                 <input placeholder="Type custom subcategory (e.g. blouses)"
                   value={form.sub_category}
                   onChange={e => setForm(p => ({ ...p, sub_category: e.target.value }))}
-                  style={{ ...S, marginTop:'6px' }} />
+                  style={{ ...S, marginTop: '6px' }} />
               )}
             </div>
           </div>
-          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'10px'}}>
-            <input placeholder="Unit (e.g. 1 piece)" value={form.unit} onChange={e=>setForm(p=>({...p,unit:e.target.value}))} style={S}/>
-            <input type="number" placeholder="Stock" value={form.stock} onChange={e=>setForm(p=>({...p,stock:e.target.value}))} style={S}/>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+            <input placeholder="Unit (e.g. 1 piece)" value={form.unit} onChange={e => setForm(p => ({ ...p, unit: e.target.value }))} style={S} />
+            <input type="number" placeholder="Stock" value={form.stock} onChange={e => setForm(p => ({ ...p, stock: e.target.value }))} style={S} />
           </div>
 
           {/* Color Swatches Option */}
-          <div style={{ background:'#F8FAFC', padding:'14px', borderRadius:'14px', border:'1px solid #E2E8F0', display:'flex', flexDirection:'column', gap:'12px' }}>
+          <div style={{ background: '#F8FAFC', padding: '14px', borderRadius: '14px', border: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div>
-              <label style={{ fontSize:'11px', fontWeight:800, color:'#1A1A2E', textTransform:'uppercase', display:'block', marginBottom:'2px', letterSpacing:'.5px' }}>
+              <label style={{ fontSize: '11px', fontWeight: 800, color: '#1A1A2E', textTransform: 'uppercase', display: 'block', marginBottom: '2px', letterSpacing: '.5px' }}>
                 🎨 Color Swatches / Options (Optional)
               </label>
-              <p style={{ fontSize:'11px', color:'#64748B', margin:0 }}>
+              <p style={{ fontSize: '11px', color: '#64748B', margin: 0 }}>
                 Colors added here will display as interactive color selectors in the customer overview.
               </p>
             </div>
@@ -1580,42 +1588,42 @@ function ProductModal({ product, onClose, onSave }) {
           </div>
 
           {/* Buy More, Save More (Bundle Deal) Configuration */}
-          <div style={{ background:'linear-gradient(135deg, #FFFDFB 0%, #FAF5EE 100%)', padding:'14px', borderRadius:'16px', border:'1.5px solid #F1E5D6', display:'flex', flexDirection:'column', gap:'10px' }}>
-            <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between' }}>
-              <label style={{ fontSize:'12px', fontWeight:900, color:'#8A6133', display:'flex', alignItems:'center', gap:'6px', margin:0 }}>
+          <div style={{ background: 'linear-gradient(135deg, #FFFDFB 0%, #FAF5EE 100%)', padding: '14px', borderRadius: '16px', border: '1.5px solid #F1E5D6', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <label style={{ fontSize: '12px', fontWeight: 900, color: '#8A6133', display: 'flex', alignItems: 'center', gap: '6px', margin: 0 }}>
                 <span>💎 Buy More, Save More (Bundle Deal)</span>
               </label>
-              <label style={{ display:'flex', alignItems:'center', gap:'6px', cursor:'pointer', fontSize:'12px', fontWeight:800, color: form.bundle_enabled ? '#16A34A' : '#64748B' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer', fontSize: '12px', fontWeight: 800, color: form.bundle_enabled ? '#16A34A' : '#64748B' }}>
                 <input
                   type="checkbox"
                   checked={form.bundle_enabled}
                   onChange={e => setForm(p => ({ ...p, bundle_enabled: e.target.checked }))}
-                  style={{ width:'16px', height:'16px', cursor:'pointer' }}
+                  style={{ width: '16px', height: '16px', cursor: 'pointer' }}
                 />
                 {form.bundle_enabled ? 'ON' : 'OFF'}
               </label>
             </div>
 
             {form.bundle_enabled && (
-              <div style={{ display:'flex', flexDirection:'column', gap:'10px', paddingTop:'8px', borderTop:'1px solid #EBDCCB' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '8px', borderTop: '1px solid #EBDCCB' }}>
                 {/* Multi-Companion Product Picker */}
                 <div>
-                  <label style={{ fontSize:'11px', fontWeight:700, color:'#64748B', display:'block', marginBottom:'4px' }}>
+                  <label style={{ fontSize: '11px', fontWeight: 700, color: '#64748B', display: 'block', marginBottom: '4px' }}>
                     Bundled Products ({form.bundle_companions?.length || 0} selected):
                   </label>
-                  
+
                   {/* Selected product chips */}
                   {form.bundle_companions?.length > 0 && (
-                    <div style={{ display:'flex', gap:'6px', flexWrap:'wrap', marginBottom:'8px' }}>
+                    <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '8px' }}>
                       {form.bundle_companions.map(cid => {
                         const comp = catalogProducts.find(p => p.id === cid);
                         return (
-                          <span key={cid} style={{ display:'inline-flex', alignItems:'center', gap:'6px', padding:'4px 10px', borderRadius:'8px', background:'#FFFFFF', border:'1px solid #CBD5E1', fontSize:'11.5px', fontWeight:700, color:'#0F172A', boxShadow:'0 1px 4px rgba(0,0,0,0.03)' }}>
+                          <span key={cid} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 10px', borderRadius: '8px', background: '#FFFFFF', border: '1px solid #CBD5E1', fontSize: '11.5px', fontWeight: 700, color: '#0F172A', boxShadow: '0 1px 4px rgba(0,0,0,0.03)' }}>
                             <span>{comp?.name || cid.slice(0, 8)} (₹{comp?.price || '0'})</span>
                             <button
                               type="button"
                               onClick={() => setForm(p => ({ ...p, bundle_companions: p.bundle_companions.filter(id => id !== cid) }))}
-                              style={{ background:'none', border:'none', cursor:'pointer', color:'#EF4444', padding:0, display:'flex', alignItems:'center' }}
+                              style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#EF4444', padding: 0, display: 'flex', alignItems: 'center' }}
                             >
                               <X size={12} />
                             </button>
@@ -1634,7 +1642,7 @@ function ProductModal({ product, onClose, onSave }) {
                         setForm(p => ({ ...p, bundle_companions: [...(p.bundle_companions || []), val] }));
                       }
                     }}
-                    style={{ ...S, background:'#FFFFFF' }}
+                    style={{ ...S, background: '#FFFFFF' }}
                   >
                     <option value="">+ Add Product to Bundle...</option>
                     {catalogProducts.filter(cp => cp.id !== product?.id && !form.bundle_companions?.includes(cp.id)).map(cp => (
@@ -1643,15 +1651,15 @@ function ProductModal({ product, onClose, onSave }) {
                       </option>
                     ))}
                   </select>
-                  <span style={{ fontSize:'10.5px', color:'#94A3B8', marginTop:'3px', display:'block' }}>
+                  <span style={{ fontSize: '10.5px', color: '#94A3B8', marginTop: '3px', display: 'block' }}>
                     You can bundle 1, 2, 3, or more companion products together. If none selected, the first related accessory is used automatically.
                   </span>
                 </div>
 
                 {/* Bundle Discount % & Custom Subtitle */}
-                <div style={{ display:'grid', gridTemplateColumns:'120px 1fr', gap:'8px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: '8px' }}>
                   <div>
-                    <label style={{ fontSize:'11px', fontWeight:700, color:'#64748B', display:'block', marginBottom:'4px' }}>
+                    <label style={{ fontSize: '11px', fontWeight: 700, color: '#64748B', display: 'block', marginBottom: '4px' }}>
                       Bundle Discount %:
                     </label>
                     <input
@@ -1661,18 +1669,18 @@ function ProductModal({ product, onClose, onSave }) {
                       placeholder="e.g. 5"
                       value={form.bundle_discount}
                       onChange={e => setForm(p => ({ ...p, bundle_discount: e.target.value }))}
-                      style={{ ...S, background:'#FFFFFF' }}
+                      style={{ ...S, background: '#FFFFFF' }}
                     />
                   </div>
                   <div>
-                    <label style={{ fontSize:'11px', fontWeight:700, color:'#64748B', display:'block', marginBottom:'4px' }}>
+                    <label style={{ fontSize: '11px', fontWeight: 700, color: '#64748B', display: 'block', marginBottom: '4px' }}>
                       Bundle Subtitle / Hook:
                     </label>
                     <input
                       placeholder="e.g. Collect both Asmalabel signatures and enjoy an exclusive discount ✨"
                       value={form.bundle_subtitle}
                       onChange={e => setForm(p => ({ ...p, bundle_subtitle: e.target.value }))}
-                      style={{ ...S, background:'#FFFFFF' }}
+                      style={{ ...S, background: '#FFFFFF' }}
                     />
                   </div>
                 </div>
@@ -1833,7 +1841,7 @@ function ProductModal({ product, onClose, onSave }) {
             {/* Variant List Body */}
             {form.variants_enabled && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', paddingTop: '10px', borderTop: '1px solid #E2E8F0' }}>
-                
+
                 {/* Auto-Sync All Variants as Standalone Products Checkbox */}
                 <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '11.5px', fontWeight: 700, color: '#1E293B', background: '#F8FAFC', padding: '9px 12px', borderRadius: '10px', border: '1px solid #E2E8F0' }}>
                   <input
@@ -2046,7 +2054,7 @@ function ProductModal({ product, onClose, onSave }) {
                               ? '👶 Kids Size (Months, Years, Custom Text)'
                               : '👗 Sizing Menu (XS, S, M, L, Kids, Custom)')} *
                         </label>
-                        
+
                         {/* Primary Dropdown Menu (No button pills) */}
                         <select
                           value={v.size || ''}
@@ -2171,7 +2179,7 @@ function ProductModal({ product, onClose, onSave }) {
                         <label style={{ fontSize: '11px', fontWeight: 800, color: '#0F172A', display: 'block', marginBottom: '4px' }}>
                           🎨 Color (Optional, e.g. Black, Red, Gold)
                         </label>
-                        
+
                         {/* Clean Text Color Input (No stretched black bars) */}
                         <input
                           placeholder="e.g. Black, Crimson Red, Gold..."
@@ -2512,7 +2520,7 @@ function ProductModal({ product, onClose, onSave }) {
                 justifyContent: 'center',
                 padding: '16px'
               }}
-              onClick={e => { if (e.target === e.currentTarget) setShowImportModal(false); }}>
+                onClick={e => { if (e.target === e.currentTarget) setShowImportModal(false); }}>
                 <div style={{
                   background: '#FFFFFF',
                   borderRadius: '20px',
@@ -2619,7 +2627,7 @@ function ProductModal({ product, onClose, onSave }) {
                             <input
                               type="checkbox"
                               checked={isChecked}
-                              onChange={() => {}}
+                              onChange={() => { }}
                               style={{ width: '16px', height: '16px', accentColor: '#0F172A', cursor: 'pointer' }}
                             />
 
@@ -2712,31 +2720,31 @@ function ProductModal({ product, onClose, onSave }) {
           </div>
           {/* Video links */}
           <div>
-            <p style={{fontSize:'11px',fontWeight:700,color:'#8E8E93',marginBottom:'6px',textTransform:'uppercase',letterSpacing:'.5px'}}>Video Links</p>
-            {form.video_links?.map((v,i)=>(
-              <div key={i} style={{display:'flex',alignItems:'center',gap:'8px',padding:'6px 10px',background:'#F0FDF4',borderRadius:'8px',marginBottom:'6px'}}>
-                <span style={{fontSize:'12px',fontWeight:600,color:'#16A34A',flex:1,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{v.title}</span>
-                <button type="button" onClick={()=>setForm(p=>({...p,video_links:p.video_links.filter((_,j)=>j!==i)}))} style={{background:'none',border:'none',cursor:'pointer',color:'#EF4444',display:'flex'}}><X size={12}/></button>
+            <p style={{ fontSize: '11px', fontWeight: 700, color: '#8E8E93', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '.5px' }}>Video Links</p>
+            {form.video_links?.map((v, i) => (
+              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 10px', background: '#F0FDF4', borderRadius: '8px', marginBottom: '6px' }}>
+                <span style={{ fontSize: '12px', fontWeight: 600, color: '#16A34A', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{v.title}</span>
+                <button type="button" onClick={() => setForm(p => ({ ...p, video_links: p.video_links.filter((_, j) => j !== i) }))} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#EF4444', display: 'flex' }}><X size={12} /></button>
               </div>
             ))}
-            <div style={{display:'flex',flexDirection:'column',gap:'6px',padding:'10px',background:'#F8FAFC',borderRadius:'10px',border:'1px dashed #E2E8F0'}}>
-              <input value={newVT} onChange={e=>setNewVT(e.target.value)} placeholder="Video title" style={S}/>
-              <div style={{display:'flex',gap:'6px'}}>
-                <input value={newVU} onChange={e=>setNewVU(e.target.value)} placeholder="YouTube URL" style={{...S,flex:1}}/>
-                <button type="button" onClick={()=>{if(!newVU)return;setForm(p=>({...p,video_links:[...(p.video_links||[]),{title:newVT||'Tutorial',url:newVU}]}));setNewVT('');setNewVU('');}}
-                  style={{padding:'9px 14px',borderRadius:'8px',background:'#16A34A',color:'white',fontWeight:700,fontSize:'12px',border:'none',cursor:'pointer',whiteSpace:'nowrap'}}>+Add</button>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', padding: '10px', background: '#F8FAFC', borderRadius: '10px', border: '1px dashed #E2E8F0' }}>
+              <input value={newVT} onChange={e => setNewVT(e.target.value)} placeholder="Video title" style={S} />
+              <div style={{ display: 'flex', gap: '6px' }}>
+                <input value={newVU} onChange={e => setNewVU(e.target.value)} placeholder="YouTube URL" style={{ ...S, flex: 1 }} />
+                <button type="button" onClick={() => { if (!newVU) return; setForm(p => ({ ...p, video_links: [...(p.video_links || []), { title: newVT || 'Tutorial', url: newVU }] })); setNewVT(''); setNewVU(''); }}
+                  style={{ padding: '9px 14px', borderRadius: '8px', background: '#16A34A', color: 'white', fontWeight: 700, fontSize: '12px', border: 'none', cursor: 'pointer', whiteSpace: 'nowrap' }}>+Add</button>
               </div>
             </div>
           </div>
-          <div style={{display:'flex',alignItems:'center',gap:'8px',padding:'10px 12px',background:'#F8FAFC',borderRadius:'10px'}}>
-            <input type="checkbox" id="active" checked={form.active} onChange={e=>setForm(p=>({...p,active:e.target.checked}))} style={{width:'16px',height:'16px',cursor:'pointer'}}/>
-            <label htmlFor="active" style={{fontSize:'13px',fontWeight:600,color:'#333',cursor:'pointer'}}>Visible to customers</label>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 12px', background: '#F8FAFC', borderRadius: '10px' }}>
+            <input type="checkbox" id="active" checked={form.active} onChange={e => setForm(p => ({ ...p, active: e.target.checked }))} style={{ width: '16px', height: '16px', cursor: 'pointer' }} />
+            <label htmlFor="active" style={{ fontSize: '13px', fontWeight: 600, color: '#333', cursor: 'pointer' }}>Visible to customers</label>
           </div>
-          <div style={{display:'flex',gap:'8px'}}>
-            <button type="submit" disabled={saving} style={{flex:1,padding:'12px',borderRadius:'12px',background:saving?'#E2E8F0':'linear-gradient(135deg,#1A1A2E,#0F3460)',color:saving?'#94A3B8':'white',fontWeight:800,fontSize:'14px',border:'none',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'6px'}}>
-              <Save size={15}/>{saving?'Saving...':isEdit?'Update':'Add Product'}
+          <div style={{ display: 'flex', gap: '8px' }}>
+            <button type="submit" disabled={saving} style={{ flex: 1, padding: '12px', borderRadius: '12px', background: saving ? '#E2E8F0' : 'linear-gradient(135deg,#1A1A2E,#0F3460)', color: saving ? '#94A3B8' : 'white', fontWeight: 800, fontSize: '14px', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+              <Save size={15} />{saving ? 'Saving...' : isEdit ? 'Update' : 'Add Product'}
             </button>
-            <button type="button" onClick={onClose} style={{padding:'12px 18px',borderRadius:'12px',background:'#F4F4F8',color:'#555',fontWeight:700,fontSize:'14px',border:'none',cursor:'pointer'}}>Cancel</button>
+            <button type="button" onClick={onClose} style={{ padding: '12px 18px', borderRadius: '12px', background: '#F4F4F8', color: '#555', fontWeight: 700, fontSize: '14px', border: 'none', cursor: 'pointer' }}>Cancel</button>
           </div>
         </form>
       </motion.div>
@@ -2757,23 +2765,38 @@ function OrderCard({ order, onConfirm, onReject, onStatus, onDelete, confirming,
   const isSubmitted = order.payment_status === 'submitted' || order.status === 'payment_submitted';
   const isRejected = order.payment_status === 'rejected' || order.status === 'payment_rejected';
   const isPending = !isVerified && !isRejected && !isSubmitted;
+  const hasProof = Boolean((order.utr && String(order.utr).trim()) || order.screenshot_url || order.payment_screenshot_url);
 
   const items = Array.isArray(order.items) ? order.items : [];
   const firstItem = items[0] || {};
   const totalAmount = Number(order.total_amount || 0);
 
   const STATUS_CONFIG = {
-    pending_payment:   { label:'Pending Payment',   color:'#475569', bg:'#F1F5F9' },
-    payment_submitted: { label:'Pending Payment',   color:'#475569', bg:'#F1F5F9' },
-    confirmed:         { label:'Confirmed',         color:'#0F172A', bg:'#F8FAFC' },
-    preparing:         { label:'Preparing Order',   color:'#334155', bg:'#F1F5F9' },
-    shipped:           { label:'Shipped',           color:'#0284C7', bg:'#F0F9FF' },
-    delivered:         { label:'Delivered',         color:'#16A34A', bg:'#DCFCE7' },
-    payment_rejected:  { label:'Payment Rejected',  color:'#DC2626', bg:'#FEF2F2' },
-    cancelled:         { label:'Cancelled',         color:'#94A3B8', bg:'#F1F5F9' }
+    pending_payment: { label: 'Unpaid · Never Clicked Pay', color: '#B45309', bg: '#FEF3C7' },
+    payment_submitted: hasProof
+      ? { label: 'Proof Attached · Verify', color: '#1D4ED8', bg: '#DBEAFE' }
+      : { label: 'Claimed Paid · Check UPI App', color: '#7C3AED', bg: '#F3E8FF' },
+    confirmed: { label: 'Confirmed', color: '#0F172A', bg: '#F8FAFC' },
+    preparing: { label: 'Preparing Order', color: '#334155', bg: '#F1F5F9' },
+    shipped: { label: 'Shipped', color: '#0284C7', bg: '#F0F9FF' },
+    delivered: { label: 'Delivered', color: '#16A34A', bg: '#DCFCE7' },
+    payment_rejected: { label: 'Payment Rejected', color: '#DC2626', bg: '#FEF2F2' },
+    cancelled: { label: 'Cancelled', color: '#94A3B8', bg: '#F1F5F9' }
   };
 
-  const currentStatus = STATUS_CONFIG[order.status] || { label: 'Pending Payment', color: '#475569', bg: '#F1F5F9' };
+  const currentStatus = (isSubmitted && order.status === 'pending_payment')
+    ? STATUS_CONFIG.payment_submitted
+    : (STATUS_CONFIG[order.status] || { label: 'Pending Payment', color: '#475569', bg: '#F1F5F9' });
+
+  const proofBadge = isVerified
+    ? { text: 'Paid & Verified ✓', color: '#15803D', bg: '#DCFCE7', border: '#86EFAC' }
+    : hasProof
+      ? { text: order.utr ? `UTR: ${String(order.utr).slice(-8)}` : 'Screenshot ✓', color: '#1D4ED8', bg: '#DBEAFE', border: '#93C5FD' }
+      : isSubmitted
+        ? { text: 'Claimed Paid (No UTR)', color: '#6D28D9', bg: '#F3E8FF', border: '#D8B4FE' }
+        : isRejected
+          ? { text: 'Payment Rejected', color: '#DC2626', bg: '#FEE2E2', border: '#FCA5A5' }
+          : { text: 'Not Paid Yet', color: '#B45309', bg: '#FEF3C7', border: '#FCD34D' };
 
   const orderDateStr = order.created_at
     ? new Date(order.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
@@ -2870,11 +2893,20 @@ function OrderCard({ order, onConfirm, onReject, onStatus, onDelete, confirming,
               fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif',
               letterSpacing: '0'
             }}>
-              Order #{order.id.slice(0,8).toUpperCase()}
+              Order #{order.id.slice(0, 8).toUpperCase()}
             </p>
-            <p style={{ fontSize: '11.5px', color: '#64748B', margin: '2px 0 0', fontWeight: 500, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif' }}>
-              {orderDateStr} · <span style={{ color: currentStatus.color, fontWeight: 700 }}>{currentStatus.label}</span>
-            </p>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', marginTop: '3px' }}>
+              <span style={{ fontSize: '11.5px', color: '#64748B', fontWeight: 500, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif' }}>
+                {orderDateStr}
+              </span>
+              <span style={{
+                fontSize: '10px', fontWeight: 800, padding: '2px 7px', borderRadius: '99px',
+                color: proofBadge.color, background: proofBadge.bg, border: `1px solid ${proofBadge.border}`,
+                whiteSpace: 'nowrap'
+              }}>
+                {proofBadge.text}
+              </span>
+            </div>
           </div>
         </div>
 
@@ -2931,12 +2963,12 @@ function OrderCard({ order, onConfirm, onReject, onStatus, onDelete, confirming,
               {order.status === 'delivered'
                 ? 'Package has been delivered to the customer.'
                 : order.status === 'shipped'
-                ? 'Package is in transit with delivery courier.'
-                : order.status === 'preparing'
-                ? "Items are being prepared for shipping."
-                : isVerified
-                ? 'Order confirmed and ready for processing.'
-                : 'Awaiting payment confirmation.'}
+                  ? 'Package is in transit with delivery courier.'
+                  : order.status === 'preparing'
+                    ? "Items are being prepared for shipping."
+                    : isVerified
+                      ? 'Order confirmed and ready for processing.'
+                      : 'Awaiting payment confirmation.'}
             </p>
 
             <button
@@ -2952,13 +2984,13 @@ function OrderCard({ order, onConfirm, onReject, onStatus, onDelete, confirming,
               <div style={{ borderTop: '1px solid #E2E8F0', marginTop: '8px', paddingTop: '12px' }}>
                 {(() => {
                   const STAGES = [
-                    { key: 'pending_payment',   label: 'Order Placed',        desc: 'Your order has been placed in our system.', icon: '📋' },
-                    { key: 'payment_submitted', label: 'Payment Submitted',   desc: 'UPI / payment screenshot received.',         icon: '💸' },
-                    { key: 'confirmed',         label: 'Payment Verified',    desc: 'Admin has verified the transaction.',        icon: '✅' },
-                    { key: 'confirmed',         label: 'Confirmed',           desc: 'Order confirmed for processing.',            icon: '🎉' },
-                    { key: 'preparing',         label: 'Preparing Order',     desc: 'Items packed at our Nellore facility.',       icon: '📦' },
-                    { key: 'shipped',           label: 'Shipped',             desc: 'Dispatched with express delivery partner.', icon: '🚚' },
-                    { key: 'delivered',         label: 'Delivered',           desc: 'Handed over to the customer.',              icon: '🏠' },
+                    { key: 'pending_payment', label: 'Order Placed', desc: 'Your order has been placed in our system.', icon: '📋' },
+                    { key: 'payment_submitted', label: 'Payment Submitted', desc: 'UPI / payment screenshot received.', icon: '💸' },
+                    { key: 'confirmed', label: 'Payment Verified', desc: 'Admin has verified the transaction.', icon: '✅' },
+                    { key: 'confirmed', label: 'Confirmed', desc: 'Order confirmed for processing.', icon: '🎉' },
+                    { key: 'preparing', label: 'Preparing Order', desc: 'Items packed at our Nellore facility.', icon: '📦' },
+                    { key: 'shipped', label: 'Shipped', desc: 'Dispatched with express delivery partner.', icon: '🚚' },
+                    { key: 'delivered', label: 'Delivered', desc: 'Handed over to the customer.', icon: '🏠' },
                   ];
                   const stageKeys = ['pending_payment', 'payment_submitted', 'confirmed', 'confirmed', 'preparing', 'shipped', 'delivered'];
                   const orderStageIdx = ['pending_payment', 'payment_submitted', 'confirmed', 'confirmed', 'preparing', 'shipped', 'delivered'].indexOf(order.status);
@@ -3231,7 +3263,8 @@ function OrderCard({ order, onConfirm, onReject, onStatus, onDelete, confirming,
                   height: '30px'
                 }}
               >
-                <option value="pending_payment">Pending Payment</option>
+                <option value="pending_payment">Unpaid Dropouts (Pending Payment)</option>
+                <option value="payment_submitted">To Verify (Payment Submitted)</option>
                 <option value="confirmed">Confirmed / Verified</option>
                 <option value="preparing">Preparing Order</option>
                 <option value="shipped">Shipped</option>
@@ -3241,10 +3274,28 @@ function OrderCard({ order, onConfirm, onReject, onStatus, onDelete, confirming,
               </select>
             </div>
 
+            {!isVerified && !isRejected && (
+              <button
+                onClick={() => waMsg(
+                  `Hi ${addr.fullName || 'Customer'} 🙏\n\n` +
+                  `Your Asmalabel order *#${order.id.slice(0, 8).toUpperCase()}* (Total: *₹${totalAmount.toFixed(0)}*) is waiting for payment confirmation.\n\n` +
+                  `Please pay ₹${totalAmount.toFixed(0)} to UPI ID: *7995747250@ptyes* (Shaik Asmath) and send us the payment screenshot here so we can ship your order immediately! 📦✨`
+                )}
+                style={{
+                  width: '100%', padding: '8px 10px', borderRadius: '8px',
+                  background: '#FFFBEB', color: '#B45309', fontWeight: 800,
+                  fontSize: '11.5px', border: '1px solid #FDE68A', cursor: 'pointer',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px'
+                }}
+              >
+                <MessageCircle size={13} /> Ask Payment / Screenshot on WhatsApp
+              </button>
+            )}
+
             {/* 4 Action Buttons Grid (Sleek, De-congested) */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', marginTop: '2px' }}>
               <button
-                onClick={() => waMsg(`Hello ${addr.fullName || 'Customer'}, regarding your order #${order.id.slice(0,8).toUpperCase()} from Asmalabel:\nStatus: ${currentStatus.label}. Total: ₹${totalAmount.toFixed(0)}.`)}
+                onClick={() => waMsg(`Hello ${addr.fullName || 'Customer'}, regarding your order #${order.id.slice(0, 8).toUpperCase()} from Asmalabel:\nStatus: ${currentStatus.label}. Total: ₹${totalAmount.toFixed(0)}.`)}
                 style={{
                   padding: '7px 10px', borderRadius: '8px',
                   background: '#ECFDF5', color: '#059669', fontWeight: 750,
@@ -3305,24 +3356,26 @@ function OrderCard({ order, onConfirm, onReject, onStatus, onDelete, confirming,
 function QuickActions({ onAddProduct, onExportOrders, onRefresh }) {
   const [open, setOpen] = useState(false);
   const ACTIONS = [
-    { label:'Add Product',   icon:Plus,       action:onAddProduct,   color:'#2563EB', bg:'#EFF6FF' },
-    { label:'Export Orders', icon:Download,   action:onExportOrders, color:'#10B981', bg:'#ECFDF5' },
-    { label:'Refresh Data',  icon:RefreshCw,  action:onRefresh,      color:'#8B5CF6', bg:'#F5F3FF' },
+    { label: 'Add Product', icon: Plus, action: onAddProduct, color: '#2563EB', bg: '#EFF6FF' },
+    { label: 'Export Orders', icon: Download, action: onExportOrders, color: '#10B981', bg: '#ECFDF5' },
+    { label: 'Refresh Data', icon: RefreshCw, action: onRefresh, color: '#8B5CF6', bg: '#F5F3FF' },
   ];
   return (
-    <div className="admin-fab-wrap" style={{ position:'fixed', bottom:'24px', right:'24px', zIndex:500, display:'flex', flexDirection:'column', alignItems:'flex-end', gap:'10px' }}>
+    <div className="admin-fab-wrap" style={{ position: 'fixed', bottom: '24px', right: '24px', zIndex: 500, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '10px' }}>
       <AnimatePresence>
         {open && ACTIONS.map((a, i) => (
           <motion.button key={a.label}
-            initial={{ opacity:0, y:12, scale:.85 }}
-            animate={{ opacity:1, y:0, scale:1 }}
-            exit={{ opacity:0, y:12, scale:.85 }}
-            transition={{ delay: i*.04, duration:.2 }}
+            initial={{ opacity: 0, y: 12, scale: .85 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: .85 }}
+            transition={{ delay: i * .04, duration: .2 }}
             onClick={() => { a.action(); setOpen(false); }}
-            style={{ display:'flex', alignItems:'center', gap:'10px', padding:'10px 18px', borderRadius:'14px',
-              background:'#FFFFFF', border:'1px solid #E5E7EB', cursor:'pointer',
-              boxShadow:'0 10px 30px -4px rgba(15, 23, 42, 0.15)', fontSize:'13px', fontWeight:700, color:'#111827' }}>
-            <div style={{ width:'28px', height:'28px', borderRadius:'8px', background:a.bg, display:'flex', alignItems:'center', justifyContent:'center' }}>
+            style={{
+              display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 18px', borderRadius: '14px',
+              background: '#FFFFFF', border: '1px solid #E5E7EB', cursor: 'pointer',
+              boxShadow: '0 10px 30px -4px rgba(15, 23, 42, 0.15)', fontSize: '13px', fontWeight: 700, color: '#111827'
+            }}>
+            <div style={{ width: '28px', height: '28px', borderRadius: '8px', background: a.bg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <a.icon size={15} color={a.color} />
             </div>
             {a.label}
@@ -3330,13 +3383,15 @@ function QuickActions({ onAddProduct, onExportOrders, onRefresh }) {
         ))}
       </AnimatePresence>
       <motion.button
-        whileHover={{ scale:1.06, y:-2 }} whileTap={{ scale:.94 }}
+        whileHover={{ scale: 1.06, y: -2 }} whileTap={{ scale: .94 }}
         onClick={() => setOpen(o => !o)}
-        style={{ width:'52px', height:'52px', borderRadius:'50%',
-          background:'linear-gradient(135deg, #1E293B, #0F172A)', color:'#FFFFFF',
-          border:'none', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center',
-          boxShadow:'0 8px 24px rgba(15, 23, 42, 0.3)' }}>
-        <motion.div animate={{ rotate: open ? 45 : 0 }} transition={{ duration:.2 }}>
+        style={{
+          width: '52px', height: '52px', borderRadius: '50%',
+          background: 'linear-gradient(135deg, #1E293B, #0F172A)', color: '#FFFFFF',
+          border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
+          boxShadow: '0 8px 24px rgba(15, 23, 42, 0.3)'
+        }}>
+        <motion.div animate={{ rotate: open ? 45 : 0 }} transition={{ duration: .2 }}>
           <Plus size={24} />
         </motion.div>
       </motion.button>
@@ -3355,19 +3410,19 @@ export default function AdminPanel() {
   const { user, setUser, loading: authLoading, cmsData, cmsDraft, updateCmsDraft, publishCms } = useApp();
 
   /* ── state ── */
-  const [page,       setPage]       = useState('orders');   // orders | products | coupons | cms | more
-  const [orderTab,   setOrderTab]   = useState('all_pending');
-  const [orders,     setOrders]     = useState(() => (adminCachedOrders ? (adminCachedOrders['all_pending'] || []) : []));
-  const [allOrders,  setAllOrders]  = useState(() => (adminCachedOrders ? (adminCachedOrders['__all__'] || []) : []));
-  const [products,   setProducts]   = useState(() => adminCachedProducts || []);
-  const [counts,     setCounts]     = useState(() => adminCachedCounts || {});
-  const [loading,    setLoading]    = useState(() => !adminCachedProducts && !adminCachedOrders);
+  const [page, setPage] = useState('orders');   // orders | products | coupons | cms | more
+  const [orderTab, setOrderTab] = useState('payment_submitted');
+  const [orders, setOrders] = useState(() => (adminCachedOrders ? (adminCachedOrders['payment_submitted'] || []) : []));
+  const [allOrders, setAllOrders] = useState(() => (adminCachedOrders ? (adminCachedOrders['__all__'] || []) : []));
+  const [products, setProducts] = useState(() => adminCachedProducts || []);
+  const [counts, setCounts] = useState(() => adminCachedCounts || {});
+  const [loading, setLoading] = useState(() => !adminCachedProducts && !adminCachedOrders);
   const [confirming, setConfirming] = useState(null);
-  const [modal,      setModal]      = useState(null);
-  const [search,     setSearch]     = useState('');
+  const [modal, setModal] = useState(null);
+  const [search, setSearch] = useState('');
   const [productTab, setProductTab] = useState('tailoring'); // 'tailoring' | 'fashion'
   const [tailoringSubCat, setTailoringSubCat] = useState('all');
-  const [fashionSubCat,   setFashionSubCat]   = useState('all');
+  const [fashionSubCat, setFashionSubCat] = useState('all');
   const [dateFilter, setDateFilter] = useState('all');
   const [productStatusFilter, setProductStatusFilter] = useState('all'); // 'all' | 'active' | 'hidden' | 'low_stock'
   const [abandonedCarts, setAbandonedCarts] = useState([]);
@@ -3631,11 +3686,11 @@ export default function AdminPanel() {
     };
   });
   const [tempStoreInfo, setTempStoreInfo] = useState(storeInfo);
-  const [cmdOpen,    setCmdOpen]    = useState(false);
-  const [notifOpen,  setNotifOpen]  = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
-  const [selected,   setSelected]   = useState([]);
-  const [sideOpen,   setSideOpen]   = useState(() => {
+  const [selected, setSelected] = useState([]);
+  const [sideOpen, setSideOpen] = useState(() => {
     try { return localStorage.getItem('admin_sidebar') !== 'false'; } catch { return true; }
   });
   const [notifRead, setNotifRead] = useState(() => {
@@ -3652,8 +3707,8 @@ export default function AdminPanel() {
   /* ── keyboard ── */
   useEffect(() => {
     const h = (e) => {
-      if ((e.ctrlKey||e.metaKey) && e.key==='k') { e.preventDefault(); setCmdOpen(o=>!o); }
-      if (e.key==='Escape') { setCmdOpen(false); setNotifOpen(false); }
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); setCmdOpen(o => !o); }
+      if (e.key === 'Escape') { setCmdOpen(false); setNotifOpen(false); }
     };
     window.addEventListener('keydown', h);
     return () => window.removeEventListener('keydown', h);
@@ -3693,7 +3748,7 @@ export default function AdminPanel() {
   useEffect(() => {
     if (user?.email !== ADMIN_EMAIL) return;
     const ch = supabase.channel('admin-rt')
-      .on('postgres_changes', { event:'*', schema:'public', table:'orders' }, () => { fetchOrders(); fetchCounts(); })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => { fetchOrders(); fetchCounts(); })
       .subscribe();
     return () => supabase.removeChannel(ch);
   }, [orderTab, dateFilter]);
@@ -3715,10 +3770,10 @@ export default function AdminPanel() {
         adminCachedOrders['__all__'] = allData;
       }
 
-      let q = supabase.from('orders').select('*').order('created_at',{ascending:false});
-      if (orderTab==='all_pending') q = q.in('status',['pending_payment','payment_submitted']);
-      else if (orderTab==='payment_submitted') q = q.eq('payment_status','submitted');
-      else if (orderTab==='payment_rejected') q = q.eq('payment_status','rejected');
+      let q = supabase.from('orders').select('*').order('created_at', { ascending: false });
+      if (orderTab === 'payment_submitted') q = q.or('status.eq.payment_submitted,and(status.eq.pending_payment,payment_status.eq.submitted)');
+      else if (orderTab === 'pending_payment') q = q.eq('status', 'pending_payment').or('payment_status.is.null,payment_status.neq.submitted');
+      else if (orderTab === 'payment_rejected') q = q.eq('status', 'payment_rejected');
       else q = q.eq('status', orderTab);
       const { data, error } = await q; if (error) throw error;
       let filtered = data || [];
@@ -3726,16 +3781,16 @@ export default function AdminPanel() {
         const now = new Date();
         filtered = filtered.filter(o => {
           const d = new Date(o.created_at);
-          if (dateFilter==='today') return d.toDateString()===now.toDateString();
-          if (dateFilter==='week') return d >= new Date(now-7*86400000);
-          if (dateFilter==='month') return d.getMonth()===now.getMonth() && d.getFullYear()===now.getFullYear();
+          if (dateFilter === 'today') return d.toDateString() === now.toDateString();
+          if (dateFilter === 'week') return d >= new Date(now - 7 * 86400000);
+          if (dateFilter === 'month') return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
           return true;
         });
       }
       if (!adminCachedOrders) adminCachedOrders = {};
       adminCachedOrders[cacheKey] = filtered;
       setOrders(filtered);
-    } catch(err) { toast('Failed to load orders','error'); }
+    } catch (err) { toast('Failed to load orders', 'error'); }
     finally { setLoading(false); }
   }
 
@@ -3756,7 +3811,7 @@ export default function AdminPanel() {
       setSelected([]);
       fetchCounts();
       toast('All orders permanently deleted from database!', 'success');
-    } catch(err) {
+    } catch (err) {
       toast('Error deleting orders: ' + err.message, 'error');
     }
   }
@@ -3769,10 +3824,13 @@ export default function AdminPanel() {
     if (!data) return;
     const c = {};
     data.forEach(o => {
-      if (['pending_payment','payment_submitted'].includes(o.status)) c.all_pending=(c.all_pending||0)+1;
-      if (o.payment_status==='submitted') c.payment_submitted=(c.payment_submitted||0)+1;
-      else if (o.payment_status==='rejected') c.payment_rejected=(c.payment_rejected||0)+1;
-      else c[o.status]=(c[o.status]||0)+1;
+      if (o.status === 'payment_submitted' || (o.status === 'pending_payment' && o.payment_status === 'submitted')) {
+        c.payment_submitted = (c.payment_submitted || 0) + 1;
+      } else if (o.status === 'pending_payment') {
+        c.pending_payment = (c.pending_payment || 0) + 1;
+      } else {
+        c[o.status] = (c[o.status] || 0) + 1;
+      }
     });
     adminCachedCounts = c;
     setCounts(c);
@@ -3785,7 +3843,7 @@ export default function AdminPanel() {
     } else {
       setLoading(true);
     }
-    const { data, error } = await supabase.from('products').select('*').order('created_at',{ascending:false});
+    const { data, error } = await supabase.from('products').select('*').order('created_at', { ascending: false });
     if (!error && data) {
       adminCachedProducts = data;
       setProducts(data);
@@ -3796,50 +3854,50 @@ export default function AdminPanel() {
   async function handleConfirm(order) {
     setConfirming(order.id);
     try {
-      await supabase.from('orders').update({ payment_status:'verified', status:'confirmed', verified_by:user.email, verified_at:new Date().toISOString() }).eq('id',order.id);
-      const a = order.shipping_address||{};
-      window.open(`https://wa.me/91${a.phone}?text=${encodeURIComponent(`*PAYMENT VERIFIED - ${SHOP.shopName}*\n\nDear ${a.fullName},\n\nYour payment of Rs.${order.total_amount?.toFixed(0)} for Order #${order.id.slice(0,8).toUpperCase()} has been successfully verified!\n\n=========================================\nORDER SUMMARY:\n=========================================\nOrder ID: #${order.id.slice(0,8).toUpperCase()}\nAmount Paid: Rs.${order.total_amount?.toFixed(0)}\nPayment Method: UPI\nStatus: CONFIRMED\n\n=========================================\nNEXT STEPS:\n=========================================\n* Your order is being prepared\n* Estimated delivery: 3-7 business days\n* You will receive tracking details soon\n\nThank you for shopping with ${SHOP.shopName}!\n\nFor any queries, reply to this message or call us at +91 7013942909.\n\nHappy Shopping!`)}`, '_blank', 'noopener,noreferrer');
-      toast('Payment confirmed!','success');
+      await supabase.from('orders').update({ payment_status: 'verified', status: 'confirmed', verified_by: user.email, verified_at: new Date().toISOString() }).eq('id', order.id);
+      const a = order.shipping_address || {};
+      window.open(`https://wa.me/91${a.phone}?text=${encodeURIComponent(`*PAYMENT VERIFIED - ${SHOP.shopName}*\n\nDear ${a.fullName},\n\nYour payment of Rs.${order.total_amount?.toFixed(0)} for Order #${order.id.slice(0, 8).toUpperCase()} has been successfully verified!\n\n=========================================\nORDER SUMMARY:\n=========================================\nOrder ID: #${order.id.slice(0, 8).toUpperCase()}\nAmount Paid: Rs.${order.total_amount?.toFixed(0)}\nPayment Method: UPI\nStatus: CONFIRMED\n\n=========================================\nNEXT STEPS:\n=========================================\n* Your order is being prepared\n* Estimated delivery: 3-7 business days\n* You will receive tracking details soon\n\nThank you for shopping with ${SHOP.shopName}!\n\nFor any queries, reply to this message or call us at +91 7013942909.\n\nHappy Shopping!`)}`, '_blank', 'noopener,noreferrer');
+      toast('Payment confirmed!', 'success');
       fetchOrders(); fetchCounts();
-    } catch(err) { toast('Error: '+err.message,'error'); }
+    } catch (err) { toast('Error: ' + err.message, 'error'); }
     finally { setConfirming(null); }
   }
 
   async function handleReject(order, reason) {
     try {
-      await supabase.from('orders').update({ payment_status:'rejected', status:'payment_rejected', rejection_reason:reason||'Payment not verified' }).eq('id',order.id);
-      const a = order.shipping_address||{};
-      window.open(`https://wa.me/91${a.phone}?text=${encodeURIComponent(`*PAYMENT FAILED - ${SHOP.shopName}*\n\nDear ${a.fullName},\n\nWe could not verify your payment for Order #${order.id.slice(0,8).toUpperCase()}.\n\n=========================================\nREASON:\n=========================================\n${reason||'Payment not received'}\n\n=========================================\nWHAT TO DO NEXT:\n=========================================\n* Please check your UPI app for transaction status\n* If amount was deducted, send us the screenshot\n* Or you can retry the payment\n\nContact us for immediate assistance:\nWhatsApp: +91 7013942909\nEmail: as.businezzz@gmail.com\n\nWe're here to help!`)}`, '_blank', 'noopener,noreferrer');
-      toast('Order rejected','warning');
+      await supabase.from('orders').update({ payment_status: 'rejected', status: 'payment_rejected', rejection_reason: reason || 'Payment not verified' }).eq('id', order.id);
+      const a = order.shipping_address || {};
+      window.open(`https://wa.me/91${a.phone}?text=${encodeURIComponent(`*PAYMENT FAILED - ${SHOP.shopName}*\n\nDear ${a.fullName},\n\nWe could not verify your payment for Order #${order.id.slice(0, 8).toUpperCase()}.\n\n=========================================\nREASON:\n=========================================\n${reason || 'Payment not received'}\n\n=========================================\nWHAT TO DO NEXT:\n=========================================\n* Please check your UPI app for transaction status\n* If amount was deducted, send us the screenshot\n* Or you can retry the payment\n\nContact us for immediate assistance:\nWhatsApp: +91 7013942909\nEmail: as.businezzz@gmail.com\n\nWe're here to help!`)}`, '_blank', 'noopener,noreferrer');
+      toast('Order rejected', 'warning');
       fetchOrders(); fetchCounts();
-    } catch(err) { toast('Error: '+err.message,'error'); }
+    } catch (err) { toast('Error: ' + err.message, 'error'); }
   }
 
   async function handleStatus(id, status) {
     try {
-      await supabase.from('orders').update({ status }).eq('id',id);
-      toast(`Status → ${status}`,'success');
+      await supabase.from('orders').update({ status }).eq('id', id);
+      toast(`Status → ${status}`, 'success');
       fetchOrders(); fetchCounts();
-    } catch(err) { toast('Error: '+err.message,'error'); }
+    } catch (err) { toast('Error: ' + err.message, 'error'); }
   }
 
   async function handleDeleteOrder(id) {
-    const ok = await confirm({ title:'Delete Order', message:'This order will be permanently deleted.', confirm:'Delete', type:'danger' });
+    const ok = await confirm({ title: 'Delete Order', message: 'This order will be permanently deleted.', confirm: 'Delete', type: 'danger' });
     if (!ok) return;
-    await supabase.from('orders').delete().eq('id',id);
-    toast('Order deleted','success'); fetchOrders(); fetchCounts();
+    await supabase.from('orders').delete().eq('id', id);
+    toast('Order deleted', 'success'); fetchOrders(); fetchCounts();
   }
 
   async function handleDeleteProduct(id) {
-    const ok = await confirm({ title:'Delete Product', message:'Product will be permanently removed.', confirm:'Delete', type:'danger' });
+    const ok = await confirm({ title: 'Delete Product', message: 'Product will be permanently removed.', confirm: 'Delete', type: 'danger' });
     if (!ok) return;
-    await supabase.from('products').delete().eq('id',id);
-    toast('Product deleted','success'); fetchProducts();
+    await supabase.from('products').delete().eq('id', id);
+    toast('Product deleted', 'success'); fetchProducts();
   }
 
   async function handleToggleActive(product) {
-    await supabase.from('products').update({ active:!product.active }).eq('id',product.id);
-    toast(product.active?'Product hidden':'Product visible','success'); fetchProducts();
+    await supabase.from('products').update({ active: !product.active }).eq('id', product.id);
+    toast(product.active ? 'Product hidden' : 'Product visible', 'success'); fetchProducts();
   }
 
   async function handleQuickRestock(product, qty) {
@@ -3849,43 +3907,43 @@ export default function AdminPanel() {
       if (error) throw error;
       toast(`Restocked ${product.name} +${qty} (total: ${newStock})`, 'success');
       fetchProducts();
-    } catch(err) {
+    } catch (err) {
       toast('Restock failed: ' + err.message, 'error');
     }
   }
 
   async function handleLogout() {
-    const ok = await confirm({ title:'Sign Out', message:'Are you sure you want to sign out?', confirm:'Sign Out' });
+    const ok = await confirm({ title: 'Sign Out', message: 'Are you sure you want to sign out?', confirm: 'Sign Out' });
     if (!ok) return;
     supabase.auth.signOut(); setUser(null); navigate('/');
   }
 
   /* ── notifications ── */
   const notifications = [
-    ...orders.filter(o=>o.payment_status==='submitted').slice(0,3).map(o=>({ id:`p_${o.id}`, color:'#3B82F6', title:'Payment Submitted', body:`#${o.id.slice(0,8).toUpperCase()} — ₹${o.total_amount?.toFixed(0)}` })),
-    ...products.filter(p=>p.stock===0).slice(0,2).map(p=>({ id:`oos_${p.id}`, color:'#EF4444', title:'Out of Stock', body:p.name })),
-    ...products.filter(p=>p.stock>0&&p.stock<=5).slice(0,2).map(p=>({ id:`ls_${p.id}`, color:'#F59E0B', title:'Low Stock', body:`${p.name} — ${p.stock} left` })),
+    ...orders.filter(o => o.payment_status === 'submitted').slice(0, 3).map(o => ({ id: `p_${o.id}`, color: '#3B82F6', title: 'Payment Submitted', body: `#${o.id.slice(0, 8).toUpperCase()} — ₹${o.total_amount?.toFixed(0)}` })),
+    ...products.filter(p => p.stock === 0).slice(0, 2).map(p => ({ id: `oos_${p.id}`, color: '#EF4444', title: 'Out of Stock', body: p.name })),
+    ...products.filter(p => p.stock > 0 && p.stock <= 5).slice(0, 2).map(p => ({ id: `ls_${p.id}`, color: '#F59E0B', title: 'Low Stock', body: `${p.name} — ${p.stock} left` })),
   ];
-  const unread = notifications.filter(n=>!notifRead.includes(n.id)).length;
+  const unread = notifications.filter(n => !notifRead.includes(n.id)).length;
 
   /* ── bulk ── */
-  const toggleSelect = (id) => setSelected(p=>p.includes(id)?p.filter(x=>x!==id):[...p,id]);
-  const selectAll = () => setSelected(orders.map(o=>o.id));
+  const toggleSelect = (id) => setSelected(p => p.includes(id) ? p.filter(x => x !== id) : [...p, id]);
+  const selectAll = () => setSelected(orders.map(o => o.id));
   const clearSel = () => setSelected([]);
-async function bulkConfirm() {
-    const ok = await confirm({ title:`Confirm ${selected.length} orders?`, message:'Will mark all as verified.', confirm:'Confirm All' });
+  async function bulkConfirm() {
+    const ok = await confirm({ title: `Confirm ${selected.length} orders?`, message: 'Will mark all as verified.', confirm: 'Confirm All' });
     if (!ok) return;
     for (const id of selected) {
-      const o = orders.find(x=>x.id===id);
-      if (o) await supabase.from('orders').update({ payment_status:'verified', status:'confirmed', verified_by:user.email, verified_at:new Date().toISOString() }).eq('id',id);
+      const o = orders.find(x => x.id === id);
+      if (o) await supabase.from('orders').update({ payment_status: 'verified', status: 'confirmed', verified_by: user.email, verified_at: new Date().toISOString() }).eq('id', id);
     }
-    clearSel(); fetchOrders(); fetchCounts(); toast(`${selected.length} orders confirmed`,'success');
+    clearSel(); fetchOrders(); fetchCounts(); toast(`${selected.length} orders confirmed`, 'success');
   }
   async function bulkDelete() {
-    const ok = await confirm({ title:`Delete ${selected.length} orders?`, message:'Cannot be undone.', confirm:'Delete All', type:'danger' });
+    const ok = await confirm({ title: `Delete ${selected.length} orders?`, message: 'Cannot be undone.', confirm: 'Delete All', type: 'danger' });
     if (!ok) return;
-    for (const id of selected) await supabase.from('orders').delete().eq('id',id);
-    clearSel(); fetchOrders(); fetchCounts(); toast(`${selected.length} orders deleted`,'success');
+    for (const id of selected) await supabase.from('orders').delete().eq('id', id);
+    clearSel(); fetchOrders(); fetchCounts(); toast(`${selected.length} orders deleted`, 'success');
   }
 
   function bulkPrint(overrideOrders) {
@@ -3904,18 +3962,18 @@ async function bulkConfirm() {
 
     function buildLabelHTML(order) {
       const addr = order.shipping_address || {};
-      const oid = escapeHtml(order.id.slice(0,8).toUpperCase());
-      const items = (order.items||[]).map(i =>
-        `<tr><td>${escapeHtml(i.name)}</td><td>${Number(i.quantity||1)}</td><td align="right">Rs.${(Number(i.price||0)*Number(i.quantity||1)).toFixed(0)}</td></tr>`
+      const oid = escapeHtml(order.id.slice(0, 8).toUpperCase());
+      const items = (order.items || []).map(i =>
+        `<tr><td>${escapeHtml(i.name)}</td><td>${Number(i.quantity || 1)}</td><td align="right">Rs.${(Number(i.price || 0) * Number(i.quantity || 1)).toFixed(0)}</td></tr>`
       ).join('');
       return `<div class='label-card'>
         <div class='lc-header'><span class='brand'>Asmalabel</span><span class='oid'>ORDER #${oid}</span></div>
         <div class='box'>
           <p class='lbl'>DELIVER TO</p>
-          <p class='cname'>${escapeHtml(addr.fullName||addr.name||'Customer')}</p>
-          <p class='ph'>Ph: ${escapeHtml(addr.phone||'N/A')}</p>
-          <p class='addr'>${escapeHtml([addr.houseNo||addr.house,addr.streetArea||addr.area,addr.city,addr.state].filter(Boolean).join(', '))}</p>
-          <p class='pin'>PIN: ${escapeHtml(addr.pincode||'')}</p>
+          <p class='cname'>${escapeHtml(addr.fullName || addr.name || 'Customer')}</p>
+          <p class='ph'>Ph: ${escapeHtml(addr.phone || 'N/A')}</p>
+          <p class='addr'>${escapeHtml([addr.houseNo || addr.house, addr.streetArea || addr.area, addr.city, addr.state].filter(Boolean).join(', '))}</p>
+          <p class='pin'>PIN: ${escapeHtml(addr.pincode || '')}</p>
         </div>
         <div class='box from'>
           <p class='lbl'>FROM (SHIPPER)</p>
@@ -3923,10 +3981,10 @@ async function bulkConfirm() {
           <p class='fd'>D.No. 25-2-1709, Pragathi Nagar, Podalkur Road, Nellore, AP-524004 | Ph: 7013942909</p>
         </div>
         <div class='box items-box'>
-          <p class='lbl'>ORDER ITEMS (${(order.items||[]).length})</p>
+          <p class='lbl'>ORDER ITEMS (${(order.items || []).length})</p>
           <table><thead><tr><th>Item</th><th>Qty</th><th align="right">Price</th></tr></thead>
-          <tbody>${items}<tr class='tot'><td colspan='2'>TOTAL PAID (UPI)</td><td align="right">Rs.${Number(order.total_amount||0).toFixed(0)}</td></tr></tbody></table>
-          ${order.utr_number||order.utr?`<span class='badge'>UTR: ${escapeHtml(order.utr_number||order.utr)}</span>`:''}
+          <tbody>${items}<tr class='tot'><td colspan='2'>TOTAL PAID (UPI)</td><td align="right">Rs.${Number(order.total_amount || 0).toFixed(0)}</td></tr></tbody></table>
+          ${order.utr_number || order.utr ? `<span class='badge'>UTR: ${escapeHtml(order.utr_number || order.utr)}</span>` : ''}
         </div>
         <div class='ft'>
           <span>PRINTED: ${escapeHtml(new Date().toLocaleDateString('en-IN'))} ${escapeHtml(new Date().toLocaleTimeString('en-IN'))}</span>
@@ -4178,12 +4236,12 @@ buildPages(4);
 </script>
 </body></html>`;
 
-    const w = window.open('','_blank','width=960,height=960');
+    const w = window.open('', '_blank', 'width=960,height=960');
     if (!w) { toast('Please allow popups to print labels', 'warning'); return; }
     w.document.write(html);
     w.document.close();
     w.focus();
-    toast(`${toPrint.length} label${toPrint.length>1?'s':''} ready to print`, 'success');
+    toast(`${toPrint.length} label${toPrint.length > 1 ? 's' : ''} ready to print`, 'success');
   }
 
 
@@ -4232,102 +4290,116 @@ buildPages(4);
   };
 
   const today = new Date().toDateString();
-  const todayOrders  = allOrders.filter(o=>new Date(o.created_at).toDateString()===today).length;
-  const todayRevenue = allOrders.filter(o=>new Date(o.created_at).toDateString()===today&&o.payment_status==='verified').reduce((s,o)=>s+(o.total_amount||0),0);
-  const monthRevenue = allOrders.filter(o=>{ const d=new Date(o.created_at); const n=new Date(); return d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear()&&o.payment_status==='verified'; }).reduce((s,o)=>s+(o.total_amount||0),0);
+  const todayOrders = allOrders.filter(o => new Date(o.created_at).toDateString() === today).length;
+  const todayRevenue = allOrders.filter(o => new Date(o.created_at).toDateString() === today && o.payment_status === 'verified').reduce((s, o) => s + (o.total_amount || 0), 0);
+  const monthRevenue = allOrders.filter(o => { const d = new Date(o.created_at); const n = new Date(); return d.getMonth() === n.getMonth() && d.getFullYear() === n.getFullYear() && o.payment_status === 'verified'; }).reduce((s, o) => s + (o.total_amount || 0), 0);
 
-  const thisMonth = new Date().toLocaleDateString('en-IN',{month:'long',year:'numeric'});
-  const thisMonthCount = orders.filter(o=>new Date(o.created_at).toLocaleDateString('en-IN',{month:'long',year:'numeric'})===thisMonth).length;
+  const thisMonth = new Date().toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+  const thisMonthCount = orders.filter(o => new Date(o.created_at).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }) === thisMonth).length;
 
   function groupByMonth(orders) {
     const g = {};
     orders.forEach(o => {
-      const d=new Date(o.created_at);
-      const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
-      const label=d.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
-      if (!g[k]) g[k]={label,orders:[],total:0};
-      g[k].orders.push(o); g[k].total+=o.total_amount||0;
+      const d = new Date(o.created_at);
+      const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      const label = d.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+      if (!g[k]) g[k] = { label, orders: [], total: 0 };
+      g[k].orders.push(o); g[k].total += o.total_amount || 0;
     });
-    return Object.values(g).sort((a,b)=>b.label.localeCompare(a.label));
+    return Object.values(g).sort((a, b) => b.label.localeCompare(a.label));
   }
 
-  if (authLoading || !user || user.email!==ADMIN_EMAIL) return null;
+  if (authLoading || !user || user.email !== ADMIN_EMAIL) return null;
 
   return (
-    <div className="admin-panel" style={{ minHeight:'100vh', background:'#F8FAFC', display:'flex', flexDirection:'column', fontFamily:"'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif", overflowX:'hidden' }}>
+    <div className="admin-panel" style={{ minHeight: '100vh', background: '#F8FAFC', display: 'flex', flexDirection: 'column', fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif", overflowX: 'hidden' }}>
       <SEO title="Admin Panel | Asmalabel" robots="noindex, nofollow" canonical="https://asmalabel.in/admin" />
       <ToastContainer />
       <ConfirmDialog />
-      {cmdOpen && <CommandPalette orders={allOrders} products={products} onClose={()=>setCmdOpen(false)} />}
+      {cmdOpen && <CommandPalette orders={allOrders} products={products} onClose={() => setCmdOpen(false)} />}
 
       {/* ── TOP NAV (Mobile-first) ─────────────────────────── */}
-      <header style={{ background:'rgba(255,255,255,0.98)', backdropFilter:'blur(16px)', WebkitBackdropFilter:'blur(16px)', borderBottom:'1px solid #E5E7EB',
-        height:'58px', display:'flex', alignItems:'center', justifyContent:'space-between',
-        padding:'0 16px', position:'sticky', top:0, zIndex:100,
-        boxShadow:'0 1px 4px rgba(0,0,0,.03)', flexShrink:0, gap:'10px', boxSizing:'border-box', width:'100%' }}>
+      <header style={{
+        background: 'rgba(255,255,255,0.98)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', borderBottom: '1px solid #E5E7EB',
+        height: '58px', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        padding: '0 16px', position: 'sticky', top: 0, zIndex: 100,
+        boxShadow: '0 1px 4px rgba(0,0,0,.03)', flexShrink: 0, gap: '10px', boxSizing: 'border-box', width: '100%'
+      }}>
 
         {/* Left Brand with Real Logo Image */}
-        <div style={{ display:'flex', alignItems:'center', gap:'10px', flexShrink:0 }}>
-          <div style={{ width:'36px', height:'36px', borderRadius:'50%', overflow:'hidden',
-            border:'1px solid #E2E8F0', background:'#F5EBE0',
-            display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0,
-            boxShadow:'0 2px 6px rgba(15,23,42,0.06)' }}>
-            <img src="/logo.png" alt="Asmalabel Hub" style={{ width:'100%', height:'100%', objectFit:'contain', borderRadius:'50%', background:'#F5EBE0' }} onError={e=>{e.target.style.display='none'; if(e.target.nextSibling) e.target.nextSibling.style.display='flex';}} />
-            <div style={{ display:'none', width:'100%', height:'100%', alignItems:'center', justifyContent:'center', background:'#1E293B' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
+          <div style={{
+            width: '36px', height: '36px', borderRadius: '50%', overflow: 'hidden',
+            border: '1px solid #E2E8F0', background: '#F5EBE0',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+            boxShadow: '0 2px 6px rgba(15,23,42,0.06)'
+          }}>
+            <img src="/logo.png" alt="Asmalabel Hub" style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '50%', background: '#F5EBE0' }} onError={e => { e.target.style.display = 'none'; if (e.target.nextSibling) e.target.nextSibling.style.display = 'flex'; }} />
+            <div style={{ display: 'none', width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center', background: '#1E293B' }}>
               <BarChart2 size={16} color="#FFFFFF" />
             </div>
           </div>
-          <span style={{ fontSize:'18px', fontWeight:900, color:'#0F172A', fontFamily:"'Playfair Display', Georgia, serif", letterSpacing:'-0.5px' }}>Asmalabel</span>
+          <span style={{ fontSize: '18px', fontWeight: 900, color: '#0F172A', fontFamily: "'Playfair Display', Georgia, serif", letterSpacing: '-0.5px' }}>Asmalabel</span>
         </div>
 
         {/* Center search */}
-        <button onClick={()=>setCmdOpen(true)}
-          style={{ display:'flex', alignItems:'center', gap:'8px', padding:'7px 12px',
-            borderRadius:'10px', background:'#F1F5F9', border:'1px solid #E2E8F0',
-            cursor:'pointer', fontSize:'12px', color:'#64748B', fontWeight:600,
-            flex:1, minWidth:0, maxWidth:'300px', transition:'all 200ms ease' }}>
-          <Search size={14} color="#94A3B8" style={{ flexShrink:0 }} />
-          <span style={{ flex:1, textAlign:'left', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>Search orders, products...</span>
-          <span className="admin-kbd-hide" style={{ fontSize:'10px', fontWeight:800, background:'#FFFFFF', border:'1px solid #CBD5E1', padding:'2px 5px', borderRadius:'5px', color:'#475569', flexShrink:0 }}>⌘K</span>
+        <button onClick={() => setCmdOpen(true)}
+          style={{
+            display: 'flex', alignItems: 'center', gap: '8px', padding: '7px 12px',
+            borderRadius: '10px', background: '#F1F5F9', border: '1px solid #E2E8F0',
+            cursor: 'pointer', fontSize: '12px', color: '#64748B', fontWeight: 600,
+            flex: 1, minWidth: 0, maxWidth: '300px', transition: 'all 200ms ease'
+          }}>
+          <Search size={14} color="#94A3B8" style={{ flexShrink: 0 }} />
+          <span style={{ flex: 1, textAlign: 'left', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>Search orders, products...</span>
+          <span className="admin-kbd-hide" style={{ fontSize: '10px', fontWeight: 800, background: '#FFFFFF', border: '1px solid #CBD5E1', padding: '2px 5px', borderRadius: '5px', color: '#475569', flexShrink: 0 }}>⌘K</span>
         </button>
 
         {/* Right Actions */}
-        <div style={{ display:'flex', alignItems:'center', gap:'8px', flexShrink:0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
           {/* Notifications button */}
-          <div style={{ position:'relative' }}>
-            <button onClick={()=>{ setNotifOpen(o=>!o); setUserMenuOpen(false); }}
-              style={{ width:'36px', height:'36px', borderRadius:'10px', background:'#F8FAFC',
-                border:'1px solid #E5E7EB', cursor:'pointer', display:'flex', alignItems:'center',
-                justifyContent:'center', position:'relative', transition:'all 200ms ease' }}>
+          <div style={{ position: 'relative' }}>
+            <button onClick={() => { setNotifOpen(o => !o); setUserMenuOpen(false); }}
+              style={{
+                width: '36px', height: '36px', borderRadius: '10px', background: '#F8FAFC',
+                border: '1px solid #E5E7EB', cursor: 'pointer', display: 'flex', alignItems: 'center',
+                justifyContent: 'center', position: 'relative', transition: 'all 200ms ease'
+              }}>
               <Bell size={16} color="#475569" />
-              {unread > 0 && <span style={{ position:'absolute', top:'5px', right:'5px',
-                width:'8px', height:'8px', borderRadius:'50%',
-                background:'#EF4444', border:'2px solid white' }} />}
+              {unread > 0 && <span style={{
+                position: 'absolute', top: '5px', right: '5px',
+                width: '8px', height: '8px', borderRadius: '50%',
+                background: '#EF4444', border: '2px solid white'
+              }} />}
             </button>
             {notifOpen && (
-              <div style={{ position:'absolute', right:0, top:'46px', width:'300px',
-                background:'#FFFFFF', borderRadius:'14px', border:'1px solid #E2E8F0',
-                boxShadow:'0 16px 36px -8px rgba(15, 23, 42, 0.15)', zIndex:200, overflow:'hidden' }}>
-                <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between',
-                  padding:'12px 14px', borderBottom:'1px solid #F1F5F9', background:'#F8FAFC' }}>
-                  <div style={{ display:'flex', alignItems:'center', gap:'6px' }}>
+              <div style={{
+                position: 'absolute', right: 0, top: '46px', width: '300px',
+                background: '#FFFFFF', borderRadius: '14px', border: '1px solid #E2E8F0',
+                boxShadow: '0 16px 36px -8px rgba(15, 23, 42, 0.15)', zIndex: 200, overflow: 'hidden'
+              }}>
+                <div style={{
+                  display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                  padding: '12px 14px', borderBottom: '1px solid #F1F5F9', background: '#F8FAFC'
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <Bell size={14} color="#0F172A" />
-                    <span style={{ fontSize:'13px', fontWeight:800, color:'#0F172A' }}>Notifications</span>
-                    {unread>0 && <span style={{ background:'#EF4444', color:'white', fontSize:'10px', fontWeight:800, borderRadius:'99px', padding:'1px 6px' }}>{unread}</span>}
+                    <span style={{ fontSize: '13px', fontWeight: 800, color: '#0F172A' }}>Notifications</span>
+                    {unread > 0 && <span style={{ background: '#EF4444', color: 'white', fontSize: '10px', fontWeight: 800, borderRadius: '99px', padding: '1px 6px' }}>{unread}</span>}
                   </div>
-                  <button onClick={()=>{ const ids=notifications.map(n=>n.id); localStorage.setItem('admin_notif_read',JSON.stringify(ids)); setNotifRead(ids); setNotifOpen(false); }}
-                    style={{ background:'none', border:'none', cursor:'pointer', fontSize:'11px', fontWeight:700, color:'#2563EB' }}>Mark all read</button>
+                  <button onClick={() => { const ids = notifications.map(n => n.id); localStorage.setItem('admin_notif_read', JSON.stringify(ids)); setNotifRead(ids); setNotifOpen(false); }}
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '11px', fontWeight: 700, color: '#2563EB' }}>Mark all read</button>
                 </div>
-                <div style={{ maxHeight:'260px', overflowY:'auto' }}>
-                  {notifications.length===0 ? (
-                    <div style={{ padding:'20px', textAlign:'center', color:'#94A3B8', fontSize:'12px' }}>No new notifications</div>
-                  ) : notifications.map(n=>(
-                    <div key={n.id} style={{ padding:'12px 14px', borderBottom:'1px solid #F8FAFC', opacity:n.read?.6:1, background:n.read?'transparent':'#F0F9FF', display:'flex', alignItems:'flex-start', gap:'10px' }}>
-                      <div style={{ width:'7px', height:'7px', borderRadius:'50%', background:n.read?'#CBD5E1':'#2563EB', marginTop:'5px', flexShrink:0 }}/>
-                      <div style={{ flex:1 }}>
-                        <p style={{ fontSize:'12px', fontWeight:800, color:'#0F172A', margin:0 }}>{n.title}</p>
-                        <p style={{ fontSize:'11px', color:'#64748B', margin:'2px 0 0 0' }}>{n.desc}</p>
-                        <span style={{ fontSize:'10px', color:'#94A3B8', marginTop:'4px', display:'block' }}>{n.time}</span>
+                <div style={{ maxHeight: '260px', overflowY: 'auto' }}>
+                  {notifications.length === 0 ? (
+                    <div style={{ padding: '20px', textAlign: 'center', color: '#94A3B8', fontSize: '12px' }}>No new notifications</div>
+                  ) : notifications.map(n => (
+                    <div key={n.id} style={{ padding: '12px 14px', borderBottom: '1px solid #F8FAFC', opacity: n.read ? .6 : 1, background: n.read ? 'transparent' : '#F0F9FF', display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+                      <div style={{ width: '7px', height: '7px', borderRadius: '50%', background: n.read ? '#CBD5E1' : '#2563EB', marginTop: '5px', flexShrink: 0 }} />
+                      <div style={{ flex: 1 }}>
+                        <p style={{ fontSize: '12px', fontWeight: 800, color: '#0F172A', margin: 0 }}>{n.title}</p>
+                        <p style={{ fontSize: '11px', color: '#64748B', margin: '2px 0 0 0' }}>{n.desc}</p>
+                        <span style={{ fontSize: '10px', color: '#94A3B8', marginTop: '4px', display: 'block' }}>{n.time}</span>
                       </div>
                     </div>
                   ))}
@@ -4337,34 +4409,40 @@ buildPages(4);
           </div>
 
           {/* User profile dropdown (FIXED: avatar click toggles user menu with Return to Store & Sign Out) */}
-          <div style={{ position:'relative' }}>
+          <div style={{ position: 'relative' }}>
             <button onClick={() => { setUserMenuOpen(o => !o); setNotifOpen(false); }}
               title="Admin Menu"
-              style={{ width:'36px', height:'36px', borderRadius:'10px', background:'#0F172A',
-                color:'white', fontWeight:800, fontSize:'14px', border:'none', cursor:'pointer',
-                display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 2px 8px rgba(15,23,42,0.2)' }}>
+              style={{
+                width: '36px', height: '36px', borderRadius: '10px', background: '#0F172A',
+                color: 'white', fontWeight: 800, fontSize: '14px', border: 'none', cursor: 'pointer',
+                display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 8px rgba(15,23,42,0.2)'
+              }}>
               A
             </button>
 
             {userMenuOpen && (
-              <div style={{ position:'absolute', right:0, top:'46px', width:'220px',
-                background:'#FFFFFF', borderRadius:'14px', border:'1px solid #E2E8F0',
-                boxShadow:'0 16px 36px -8px rgba(15, 23, 42, 0.18)', zIndex:250, overflow:'hidden',
-                padding:'6px' }}>
+              <div style={{
+                position: 'absolute', right: 0, top: '46px', width: '220px',
+                background: '#FFFFFF', borderRadius: '14px', border: '1px solid #E2E8F0',
+                boxShadow: '0 16px 36px -8px rgba(15, 23, 42, 0.18)', zIndex: 250, overflow: 'hidden',
+                padding: '6px'
+              }}>
 
-                <div style={{ padding:'10px 12px', borderBottom:'1px solid #F1F5F9', marginBottom:'4px', background:'#F8FAFC', borderRadius:'10px' }}>
-                  <p style={{ fontSize:'10px', fontWeight:800, color:'#94A3B8', textTransform:'uppercase', letterSpacing:'.5px', margin:0 }}>Signed in as</p>
-                  <p style={{ fontSize:'12px', fontWeight:800, color:'#0F172A', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap', marginTop:'2px', margin:0 }}>{user?.email}</p>
-                  <span style={{ fontSize:'10px', fontWeight:800, color:'#059669', background:'#ECFDF5', padding:'2px 8px', borderRadius:'99px', display:'inline-block', marginTop:'4px' }}>
+                <div style={{ padding: '10px 12px', borderBottom: '1px solid #F1F5F9', marginBottom: '4px', background: '#F8FAFC', borderRadius: '10px' }}>
+                  <p style={{ fontSize: '10px', fontWeight: 800, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '.5px', margin: 0 }}>Signed in as</p>
+                  <p style={{ fontSize: '12px', fontWeight: 800, color: '#0F172A', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginTop: '2px', margin: 0 }}>{user?.email}</p>
+                  <span style={{ fontSize: '10px', fontWeight: 800, color: '#059669', background: '#ECFDF5', padding: '2px 8px', borderRadius: '99px', display: 'inline-block', marginTop: '4px' }}>
                     ● Administrator
                   </span>
                 </div>
 
                 <button onClick={() => { setUserMenuOpen(false); navigate('/'); }}
-                  style={{ width:'100%', display:'flex', alignItems:'center', gap:'10px',
-                    padding:'9px 12px', borderRadius:'8px', background:'transparent',
-                    border:'none', cursor:'pointer', fontSize:'12px', fontWeight:700,
-                    color:'#0F172A', transition:'background .15s', textAlign:'left' }}
+                  style={{
+                    width: '100%', display: 'flex', alignItems: 'center', gap: '10px',
+                    padding: '9px 12px', borderRadius: '8px', background: 'transparent',
+                    border: 'none', cursor: 'pointer', fontSize: '12px', fontWeight: 700,
+                    color: '#0F172A', transition: 'background .15s', textAlign: 'left'
+                  }}
                   onMouseEnter={e => e.currentTarget.style.background = '#F1F5F9'}
                   onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
                   <Home size={15} color="#2563EB" />
@@ -4372,10 +4450,12 @@ buildPages(4);
                 </button>
 
                 <button onClick={async () => { setUserMenuOpen(false); await supabase.auth.signOut(); setUser(null); navigate('/'); }}
-                  style={{ width:'100%', display:'flex', alignItems:'center', gap:'10px',
-                    padding:'9px 12px', borderRadius:'8px', background:'transparent',
-                    border:'none', cursor:'pointer', fontSize:'12px', fontWeight:800,
-                    color:'#DC2626', transition:'background .15s', textAlign:'left', marginTop:'2px' }}
+                  style={{
+                    width: '100%', display: 'flex', alignItems: 'center', gap: '10px',
+                    padding: '9px 12px', borderRadius: '8px', background: 'transparent',
+                    border: 'none', cursor: 'pointer', fontSize: '12px', fontWeight: 800,
+                    color: '#DC2626', transition: 'background .15s', textAlign: 'left', marginTop: '2px'
+                  }}
                   onMouseEnter={e => e.currentTarget.style.background = '#FEF2F2'}
                   onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
                   <LogOut size={15} color="#DC2626" />
@@ -4388,34 +4468,38 @@ buildPages(4);
       </header>
 
       {/* ── BODY: STICKY SEGMENTED TABS + CONTENT ────────────── */}
-      <div style={{ flex:1, minHeight:0 }}>
+      <div style={{ flex: 1, minHeight: 0 }}>
 
         {/* Tab switcher — full width & scrollable on mobile */}
-        <div className="admin-tab-bar-outer" style={{ background:'#FFFFFF', borderBottom:'1px solid #E5E7EB', padding:'8px 16px', position:'sticky', top:'58px', zIndex:90, boxSizing:'border-box', width:'100%' }}>
-          <div style={{ maxWidth:'1360px', margin:'0 auto' }}>
-            <div className="admin-tab-bar-inner" style={{ display:'flex', gap:'4px', background:'#F1F5F9', padding:'3px', borderRadius:'12px', border:'1px solid #E2E8F0', overflowX:'auto', scrollbarWidth:'none', WebkitOverflowScrolling:'touch' }}>
+        <div className="admin-tab-bar-outer" style={{ background: '#FFFFFF', borderBottom: '1px solid #E5E7EB', padding: '8px 16px', position: 'sticky', top: '58px', zIndex: 90, boxSizing: 'border-box', width: '100%' }}>
+          <div style={{ maxWidth: '1360px', margin: '0 auto' }}>
+            <div className="admin-tab-bar-inner" style={{ display: 'flex', gap: '4px', background: '#F1F5F9', padding: '3px', borderRadius: '12px', border: '1px solid #E2E8F0', overflowX: 'auto', scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' }}>
               {[
-                { key:'orders',    label:'Orders',    icon:ShoppingBag },
-                { key:'products',  label:'Products',  icon:Package },
-                { key:'coupons',   label:'Coupons',   icon:Tag },
-                { key:'cms',       label:'CMS',       icon:Sparkles },
-                { key:'more',      label:'More',      icon:Settings },
-              ].map(({ key, label, icon:Icon }) => (
+                { key: 'orders', label: 'Orders', icon: ShoppingBag },
+                { key: 'products', label: 'Products', icon: Package },
+                { key: 'coupons', label: 'Coupons', icon: Tag },
+                { key: 'cms', label: 'CMS', icon: Sparkles },
+                { key: 'more', label: 'More', icon: Settings },
+              ].map(({ key, label, icon: Icon }) => (
                 <button key={key} onClick={() => setPage(key)}
-                  style={{ flex:'1 0 auto', display:'flex', alignItems:'center', justifyContent:'center', gap:'5px',
-                    padding:'8px 12px', borderRadius:'9px', fontWeight:800,
-                    fontSize:'12px', border:'none', cursor:'pointer', transition:'all 200ms ease',
-                    background: page===key ? '#FFFFFF' : 'transparent',
-                    color: page===key ? '#0F172A' : '#64748B',
-                    boxShadow: page===key ? '0 2px 8px rgba(0,0,0,0.06)' : 'none',
-                    whiteSpace:'nowrap', position:'relative' }}>
-                  <Icon size={14} strokeWidth={2.2} color={page===key ? '#2563EB' : '#64748B'} />
+                  style={{
+                    flex: '1 0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px',
+                    padding: '8px 12px', borderRadius: '9px', fontWeight: 800,
+                    fontSize: '12px', border: 'none', cursor: 'pointer', transition: 'all 200ms ease',
+                    background: page === key ? '#FFFFFF' : 'transparent',
+                    color: page === key ? '#0F172A' : '#64748B',
+                    boxShadow: page === key ? '0 2px 8px rgba(0,0,0,0.06)' : 'none',
+                    whiteSpace: 'nowrap', position: 'relative'
+                  }}>
+                  <Icon size={14} strokeWidth={2.2} color={page === key ? '#2563EB' : '#64748B'} />
                   {label}
-                  {key==='orders' && counts.all_pending > 0 && (
-                    <span style={{ background:'#DC2626', color:'white', fontSize:'9px',
-                      fontWeight:900, borderRadius:'99px', padding:'1px 5px',
-                      minWidth:'15px', textAlign:'center', marginLeft:'2px' }}>
-                      {counts.all_pending > 9 ? '9+' : counts.all_pending}
+                  {key === 'orders' && counts.payment_submitted > 0 && (
+                    <span style={{
+                      background: '#DC2626', color: 'white', fontSize: '9px',
+                      fontWeight: 900, borderRadius: '99px', padding: '1px 5px',
+                      minWidth: '15px', textAlign: 'center', marginLeft: '2px'
+                    }}>
+                      {counts.payment_submitted > 9 ? '9+' : counts.payment_submitted}
                     </span>
                   )}
                 </button>
@@ -4425,86 +4509,94 @@ buildPages(4);
         </div>
 
         {/* Main content area */}
-        <main className="admin-main" style={{ padding:'16px 16px 90px 16px', maxWidth:'1360px', margin:'0 auto', boxSizing:'border-box', width:'100%' }}>
+        <main className="admin-main" style={{ padding: '16px 16px 90px 16px', maxWidth: '1360px', margin: '0 auto', boxSizing: 'border-box', width: '100%' }}>
 
           {/* ── ORDERS TAB ── */}
-          {page==='orders' && (
-            <div className="page-enter" style={{ display:'flex', flexDirection:'column', gap:'14px' }}>
+          {page === 'orders' && (
+            <div className="page-enter" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
 
               {/* Toolbar — full width even distribution */}
-              <div style={{ background:'#FFFFFF', borderRadius:'14px', border:'1px solid #E5E7EB', padding:'14px 16px', boxSizing:'border-box', display:'flex', flexDirection:'column', gap:'12px', width:'100%' }}>
-                <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'6px' }}>
+              <div style={{ background: '#FFFFFF', borderRadius: '14px', border: '1px solid #E5E7EB', padding: '14px 16px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '12px', width: '100%' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '6px' }}>
                   <div>
-                    <h1 style={{ fontSize:'18px', fontWeight:900, color:'#0F172A', margin:0, letterSpacing:'-0.3px' }}>Orders</h1>
-                    <p style={{ fontSize:'11px', color:'#64748B', margin:'2px 0 0 0' }}>Manage, verify, ship, and export store purchases</p>
+                    <h1 style={{ fontSize: '18px', fontWeight: 900, color: '#0F172A', margin: 0, letterSpacing: '-0.3px' }}>Orders</h1>
+                    <p style={{ fontSize: '11px', color: '#64748B', margin: '2px 0 0 0' }}>Manage, verify, ship, and export store purchases</p>
                   </div>
                 </div>
 
                 {/* 1. Date Filter Pills — 100% full width evenly distributed */}
-                <div style={{ display:'flex', width:'100%', gap:'4px', background:'#F1F5F9', padding:'3px', borderRadius:'10px', boxSizing:'border-box' }}>
-                  {['all','today','week','month'].map(f=>(
-                    <button key={f} onClick={()=>setDateFilter(f)}
-                      style={{ flex:1, padding:'6px 4px', borderRadius:'7px', fontSize:'11px', fontWeight:700, cursor:'pointer', border:'none', whiteSpace:'nowrap', textAlign:'center', transition:'all 150ms ease', display:'flex', alignItems:'center', justifyContent:'center',
-                        background: dateFilter===f ? '#FFFFFF' : 'transparent',
-                        color: dateFilter===f ? '#0F172A' : '#64748B',
-                        boxShadow: dateFilter===f ? '0 1px 4px rgba(0,0,0,0.06)' : 'none' }}>
-                      {f==='all'?'All':f==='today'?'Today':f==='week'?'This Week':'This Month'}
+                <div style={{ display: 'flex', width: '100%', gap: '4px', background: '#F1F5F9', padding: '3px', borderRadius: '10px', boxSizing: 'border-box' }}>
+                  {['all', 'today', 'week', 'month'].map(f => (
+                    <button key={f} onClick={() => setDateFilter(f)}
+                      style={{
+                        flex: 1, padding: '6px 4px', borderRadius: '7px', fontSize: '11px', fontWeight: 700, cursor: 'pointer', border: 'none', whiteSpace: 'nowrap', textAlign: 'center', transition: 'all 150ms ease', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        background: dateFilter === f ? '#FFFFFF' : 'transparent',
+                        color: dateFilter === f ? '#0F172A' : '#64748B',
+                        boxShadow: dateFilter === f ? '0 1px 4px rgba(0,0,0,0.06)' : 'none'
+                      }}>
+                      {f === 'all' ? 'All' : f === 'today' ? 'Today' : f === 'week' ? 'This Week' : 'This Month'}
                     </button>
                   ))}
                 </div>
 
                 {/* 2. Action Buttons Row — 100% full width evenly distributed */}
-                <div style={{ display:'flex', gap:'8px', width:'100%', alignItems:'center' }}>
-                  <button onClick={()=>exportOrdersCSV(selected.length>0?orders.filter(o=>selected.includes(o.id)):orders)}
-                    style={{ flex:1, display:'flex', alignItems:'center', justifyContent:'center', gap:'5px', padding:'8px 10px', borderRadius:'9px', background:'#FFFFFF', border:'1px solid #CBD5E1', color:'#334155', fontSize:'11px', fontWeight:800, cursor:'pointer' }}>
+                <div style={{ display: 'flex', gap: '8px', width: '100%', alignItems: 'center' }}>
+                  <button onClick={() => exportOrdersCSV(selected.length > 0 ? orders.filter(o => selected.includes(o.id)) : orders)}
+                    style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', padding: '8px 10px', borderRadius: '9px', background: '#FFFFFF', border: '1px solid #CBD5E1', color: '#334155', fontSize: '11px', fontWeight: 800, cursor: 'pointer' }}>
                     <Download size={13} color="#2563EB" /> Export CSV
                   </button>
 
-                  <button onClick={()=>{
+                  <button onClick={() => {
                     if (selected.length > 0) {
                       bulkPrint();
                     } else {
-                      const labelOrders = dateFilter==='today'
-                        ? orders.filter(o=>new Date(o.created_at).toDateString()===new Date().toDateString())
-                        : dateFilter==='week'
-                        ? orders.filter(o=>new Date(o.created_at)>=new Date(Date.now()-7*86400000))
-                        : dateFilter==='month'
-                        ? orders.filter(o=>{const d=new Date(o.created_at);const n=new Date();return d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear();})
-                        : orders;
-                      if (labelOrders.length===0){toast('No orders to print','warning');return;}
+                      const labelOrders = dateFilter === 'today'
+                        ? orders.filter(o => new Date(o.created_at).toDateString() === new Date().toDateString())
+                        : dateFilter === 'week'
+                          ? orders.filter(o => new Date(o.created_at) >= new Date(Date.now() - 7 * 86400000))
+                          : dateFilter === 'month'
+                            ? orders.filter(o => { const d = new Date(o.created_at); const n = new Date(); return d.getMonth() === n.getMonth() && d.getFullYear() === n.getFullYear(); })
+                            : orders;
+                      if (labelOrders.length === 0) { toast('No orders to print', 'warning'); return; }
                       bulkPrint(labelOrders);
                     }
                   }}
-                    style={{ flex:1, display:'flex', alignItems:'center', justifyContent:'center', gap:'5px', padding:'8px 10px', borderRadius:'9px',
-                      background:'#0F172A', color:'#FFFFFF',
-                      fontSize:'11px', fontWeight:800, border:'none', cursor:'pointer', boxShadow:'0 2px 6px rgba(15,23,42,0.12)' }}>
+                    style={{
+                      flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', padding: '8px 10px', borderRadius: '9px',
+                      background: '#0F172A', color: '#FFFFFF',
+                      fontSize: '11px', fontWeight: 800, border: 'none', cursor: 'pointer', boxShadow: '0 2px 6px rgba(15,23,42,0.12)'
+                    }}>
                     <Printer size={13} /> Print Labels
                   </button>
 
                   <button onClick={fetchOrders} title="Refresh Data"
-                    style={{ width:'34px', height:'34px', borderRadius:'9px', background:'#FFFFFF', border:'1px solid #CBD5E1', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
+                    style={{ width: '34px', height: '34px', borderRadius: '9px', background: '#FFFFFF', border: '1px solid #CBD5E1', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <RefreshCw size={13} color="#475569" />
                   </button>
                 </div>
               </div>
 
               {/* Status Tabs Bar */}
-              <div style={{ display:'flex', gap:'6px', overflowX:'auto', paddingBottom:'4px' }} className="sh-scroll-hide">
-                {ORDER_STATUS.map(t=>(
-                  <button key={t.key} onClick={()=>{setOrderTab(t.key);setSelected([]);}}
-                    style={{ display:'flex', alignItems:'center', gap:'6px', padding:'8px 14px', borderRadius:'10px', whiteSpace:'nowrap',
-                      fontWeight:800, fontSize:'12px',
-                      border: orderTab===t.key ? '1px solid #0F172A' : '1px solid #E2E8F0',
-                      cursor:'pointer', flexShrink:0, transition:'all 150ms ease',
-                      background: orderTab===t.key ? '#0F172A' : '#FFFFFF',
-                      color: orderTab===t.key ? '#FFFFFF' : '#475569',
-                      boxShadow: orderTab===t.key ? '0 4px 12px rgba(15,23,42,0.15)' : 'none' }}>
+              <div style={{ display: 'flex', gap: '6px', overflowX: 'auto', paddingBottom: '4px' }} className="sh-scroll-hide">
+                {ORDER_STATUS.map(t => (
+                  <button key={t.key} onClick={() => { setOrderTab(t.key); setSelected([]); }}
+                    style={{
+                      display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 14px', borderRadius: '10px', whiteSpace: 'nowrap',
+                      fontWeight: 800, fontSize: '12px',
+                      border: orderTab === t.key ? '1px solid #0F172A' : '1px solid #E2E8F0',
+                      cursor: 'pointer', flexShrink: 0, transition: 'all 150ms ease',
+                      background: orderTab === t.key ? '#0F172A' : '#FFFFFF',
+                      color: orderTab === t.key ? '#FFFFFF' : '#475569',
+                      boxShadow: orderTab === t.key ? '0 4px 12px rgba(15,23,42,0.15)' : 'none'
+                    }}>
                     {t.label}
-                    {counts[t.key]>0 && (
-                      <span style={{ background: orderTab===t.key ? 'rgba(255,255,255,0.2)' : '#F1F5F9',
-                        color: orderTab===t.key ? '#FFFFFF' : '#0F172A',
-                        fontSize:'9px', fontWeight:900, borderRadius:'99px', padding:'1px 5px' }}>
-                        {counts[t.key]>99?'99+':counts[t.key]}
+                    {counts[t.key] > 0 && (
+                      <span style={{
+                        background: orderTab === t.key ? 'rgba(255,255,255,0.2)' : '#F1F5F9',
+                        color: orderTab === t.key ? '#FFFFFF' : '#0F172A',
+                        fontSize: '9px', fontWeight: 900, borderRadius: '99px', padding: '1px 5px'
+                      }}>
+                        {counts[t.key] > 99 ? '99+' : counts[t.key]}
                       </span>
                     )}
                   </button>
@@ -4512,50 +4604,50 @@ buildPages(4);
               </div>
 
               {/* Bulk Action Bar */}
-              {selected.length>0 && (
-                <div style={{ display:'flex', alignItems:'center', gap:'6px', flexWrap:'wrap', padding:'10px 12px', background:'#0F172A', borderRadius:'12px', color:'#FFFFFF' }}>
-                  <span style={{ fontSize:'11px', fontWeight:800 }}>✓ {selected.length} selected</span>
-                  <div style={{ flex:1 }}/>
-                  <button onClick={bulkConfirm} style={{ padding:'5px 10px', borderRadius:'7px', background:'#059669', color:'white', fontSize:'11px', fontWeight:800, border:'none', cursor:'pointer' }}>Verify</button>
-                  <button onClick={()=>{exportOrdersCSV(orders.filter(o=>selected.includes(o.id)));}} style={{ padding:'5px 10px', borderRadius:'7px', background:'#2563EB', color:'white', fontSize:'11px', fontWeight:800, border:'none', cursor:'pointer' }}>CSV</button>
-                  <button onClick={() => bulkPrint()} style={{ padding:'5px 10px', borderRadius:'7px', background:'#FFFFFF', color:'#0F172A', fontSize:'11px', fontWeight:800, border:'none', cursor:'pointer', display:'flex', alignItems:'center', gap:'3px' }}><Printer size={11}/>Print</button>
-                  <button onClick={bulkDelete} style={{ padding:'5px 10px', borderRadius:'7px', background:'#DC2626', color:'white', fontSize:'11px', fontWeight:800, border:'none', cursor:'pointer' }}>Delete</button>
-                  <button onClick={clearSel} style={{ padding:'5px 10px', borderRadius:'7px', background:'rgba(255,255,255,0.15)', color:'white', fontSize:'11px', fontWeight:800, border:'none', cursor:'pointer' }}>✕</button>
+              {selected.length > 0 && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', padding: '10px 12px', background: '#0F172A', borderRadius: '12px', color: '#FFFFFF' }}>
+                  <span style={{ fontSize: '11px', fontWeight: 800 }}>✓ {selected.length} selected</span>
+                  <div style={{ flex: 1 }} />
+                  <button onClick={bulkConfirm} style={{ padding: '5px 10px', borderRadius: '7px', background: '#059669', color: 'white', fontSize: '11px', fontWeight: 800, border: 'none', cursor: 'pointer' }}>Verify</button>
+                  <button onClick={() => { exportOrdersCSV(orders.filter(o => selected.includes(o.id))); }} style={{ padding: '5px 10px', borderRadius: '7px', background: '#2563EB', color: 'white', fontSize: '11px', fontWeight: 800, border: 'none', cursor: 'pointer' }}>CSV</button>
+                  <button onClick={() => bulkPrint()} style={{ padding: '5px 10px', borderRadius: '7px', background: '#FFFFFF', color: '#0F172A', fontSize: '11px', fontWeight: 800, border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '3px' }}><Printer size={11} />Print</button>
+                  <button onClick={bulkDelete} style={{ padding: '5px 10px', borderRadius: '7px', background: '#DC2626', color: 'white', fontSize: '11px', fontWeight: 800, border: 'none', cursor: 'pointer' }}>Delete</button>
+                  <button onClick={clearSel} style={{ padding: '5px 10px', borderRadius: '7px', background: 'rgba(255,255,255,0.15)', color: 'white', fontSize: '11px', fontWeight: 800, border: 'none', cursor: 'pointer' }}>✕</button>
                 </div>
               )}
 
               {/* Select all check */}
-              {orders.length>0 && !loading && (
-                <div style={{ display:'flex', alignItems:'center', gap:'8px', padding:'0 2px' }}>
-                  <input type="checkbox" checked={selected.length===orders.length} onChange={e=>e.target.checked?selectAll():clearSel()} style={{ width:'15px', height:'15px', cursor:'pointer', accentColor:'#0F172A' }} />
-                  <span style={{ fontSize:'11px', color:'#475569', fontWeight:700 }}>Select all {orders.length}</span>
-                  <span style={{ marginLeft:'auto', fontSize:'11px', color:'#64748B', fontWeight:600 }}>{thisMonthCount} this month</span>
+              {orders.length > 0 && !loading && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '0 2px' }}>
+                  <input type="checkbox" checked={selected.length === orders.length} onChange={e => e.target.checked ? selectAll() : clearSel()} style={{ width: '15px', height: '15px', cursor: 'pointer', accentColor: '#0F172A' }} />
+                  <span style={{ fontSize: '11px', color: '#475569', fontWeight: 700 }}>Select all {orders.length}</span>
+                  <span style={{ marginLeft: 'auto', fontSize: '11px', color: '#64748B', fontWeight: 600 }}>{thisMonthCount} this month</span>
                 </div>
               )}
 
               {/* Orders List / Cards */}
               {loading ? (
-                <div>{[...Array(3)].map((_,i)=><OrderSkeleton key={i}/>)}</div>
-              ) : orders.length===0 ? (
-                <EmptyState icon={ShoppingBag} title="No orders found" desc="No orders match your selected filters."/>
+                <div>{[...Array(3)].map((_, i) => <OrderSkeleton key={i} />)}</div>
+              ) : orders.length === 0 ? (
+                <EmptyState icon={ShoppingBag} title="No orders found" desc="No orders match your selected filters." />
               ) : (
-                groupByMonth(orders).map(group=>(
+                groupByMonth(orders).map(group => (
                   <div key={group.label}>
-                    <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'4px 2px', marginBottom:'6px' }}>
-                      <div style={{ display:'flex', alignItems:'center', gap:'7px' }}>
-                        <div style={{ width:'3px', height:'14px', borderRadius:'99px', background:'#0F172A' }}/>
-                        <p style={{ fontSize:'13px', fontWeight:900, color:'#111827', margin:0 }}>{group.label}</p>
-                        <span style={{ background:'#F1F5F9', color:'#475569', fontSize:'10px', fontWeight:800, borderRadius:'99px', padding:'1px 7px' }}>{group.orders.length}</span>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 2px', marginBottom: '6px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
+                        <div style={{ width: '3px', height: '14px', borderRadius: '99px', background: '#0F172A' }} />
+                        <p style={{ fontSize: '13px', fontWeight: 900, color: '#111827', margin: 0 }}>{group.label}</p>
+                        <span style={{ background: '#F1F5F9', color: '#475569', fontSize: '10px', fontWeight: 800, borderRadius: '99px', padding: '1px 7px' }}>{group.orders.length}</span>
                       </div>
-                      <p style={{ fontSize:'11px', fontWeight:800, color:'#059669', margin:0 }}>₹{group.total.toFixed(0)}</p>
+                      <p style={{ fontSize: '11px', fontWeight: 800, color: '#059669', margin: 0 }}>₹{group.total.toFixed(0)}</p>
                     </div>
-                    {group.orders.map(o=>(
+                    {group.orders.map(o => (
                       <OrderCard key={o.id} order={o}
                         onConfirm={handleConfirm} onReject={handleReject}
                         onStatus={handleStatus} onDelete={handleDeleteOrder}
-                        confirming={confirming===o.id}
+                        confirming={confirming === o.id}
                         selected={selected.includes(o.id)}
-                        onSelect={()=>toggleSelect(o.id)}/>
+                        onSelect={() => toggleSelect(o.id)} />
                     ))}
                   </div>
                 ))
@@ -4563,11 +4655,11 @@ buildPages(4);
             </div>
           )}
           {/* ── PRODUCTS TAB — 2 Dedicated Category Tabs ── */}
-          {page==='products' && (
-            <div className="page-enter" style={{ display:'flex', flexDirection:'column', gap:'14px' }}>
+          {page === 'products' && (
+            <div className="page-enter" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
 
               {/* ── TOP HORIZONTAL CATEGORY TABS BAR (Mobile Fixed & Theme-Matched) ── */}
-              <div style={{ background:'#F1F5F9', borderRadius:'12px', border:'1px solid #E2E8F0', padding:'3px', boxSizing:'border-box', display:'grid', gridTemplateColumns:'1fr 1fr', gap:'4px', width:'100%' }}>
+              <div style={{ background: '#F1F5F9', borderRadius: '12px', border: '1px solid #E2E8F0', padding: '3px', boxSizing: 'border-box', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px', width: '100%' }}>
                 <button
                   type="button"
                   onClick={() => setProductTab('tailoring')}
@@ -4654,7 +4746,7 @@ buildPages(4);
               </div>
 
               {/* ── HORIZONTAL SUBCATEGORY PILLS BAR + MANAGE BUTTON ── */}
-              <div style={{ display:'flex', gap:'6px', alignItems:'center', overflowX:'auto', paddingBottom:'4px', scrollbarWidth:'none', WebkitOverflowScrolling:'touch' }} className="sh-scroll-hide">
+              <div style={{ display: 'flex', gap: '6px', alignItems: 'center', overflowX: 'auto', paddingBottom: '4px', scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' }} className="sh-scroll-hide">
                 {getSubcategoriesList(productTab).map(sc => {
                   const isTailoring = productTab === 'tailoring';
                   const currentList = isTailoring ? allTailoringList : allFashionList;
@@ -4727,22 +4819,22 @@ buildPages(4);
               </div>
 
               {/* ── ACTION & SEARCH TOOLBAR ── */}
-              <div style={{ background:'#FFFFFF', borderRadius:'14px', border:'1px solid #E5E7EB', padding:'12px 14px', display:'flex', flexDirection:'column', gap:'10px', boxShadow:'0 1px 3px rgba(0,0,0,0.03)' }}>
-                <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'8px' }}>
+              <div style={{ background: '#FFFFFF', borderRadius: '14px', border: '1px solid #E5E7EB', padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '10px', boxShadow: '0 1px 3px rgba(0,0,0,0.03)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
                   <div>
-                    <h2 style={{ fontSize:'15px', fontWeight:900, color:'#0F172A', margin:0 }}>
+                    <h2 style={{ fontSize: '15px', fontWeight: 900, color: '#0F172A', margin: 0 }}>
                       {productTab === 'tailoring' ? '🧵 Tailoring Machinery & Tools Catalog' : "👗 Women's Fashion & Textile Collection"}
                     </h2>
-                    <p style={{ fontSize:'11px', color:'#64748B', margin:'2px 0 0 0' }}>
+                    <p style={{ fontSize: '11px', color: '#64748B', margin: '2px 0 0 0' }}>
                       {productTab === 'tailoring'
                         ? `Showing ${tailoringProducts.length} of ${allTailoringList.length} tailoring items`
                         : `Showing ${fashionProducts.length} of ${allFashionList.length} fashion & textile items`}
                     </p>
                   </div>
-                  <div style={{ display:'flex', alignItems:'center', gap:'6px', flexWrap:'wrap' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                     <button
                       onClick={() => setCategoryModalOpen(true)}
-                      style={{ display:'flex', alignItems:'center', gap:'4px', padding:'7px 11px', borderRadius:'8px', background:'#F1F5F9', border:'1px solid #E2E8F0', color:'#0F172A', fontSize:'11px', fontWeight:800, cursor:'pointer' }}
+                      style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '7px 11px', borderRadius: '8px', background: '#F1F5F9', border: '1px solid #E2E8F0', color: '#0F172A', fontSize: '11px', fontWeight: 800, cursor: 'pointer' }}
                     >
                       <Settings2 size={12} /> Edit Categories
                     </button>
@@ -4767,7 +4859,7 @@ buildPages(4);
                     </button>
                     <button
                       onClick={() => exportProductsCSV(productTab === 'tailoring' ? allTailoringList : allFashionList)}
-                      style={{ display:'flex', alignItems:'center', gap:'4px', padding:'7px 10px', borderRadius:'8px', background:'#F1F5F9', border:'1px solid #E2E8F0', color:'#334155', fontSize:'11px', fontWeight:800, cursor:'pointer' }}
+                      style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '7px 10px', borderRadius: '8px', background: '#F1F5F9', border: '1px solid #E2E8F0', color: '#334155', fontSize: '11px', fontWeight: 800, cursor: 'pointer' }}
                     >
                       <Download size={12} /> CSV
                     </button>
@@ -4775,16 +4867,16 @@ buildPages(4);
                 </div>
 
                 {/* Search input */}
-                <div style={{ position:'relative', width:'100%' }}>
+                <div style={{ position: 'relative', width: '100%' }}>
                   <input
                     value={search}
                     onChange={e => setSearch(e.target.value)}
                     placeholder={productTab === 'tailoring' ? 'Search tailoring machines, threads, needles...' : 'Search dresses, kurtis, tops, fabrics...'}
-                    style={{ width:'100%', padding:'8px 10px 8px 30px', borderRadius:'9px', border:'1px solid #E2E8F0', fontSize:'12px', outline:'none', background:'#F8FAFC', boxSizing:'border-box' }}
+                    style={{ width: '100%', padding: '8px 10px 8px 30px', borderRadius: '9px', border: '1px solid #E2E8F0', fontSize: '12px', outline: 'none', background: '#F8FAFC', boxSizing: 'border-box' }}
                   />
-                  <Search size={13} color="#94A3B8" style={{ position:'absolute', left:'9px', top:'50%', transform:'translateY(-50%)' }} />
+                  <Search size={13} color="#94A3B8" style={{ position: 'absolute', left: '9px', top: '50%', transform: 'translateY(-50%)' }} />
                   {search && (
-                    <button onClick={() => setSearch('')} style={{ position:'absolute', right:'8px', top:'50%', transform:'translateY(-50%)', background:'none', border:'none', cursor:'pointer', color:'#94A3B8' }}>
+                    <button onClick={() => setSearch('')} style={{ position: 'absolute', right: '8px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#94A3B8' }}>
                       <X size={13} />
                     </button>
                   )}
@@ -4901,7 +4993,7 @@ buildPages(4);
               {/* ── PRODUCTS GRID ── */}
               {loading ? (
                 <div className="admin-products-grid">
-                  {[...Array(6)].map((_,i)=><ProductSkeleton key={i}/>)}
+                  {[...Array(6)].map((_, i) => <ProductSkeleton key={i} />)}
                 </div>
               ) : (productTab === 'tailoring' ? tailoringProducts : fashionProducts).length === 0 ? (
                 <EmptyState
@@ -4930,8 +5022,8 @@ buildPages(4);
           )}
 
           {/* ── DEDICATED COUPONS MAIN TAB ── */}
-          {page==='coupons' && (
-            <div className="page-enter" style={{ display:'flex', flexDirection:'column', gap:'14px' }}>
+          {page === 'coupons' && (
+            <div className="page-enter" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               {/* Toolbar */}
               <div style={{ background: '#FFFFFF', borderRadius: '16px', border: '1px solid #E5E7EB', padding: '16px', boxSizing: 'border-box' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
@@ -4998,9 +5090,9 @@ buildPages(4);
                       <span style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', padding: '3px 8px', borderRadius: '6px', color: '#334155', fontWeight: 700 }}>
                         Scope: {
                           cpn.scope === 'ALL_PRODUCTS' ? '🌐 Storewide (All Items)' :
-                          cpn.scope === 'SPECIFIC_CATEGORY' ? `🏷️ Category: ${cpn.applicableCategory}` :
-                          cpn.scope === 'SELECTED_PRODUCTS' ? `📦 Specific Items (${cpn.applicableProductIds?.length || 0})` :
-                          cpn.scope === 'MIN_PRICE_TAG' ? `💰 Price Tag ≥ ₹${cpn.minItemPrice}` : 'Storewide'
+                            cpn.scope === 'SPECIFIC_CATEGORY' ? `🏷️ Category: ${cpn.applicableCategory}` :
+                              cpn.scope === 'SELECTED_PRODUCTS' ? `📦 Specific Items (${cpn.applicableProductIds?.length || 0})` :
+                                cpn.scope === 'MIN_PRICE_TAG' ? `💰 Price Tag ≥ ₹${cpn.minItemPrice}` : 'Storewide'
                         }
                       </span>
                       {cpn.minCartTotal > 0 && (
@@ -5060,108 +5152,108 @@ buildPages(4);
           )}
 
           {/* ── MORE TAB — Inventory Hub, clean no colored top borders ── */}
-          {page==='more' && (
-            <div className="page-enter" style={{ display:'flex', flexDirection:'column', gap:'16px' }}>
+          {page === 'more' && (
+            <div className="page-enter" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
 
               {/* Banner */}
-              <div style={{ background:'linear-gradient(135deg, #1E293B, #0F172A)', color:'#FFFFFF', padding:'16px', borderRadius:'14px' }}>
-                <p style={{ fontSize:'11px', fontWeight:800, color:'#60A5FA', margin:'0 0 4px 0', textTransform:'uppercase', letterSpacing:'0.6px' }}>Business Hub</p>
-                <h1 style={{ fontSize:'18px', fontWeight:800, color:'#FFFFFF', margin:'0 0 2px 0', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Asmalabel Admin</h1>
-                <p style={{ fontSize:'11px', color:'rgba(255,255,255,0.7)', margin:0 }}>Inventory, analytics &amp; exports</p>
+              <div style={{ background: 'linear-gradient(135deg, #1E293B, #0F172A)', color: '#FFFFFF', padding: '16px', borderRadius: '14px' }}>
+                <p style={{ fontSize: '11px', fontWeight: 800, color: '#60A5FA', margin: '0 0 4px 0', textTransform: 'uppercase', letterSpacing: '0.6px' }}>Business Hub</p>
+                <h1 style={{ fontSize: '18px', fontWeight: 800, color: '#FFFFFF', margin: '0 0 2px 0', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Asmalabel Admin</h1>
+                <p style={{ fontSize: '11px', color: 'rgba(255,255,255,0.7)', margin: 0 }}>Inventory, analytics &amp; exports</p>
               </div>
 
               {/* ── INVENTORY MANAGEMENT (Working quick restock) ── */}
-              <div style={{ background:'#FFFFFF', borderRadius:'14px', border:'1px solid #E5E7EB', overflow:'hidden' }}>
-                <div style={{ padding:'12px 14px', borderBottom:'1px solid #F1F5F9', display:'flex', alignItems:'center', justifyContent:'space-between' }}>
-                  <p style={{ fontSize:'13px', fontWeight:900, color:'#111827', margin:0 }}>📦 Inventory Alerts</p>
-                  <button onClick={()=>{fetchProducts();}} style={{ fontSize:'10px', fontWeight:800, color:'#2563EB', background:'#EFF6FF', padding:'3px 8px', borderRadius:'6px', border:'none', cursor:'pointer', display:'flex', alignItems:'center', gap:'3px' }}>
+              <div style={{ background: '#FFFFFF', borderRadius: '14px', border: '1px solid #E5E7EB', overflow: 'hidden' }}>
+                <div style={{ padding: '12px 14px', borderBottom: '1px solid #F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <p style={{ fontSize: '13px', fontWeight: 900, color: '#111827', margin: 0 }}>📦 Inventory Alerts</p>
+                  <button onClick={() => { fetchProducts(); }} style={{ fontSize: '10px', fontWeight: 800, color: '#2563EB', background: '#EFF6FF', padding: '3px 8px', borderRadius: '6px', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '3px' }}>
                     <RefreshCw size={10} /> Refresh
                   </button>
                 </div>
 
                 {/* Out of Stock */}
-                <div style={{ padding:'12px 14px', borderBottom:'1px solid #F1F5F9' }}>
-                  <p style={{ fontSize:'11px', fontWeight:800, color:'#DC2626', margin:'0 0 8px 0', display:'flex', alignItems:'center', gap:'5px' }}>
-                    <XCircle size={13} /> Out of Stock ({products.filter(p=>p.stock===0).length})
+                <div style={{ padding: '12px 14px', borderBottom: '1px solid #F1F5F9' }}>
+                  <p style={{ fontSize: '11px', fontWeight: 800, color: '#DC2626', margin: '0 0 8px 0', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    <XCircle size={13} /> Out of Stock ({products.filter(p => p.stock === 0).length})
                   </p>
-                  {products.filter(p=>p.stock===0).map(p=>(
-                    <div key={p.id} style={{ display:'flex', flexDirection:'column', gap:'6px', padding:'8px 0', borderBottom:'1px dashed #FEE2E2' }}>
-                      <div style={{ display:'flex', alignItems:'center', gap:'8px' }}>
-                        {p.image_url && <img src={p.image_url} alt={p.name} style={{ width:'30px', height:'30px', borderRadius:'6px', objectFit:'cover', flexShrink:0 }} />}
-                        <span style={{ fontSize:'12px', fontWeight:700, color:'#111827', flex:1, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{p.name}</span>
-                        <span style={{ fontSize:'10px', fontWeight:800, color:'#DC2626', background:'#FEF2F2', padding:'2px 6px', borderRadius:'5px', flexShrink:0 }}>0 left</span>
+                  {products.filter(p => p.stock === 0).map(p => (
+                    <div key={p.id} style={{ display: 'flex', flexDirection: 'column', gap: '6px', padding: '8px 0', borderBottom: '1px dashed #FEE2E2' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        {p.image_url && <img src={p.image_url} alt={p.name} style={{ width: '30px', height: '30px', borderRadius: '6px', objectFit: 'cover', flexShrink: 0 }} />}
+                        <span style={{ fontSize: '12px', fontWeight: 700, color: '#111827', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name}</span>
+                        <span style={{ fontSize: '10px', fontWeight: 800, color: '#DC2626', background: '#FEF2F2', padding: '2px 6px', borderRadius: '5px', flexShrink: 0 }}>0 left</span>
                       </div>
-                      <div style={{ display:'flex', gap:'4px', paddingLeft:'38px' }}>
-                        <span style={{ fontSize:'10px', color:'#64748B', fontWeight:600, lineHeight:'24px' }}>Restock:</span>
-                        {[5,10,20].map(qty=>(
-                          <button key={qty} onClick={()=>handleQuickRestock(p,qty)}
-                            style={{ padding:'3px 8px', borderRadius:'5px', background:'#F1F5F9', color:'#0F172A', border:'1px solid #E2E8F0', fontWeight:800, fontSize:'10px', cursor:'pointer' }}>+{qty}</button>
+                      <div style={{ display: 'flex', gap: '4px', paddingLeft: '38px' }}>
+                        <span style={{ fontSize: '10px', color: '#64748B', fontWeight: 600, lineHeight: '24px' }}>Restock:</span>
+                        {[5, 10, 20].map(qty => (
+                          <button key={qty} onClick={() => handleQuickRestock(p, qty)}
+                            style={{ padding: '3px 8px', borderRadius: '5px', background: '#F1F5F9', color: '#0F172A', border: '1px solid #E2E8F0', fontWeight: 800, fontSize: '10px', cursor: 'pointer' }}>+{qty}</button>
                         ))}
-                        <button onClick={()=>setModal(p)} style={{ padding:'3px 8px', borderRadius:'5px', background:'#0F172A', color:'white', border:'none', fontWeight:800, fontSize:'10px', cursor:'pointer', marginLeft:'auto' }}>Edit</button>
+                        <button onClick={() => setModal(p)} style={{ padding: '3px 8px', borderRadius: '5px', background: '#0F172A', color: 'white', border: 'none', fontWeight: 800, fontSize: '10px', cursor: 'pointer', marginLeft: 'auto' }}>Edit</button>
                       </div>
                     </div>
                   ))}
-                  {products.filter(p=>p.stock===0).length===0 && <p style={{ fontSize:'11px', color:'#059669', fontWeight:700, margin:0, padding:'4px 0' }}>All products in stock ✓</p>}
+                  {products.filter(p => p.stock === 0).length === 0 && <p style={{ fontSize: '11px', color: '#059669', fontWeight: 700, margin: 0, padding: '4px 0' }}>All products in stock ✓</p>}
                 </div>
 
                 {/* Low Stock */}
-                <div style={{ padding:'12px 14px', borderBottom:'1px solid #F1F5F9' }}>
-                  <p style={{ fontSize:'11px', fontWeight:800, color:'#D97706', margin:'0 0 8px 0', display:'flex', alignItems:'center', gap:'5px' }}>
-                    <AlertTriangle size={13} /> Low Stock ≤5 ({products.filter(p=>p.stock>0&&p.stock<=5).length})
+                <div style={{ padding: '12px 14px', borderBottom: '1px solid #F1F5F9' }}>
+                  <p style={{ fontSize: '11px', fontWeight: 800, color: '#D97706', margin: '0 0 8px 0', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    <AlertTriangle size={13} /> Low Stock ≤5 ({products.filter(p => p.stock > 0 && p.stock <= 5).length})
                   </p>
-                  {products.filter(p=>p.stock>0&&p.stock<=5).map(p=>(
-                    <div key={p.id} style={{ display:'flex', flexDirection:'column', gap:'6px', padding:'8px 0', borderBottom:'1px dashed #FEF9C3' }}>
-                      <div style={{ display:'flex', alignItems:'center', gap:'8px' }}>
-                        {p.image_url && <img src={p.image_url} alt={p.name} style={{ width:'30px', height:'30px', borderRadius:'6px', objectFit:'cover', flexShrink:0 }} />}
-                        <span style={{ fontSize:'12px', fontWeight:700, color:'#111827', flex:1, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{p.name}</span>
-                        <span style={{ fontSize:'10px', fontWeight:800, color:'#D97706', background:'#FFFBEB', padding:'2px 6px', borderRadius:'5px', flexShrink:0 }}>{p.stock} left</span>
+                  {products.filter(p => p.stock > 0 && p.stock <= 5).map(p => (
+                    <div key={p.id} style={{ display: 'flex', flexDirection: 'column', gap: '6px', padding: '8px 0', borderBottom: '1px dashed #FEF9C3' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        {p.image_url && <img src={p.image_url} alt={p.name} style={{ width: '30px', height: '30px', borderRadius: '6px', objectFit: 'cover', flexShrink: 0 }} />}
+                        <span style={{ fontSize: '12px', fontWeight: 700, color: '#111827', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name}</span>
+                        <span style={{ fontSize: '10px', fontWeight: 800, color: '#D97706', background: '#FFFBEB', padding: '2px 6px', borderRadius: '5px', flexShrink: 0 }}>{p.stock} left</span>
                       </div>
-                      <div style={{ display:'flex', gap:'4px', paddingLeft:'38px' }}>
-                        <span style={{ fontSize:'10px', color:'#64748B', fontWeight:600, lineHeight:'24px' }}>Add:</span>
-                        {[5,10,20].map(qty=>(
-                          <button key={qty} onClick={()=>handleQuickRestock(p,qty)}
-                            style={{ padding:'3px 8px', borderRadius:'5px', background:'#F1F5F9', color:'#0F172A', border:'1px solid #E2E8F0', fontWeight:800, fontSize:'10px', cursor:'pointer' }}>+{qty}</button>
+                      <div style={{ display: 'flex', gap: '4px', paddingLeft: '38px' }}>
+                        <span style={{ fontSize: '10px', color: '#64748B', fontWeight: 600, lineHeight: '24px' }}>Add:</span>
+                        {[5, 10, 20].map(qty => (
+                          <button key={qty} onClick={() => handleQuickRestock(p, qty)}
+                            style={{ padding: '3px 8px', borderRadius: '5px', background: '#F1F5F9', color: '#0F172A', border: '1px solid #E2E8F0', fontWeight: 800, fontSize: '10px', cursor: 'pointer' }}>+{qty}</button>
                         ))}
-                        <button onClick={()=>setModal(p)} style={{ padding:'3px 8px', borderRadius:'5px', background:'#0F172A', color:'white', border:'none', fontWeight:800, fontSize:'10px', cursor:'pointer', marginLeft:'auto' }}>Edit</button>
+                        <button onClick={() => setModal(p)} style={{ padding: '3px 8px', borderRadius: '5px', background: '#0F172A', color: 'white', border: 'none', fontWeight: 800, fontSize: '10px', cursor: 'pointer', marginLeft: 'auto' }}>Edit</button>
                       </div>
                     </div>
                   ))}
-                  {products.filter(p=>p.stock>0&&p.stock<=5).length===0 && <p style={{ fontSize:'11px', color:'#059669', fontWeight:700, margin:0, padding:'4px 0' }}>No low stock alerts ✓</p>}
+                  {products.filter(p => p.stock > 0 && p.stock <= 5).length === 0 && <p style={{ fontSize: '11px', color: '#059669', fontWeight: 700, margin: 0, padding: '4px 0' }}>No low stock alerts ✓</p>}
                 </div>
 
                 {/* Hidden Products */}
-                <div style={{ padding:'12px 14px' }}>
-                  <p style={{ fontSize:'11px', fontWeight:800, color:'#475569', margin:'0 0 8px 0', display:'flex', alignItems:'center', gap:'5px' }}>
-                    <Eye size={13} /> Hidden ({products.filter(p=>!p.active).length})
+                <div style={{ padding: '12px 14px' }}>
+                  <p style={{ fontSize: '11px', fontWeight: 800, color: '#475569', margin: '0 0 8px 0', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    <Eye size={13} /> Hidden ({products.filter(p => !p.active).length})
                   </p>
-                  {products.filter(p=>!p.active).map(p=>(
-                    <div key={p.id} style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'7px 0', borderBottom:'1px dashed #F1F5F9' }}>
-                      <span style={{ fontSize:'12px', fontWeight:700, color:'#111827', flex:1, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap', marginRight:'8px' }}>{p.name}</span>
-                      <button onClick={()=>handleToggleActive(p)} style={{ fontSize:'10px', fontWeight:800, color:'#2563EB', background:'#EFF6FF', padding:'3px 8px', borderRadius:'6px', border:'none', cursor:'pointer', flexShrink:0 }}>Unhide</button>
+                  {products.filter(p => !p.active).map(p => (
+                    <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '7px 0', borderBottom: '1px dashed #F1F5F9' }}>
+                      <span style={{ fontSize: '12px', fontWeight: 700, color: '#111827', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginRight: '8px' }}>{p.name}</span>
+                      <button onClick={() => handleToggleActive(p)} style={{ fontSize: '10px', fontWeight: 800, color: '#2563EB', background: '#EFF6FF', padding: '3px 8px', borderRadius: '6px', border: 'none', cursor: 'pointer', flexShrink: 0 }}>Unhide</button>
                     </div>
                   ))}
-                  {products.filter(p=>!p.active).length===0 && <p style={{ fontSize:'11px', color:'#059669', fontWeight:700, margin:0, padding:'4px 0' }}>All items visible ✓</p>}
+                  {products.filter(p => !p.active).length === 0 && <p style={{ fontSize: '11px', color: '#059669', fontWeight: 700, margin: 0, padding: '4px 0' }}>All items visible ✓</p>}
                 </div>
               </div>
 
               {/* ── ABANDONED CARTS RECOVERY ── */}
-              <div style={{ background:'#FFFFFF', borderRadius:'14px', border:'1px solid #E5E7EB', overflow:'hidden' }}>
-                <div style={{ padding:'12px 14px', borderBottom:'1px solid #F1F5F9', display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'8px' }}>
+              <div style={{ background: '#FFFFFF', borderRadius: '14px', border: '1px solid #E5E7EB', overflow: 'hidden' }}>
+                <div style={{ padding: '12px 14px', borderBottom: '1px solid #F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
                   <div>
-                    <p style={{ fontSize:'13px', fontWeight:900, color:'#111827', margin:0 }}>🛒 Abandoned Carts Recovery ({abandonedCarts.length})</p>
-                    <p style={{ fontSize:'11px', color:'#64748B', margin:'2px 0 0' }}>Reach out on WhatsApp to recover unfinished orders</p>
+                    <p style={{ fontSize: '13px', fontWeight: 900, color: '#111827', margin: 0 }}>🛒 Abandoned Carts Recovery ({abandonedCarts.length})</p>
+                    <p style={{ fontSize: '11px', color: '#64748B', margin: '2px 0 0' }}>Reach out on WhatsApp to recover unfinished orders</p>
                   </div>
-                  <button onClick={fetchAbandonedCarts} style={{ fontSize:'10px', fontWeight:800, color:'#2563EB', background:'#EFF6FF', padding:'4px 10px', borderRadius:'6px', border:'none', cursor:'pointer', display:'flex', alignItems:'center', gap:'4px' }}>
+                  <button onClick={fetchAbandonedCarts} style={{ fontSize: '10px', fontWeight: 800, color: '#2563EB', background: '#EFF6FF', padding: '4px 10px', borderRadius: '6px', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}>
                     <RefreshCw size={10} /> Refresh
                   </button>
                 </div>
 
                 {abandonedCarts.length === 0 ? (
-                  <p style={{ fontSize:'11.5px', color:'#64748B', fontWeight:600, margin:0, padding:'14px' }}>
+                  <p style={{ fontSize: '11.5px', color: '#64748B', fontWeight: 600, margin: 0, padding: '14px' }}>
                     No unrecovered abandoned carts right now.
                   </p>
                 ) : (
-                  <div style={{ display:'flex', flexDirection:'column' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column' }}>
                     {abandonedCarts.map(ac => {
                       const cleanPhone = (ac.customer_phone || '').replace(/\D/g, '').slice(-10);
                       const itemsSummary = Array.isArray(ac.items)
@@ -5171,23 +5263,23 @@ buildPages(4);
                         `Hi ${ac.customer_name || 'there'}! 👋\n\nWe noticed you left ${itemsSummary} (₹${Number(ac.cart_total || 0).toFixed(0)}) in your Asmalabel cart.\n\nComplete your order today and use code *WELCOME10* for 10% OFF + Free Express Delivery across India! ✨\nhttps://asmalabel.in/cart`
                       );
                       return (
-                        <div key={ac.id} style={{ padding:'12px 14px', borderBottom:'1px solid #F1F5F9', display:'flex', justifyContent:'space-between', alignItems:'center', gap:'10px', flexWrap:'wrap' }}>
+                        <div key={ac.id} style={{ padding: '12px 14px', borderBottom: '1px solid #F1F5F9', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                           <div style={{ minWidth: 0, flex: '1 1 220px' }}>
-                            <p style={{ fontSize:'12.5px', fontWeight:800, color:'#0F172A', margin:0 }}>
-                              {ac.customer_name || ac.customer_email || 'Guest Shopper'} · <span style={{ color:'#16A34A' }}>₹{Number(ac.cart_total || 0).toFixed(0)}</span>
+                            <p style={{ fontSize: '12.5px', fontWeight: 800, color: '#0F172A', margin: 0 }}>
+                              {ac.customer_name || ac.customer_email || 'Guest Shopper'} · <span style={{ color: '#16A34A' }}>₹{Number(ac.cart_total || 0).toFixed(0)}</span>
                             </p>
-                            <p style={{ fontSize:'11px', color:'#64748B', margin:'2px 0', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>
+                            <p style={{ fontSize: '11px', color: '#64748B', margin: '2px 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                               {itemsSummary}
                             </p>
-                            <p style={{ fontSize:'10.5px', color:'#94A3B8', margin:0 }}>
-                              {cleanPhone ? `+91 ${cleanPhone}` : ac.customer_email || 'No phone captured'} · {new Date(ac.updated_at).toLocaleString('en-IN', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' })}
+                            <p style={{ fontSize: '10.5px', color: '#94A3B8', margin: 0 }}>
+                              {cleanPhone ? `+91 ${cleanPhone}` : ac.customer_email || 'No phone captured'} · {new Date(ac.updated_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
                             </p>
                           </div>
-                          <div style={{ display:'flex', gap:'6px', flexShrink:0 }}>
+                          <div style={{ display: 'flex', gap: '6px', flexShrink: 0 }}>
                             {cleanPhone && (
                               <button
                                 onClick={() => window.open(`https://wa.me/91${cleanPhone}?text=${waText}`, '_blank', 'noopener,noreferrer')}
-                                style={{ padding:'6px 12px', borderRadius:'8px', background:'#16A34A', color:'#FFFFFF', border:'none', fontSize:'11px', fontWeight:800, cursor:'pointer', display:'flex', alignItems:'center', gap:'4px' }}
+                                style={{ padding: '6px 12px', borderRadius: '8px', background: '#16A34A', color: '#FFFFFF', border: 'none', fontSize: '11px', fontWeight: 800, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
                               >
                                 <MessageCircle size={12} /> Remind
                               </button>
@@ -5198,7 +5290,7 @@ buildPages(4);
                                 setAbandonedCarts(prev => prev.filter(x => x.id !== ac.id));
                                 toast('Marked cart recovered', 'success');
                               }}
-                              style={{ padding:'6px 10px', borderRadius:'8px', background:'#F1F5F9', color:'#475569', border:'1px solid #E2E8F0', fontSize:'11px', fontWeight:700, cursor:'pointer' }}
+                              style={{ padding: '6px 10px', borderRadius: '8px', background: '#F1F5F9', color: '#475569', border: '1px solid #E2E8F0', fontSize: '11px', fontWeight: 700, cursor: 'pointer' }}
                             >
                               Dismiss
                             </button>
@@ -5211,62 +5303,62 @@ buildPages(4);
               </div>
 
               {/* ── PERFORMANCE METRICS & ANALYTICS TOOLBAR ── */}
-              <div style={{ background:'#FFFFFF', borderRadius:'14px', border:'1px solid #E5E7EB', padding:'14px', boxSizing:'border-box' }}>
-                <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'8px', marginBottom:'12px' }}>
+              <div style={{ background: '#FFFFFF', borderRadius: '14px', border: '1px solid #E5E7EB', padding: '14px', boxSizing: 'border-box' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
                   <div>
-                    <h2 style={{ fontSize:'15px', fontWeight:900, color:'#111827', margin:0, display:'flex', alignItems:'center', gap:'6px' }}>
+                    <h2 style={{ fontSize: '15px', fontWeight: 900, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '6px' }}>
                       📊 Performance Analytics
                     </h2>
-                    <p style={{ fontSize:'11px', color:'#6B7280', margin:'2px 0 0 0' }}>Real-time revenue, orders & sales insights</p>
+                    <p style={{ fontSize: '11px', color: '#6B7280', margin: '2px 0 0 0' }}>Real-time revenue, orders & sales insights</p>
                   </div>
-                  <div style={{ display:'flex', alignItems:'center', gap:'6px', flexWrap:'wrap' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                     {/* Reset Button with Warning */}
-                    <button onClick={async () => { 
-                      const ok = await confirm({ 
-                        title:'⚠️ Reset Analytics Metric Values?', 
-                        message:'Warning: Are you sure you want to remove and reset all Performance Analytics values (Total Revenue, Today Sales, Month Revenue, Verified Orders, Avg Order Value, Paid Conversion) back to ₹0 / default placeholders? This action cannot be undone.', 
-                        confirm:'Yes, Reset Values',
-                        type:'warning'
-                      }); 
+                    <button onClick={async () => {
+                      const ok = await confirm({
+                        title: '⚠️ Reset Analytics Metric Values?',
+                        message: 'Warning: Are you sure you want to remove and reset all Performance Analytics values (Total Revenue, Today Sales, Month Revenue, Verified Orders, Avg Order Value, Paid Conversion) back to ₹0 / default placeholders? This action cannot be undone.',
+                        confirm: 'Yes, Reset Values',
+                        type: 'warning'
+                      });
                       if (!ok) return;
                       setResetMetrics(true);
-                      setDateFilter('all'); 
-                      setProductTab('tailoring'); 
-                      toast('Performance Analytics metrics reset to ₹0 / default placeholders!', 'success'); 
+                      setDateFilter('all');
+                      setProductTab('tailoring');
+                      toast('Performance Analytics metrics reset to ₹0 / default placeholders!', 'success');
                     }}
                       title="Reset analytics metric values to ₹0 placeholders"
-                      style={{ display:'flex', alignItems:'center', gap:'4px', padding:'6px 10px', borderRadius:'8px', background:'#FEF2F2', border:'1px solid #FECACA', color:'#DC2626', fontSize:'11px', fontWeight:800, cursor:'pointer' }}>
+                      style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 10px', borderRadius: '8px', background: '#FEF2F2', border: '1px solid #FECACA', color: '#DC2626', fontSize: '11px', fontWeight: 800, cursor: 'pointer' }}>
                       <RotateCcw size={12} /> Reset Values
                     </button>
                     <button onClick={handleDeleteAllOrders}
                       title="Permanently delete all test orders from database"
-                      style={{ display:'flex', alignItems:'center', gap:'4px', padding:'6px 10px', borderRadius:'8px', background:'#DC2626', border:'none', color:'#FFFFFF', fontSize:'11px', fontWeight:800, cursor:'pointer' }}>
+                      style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 10px', borderRadius: '8px', background: '#DC2626', border: 'none', color: '#FFFFFF', fontSize: '11px', fontWeight: 800, cursor: 'pointer' }}>
                       <Trash2 size={12} /> Clear All Orders
                     </button>
                     {resetMetrics && (
                       <button onClick={() => { setResetMetrics(false); toast('Restored live performance metrics calculation!', 'info'); }}
                         title="Restore live order calculations"
-                        style={{ display:'flex', alignItems:'center', gap:'4px', padding:'6px 10px', borderRadius:'8px', background:'#F0FDF4', border:'1px solid #BBF7D0', color:'#16A34A', fontSize:'11px', fontWeight:800, cursor:'pointer' }}>
+                        style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 10px', borderRadius: '8px', background: '#F0FDF4', border: '1px solid #BBF7D0', color: '#16A34A', fontSize: '11px', fontWeight: 800, cursor: 'pointer' }}>
                         <RefreshCw size={12} /> Restore Live Data
                       </button>
                     )}
                     {/* Export analytics CSV */}
                     <button onClick={() => exportProductsCSV(allOrders)}
                       title="Export sales analytics"
-                      style={{ display:'flex', alignItems:'center', gap:'4px', padding:'6px 10px', borderRadius:'8px', background:'#EFF6FF', border:'1px solid #BFDBFE', color:'#2563EB', fontSize:'11px', fontWeight:800, cursor:'pointer' }}>
+                      style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 10px', borderRadius: '8px', background: '#EFF6FF', border: '1px solid #BFDBFE', color: '#2563EB', fontSize: '11px', fontWeight: 800, cursor: 'pointer' }}>
                       <Download size={12} /> Export CSV
                     </button>
                   </div>
                 </div>
 
                 {/* Filter Controls Row */}
-                <div style={{ display:'flex', gap:'8px', alignItems:'center', marginBottom:'12px', flexWrap:'wrap' }}>
-                  <div style={{ display:'flex', alignItems:'center', gap:'4px', fontSize:'11px', fontWeight:700, color:'#475569' }}>
+                <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', fontWeight: 700, color: '#475569' }}>
                     <Calendar size={13} color="#2563EB" />
                     <span>Range:</span>
                   </div>
-                  <select value={dateFilter} onChange={e=>setDateFilter(e.target.value)}
-                    style={{ padding:'5px 8px', borderRadius:'8px', border:'1px solid #CBD5E1', fontSize:'11px', fontWeight:700, color:'#1E293B', background:'#F8FAFC', outline:'none' }}>
+                  <select value={dateFilter} onChange={e => setDateFilter(e.target.value)}
+                    style={{ padding: '5px 8px', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '11px', fontWeight: 700, color: '#1E293B', background: '#F8FAFC', outline: 'none' }}>
                     <option value="all">All Time</option>
                     <option value="today">Today</option>
                     <option value="month">This Month</option>
@@ -5279,11 +5371,11 @@ buildPages(4);
                   const filteredList = dateFilter === 'today'
                     ? allOrders.filter(o => new Date(o.created_at).toDateString() === today)
                     : dateFilter === 'month'
-                    ? allOrders.filter(o => { const d=new Date(o.created_at); const n=new Date(); return d.getMonth()===n.getMonth() && d.getFullYear()===n.getFullYear(); })
-                    : allOrders;
+                      ? allOrders.filter(o => { const d = new Date(o.created_at); const n = new Date(); return d.getMonth() === n.getMonth() && d.getFullYear() === n.getFullYear(); })
+                      : allOrders;
 
                   const verifiedFiltered = filteredList.filter(o => o.payment_status === 'verified');
-                  const totalRev = resetMetrics ? 0 : verifiedFiltered.reduce((s,o) => s + (o.total_amount || 0), 0);
+                  const totalRev = resetMetrics ? 0 : verifiedFiltered.reduce((s, o) => s + (o.total_amount || 0), 0);
                   const todaySales = resetMetrics ? 0 : todayRevenue;
                   const monthSales = resetMetrics ? 0 : monthRevenue;
                   const orderCount = resetMetrics ? 0 : verifiedFiltered.length;
@@ -5291,14 +5383,14 @@ buildPages(4);
                   const convRate = resetMetrics ? 0 : (filteredList.length > 0 ? ((verifiedFiltered.length / filteredList.length) * 100) : 0);
 
                   return (
-                    <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'8px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                       {[
-                        { label:'Total Revenue',   value:`₹${totalRev.toFixed(0)}`,        icon:'💰' },
-                        { label:"Today's Sales",   value:`₹${todaySales.toFixed(0)}`,      icon:'📅' },
-                        { label:'Month Revenue',   value:`₹${monthSales.toFixed(0)}`,      icon:'📆' },
-                        { label:'Verified Orders', value:orderCount,                       icon:'✅' },
-                        { label:'Avg Order Value', value:`₹${avgOrderVal.toFixed(0)}`,      icon:'📊' },
-                        { label:'Paid Conversion', value:`${convRate.toFixed(0)}%`,          icon:'🎯' },
+                        { label: 'Total Revenue', value: `₹${totalRev.toFixed(0)}`, icon: '💰' },
+                        { label: "Today's Sales", value: `₹${todaySales.toFixed(0)}`, icon: '📅' },
+                        { label: 'Month Revenue', value: `₹${monthSales.toFixed(0)}`, icon: '📆' },
+                        { label: 'Verified Orders', value: orderCount, icon: '✅' },
+                        { label: 'Avg Order Value', value: `₹${avgOrderVal.toFixed(0)}`, icon: '📊' },
+                        { label: 'Paid Conversion', value: `${convRate.toFixed(0)}%`, icon: '🎯' },
                       ].map(({ label, value, icon }) => (
                         <div key={label} style={{
                           background: '#F9FAFB',
@@ -5307,10 +5399,10 @@ buildPages(4);
                           border: '1px solid #E5E7EB',
                           borderLeft: '3px solid #111827',
                         }}>
-                          <p style={{ fontSize:'10px', fontWeight:700, color:'#6B7280', textTransform:'uppercase', letterSpacing:'0.5px', margin:0, display:'flex', alignItems:'center', gap:'4px' }}>
+                          <p style={{ fontSize: '10px', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.5px', margin: 0, display: 'flex', alignItems: 'center', gap: '4px' }}>
                             <span>{icon}</span> {label}
                           </p>
-                          <p style={{ fontSize:'17px', fontWeight:900, color:'#111827', margin:'4px 0 0 0', letterSpacing:'-0.5px' }}>{value}</p>
+                          <p style={{ fontSize: '17px', fontWeight: 900, color: '#111827', margin: '4px 0 0 0', letterSpacing: '-0.5px' }}>{value}</p>
                         </div>
                       ))}
                     </div>
@@ -5319,9 +5411,9 @@ buildPages(4);
               </div>
 
               {/* ── STORE INFO ── */}
-              <div style={{ background:'#FFFFFF', borderRadius:'14px', border:'1px solid #E5E7EB', overflow:'hidden' }}>
-                <div style={{ padding:'12px 14px', borderBottom:'1px solid #F1F5F9', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
-                  <p style={{ fontSize:'13px', fontWeight:900, color:'#111827', margin:0 }}>⚙️ Store Info</p>
+              <div style={{ background: '#FFFFFF', borderRadius: '14px', border: '1px solid #E5E7EB', overflow: 'hidden' }}>
+                <div style={{ padding: '12px 14px', borderBottom: '1px solid #F1F5F9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <p style={{ fontSize: '13px', fontWeight: 900, color: '#111827', margin: 0 }}>⚙️ Store Info</p>
                   {!storeInfoEditing ? (
                     <button
                       onClick={() => {
@@ -5364,7 +5456,7 @@ buildPages(4);
                     </div>
                   )}
                 </div>
-                <div style={{ padding:'6px 14px 12px 14px' }}>
+                <div style={{ padding: '6px 14px 12px 14px' }}>
                   {[
                     { key: 'name', label: 'Store Name', val: storeInfo.name },
                     { key: 'owner', label: 'Owner', val: storeInfo.owner },
@@ -5373,10 +5465,10 @@ buildPages(4);
                     { key: 'upi', label: 'UPI VPA', val: storeInfo.upi },
                     { key: 'whatsapp', label: 'WhatsApp', val: storeInfo.whatsapp }
                   ].map(({ key, label, val }) => (
-                    <div key={key} style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'8px 0', borderBottom:'1px solid #F8FAFC', gap:'12px' }}>
-                      <span style={{ fontSize:'11px', fontWeight:700, color:'#64748B', whiteSpace:'nowrap' }}>{label}</span>
+                    <div key={key} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 0', borderBottom: '1px solid #F8FAFC', gap: '12px' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 700, color: '#64748B', whiteSpace: 'nowrap' }}>{label}</span>
                       {!storeInfoEditing ? (
-                        <span style={{ fontSize:'11px', fontWeight:800, color:'#111827', textAlign:'right', wordBreak:'break-all' }}>{val}</span>
+                        <span style={{ fontSize: '11px', fontWeight: 800, color: '#111827', textAlign: 'right', wordBreak: 'break-all' }}>{val}</span>
                       ) : (
                         <input
                           type="text"
@@ -5394,20 +5486,20 @@ buildPages(4);
               </div>
 
               {/* ── EXPORTS ── */}
-              <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'8px' }}>
-                <button onClick={()=>exportOrdersCSV(allOrders)}
-                  style={{ background:'#FFFFFF', borderRadius:'12px', padding:'14px', border:'1px solid #E5E7EB', display:'flex', alignItems:'center', gap:'10px', cursor:'pointer', textAlign:'left' }}>
-                  <div style={{ width:'36px', height:'36px', borderRadius:'9px', background:'#EFF6FF', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                <button onClick={() => exportOrdersCSV(allOrders)}
+                  style={{ background: '#FFFFFF', borderRadius: '12px', padding: '14px', border: '1px solid #E5E7EB', display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', textAlign: 'left' }}>
+                  <div style={{ width: '36px', height: '36px', borderRadius: '9px', background: '#EFF6FF', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <Download size={18} color="#2563EB" />
                   </div>
-                  <div><p style={{ fontSize:'12px', fontWeight:800, color:'#111827', margin:0 }}>Orders</p><p style={{ fontSize:'10px', color:'#6B7280', margin:0 }}>Export CSV</p></div>
+                  <div><p style={{ fontSize: '12px', fontWeight: 800, color: '#111827', margin: 0 }}>Orders</p><p style={{ fontSize: '10px', color: '#6B7280', margin: 0 }}>Export CSV</p></div>
                 </button>
-                <button onClick={()=>exportProductsCSV(products)}
-                  style={{ background:'#FFFFFF', borderRadius:'12px', padding:'14px', border:'1px solid #E5E7EB', display:'flex', alignItems:'center', gap:'10px', cursor:'pointer', textAlign:'left' }}>
-                  <div style={{ width:'36px', height:'36px', borderRadius:'9px', background:'#ECFDF5', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
+                <button onClick={() => exportProductsCSV(products)}
+                  style={{ background: '#FFFFFF', borderRadius: '12px', padding: '14px', border: '1px solid #E5E7EB', display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', textAlign: 'left' }}>
+                  <div style={{ width: '36px', height: '36px', borderRadius: '9px', background: '#ECFDF5', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <Download size={18} color="#059669" />
                   </div>
-                  <div><p style={{ fontSize:'12px', fontWeight:800, color:'#111827', margin:0 }}>Catalog</p><p style={{ fontSize:'10px', color:'#6B7280', margin:0 }}>Export CSV</p></div>
+                  <div><p style={{ fontSize: '12px', fontWeight: 800, color: '#111827', margin: 0 }}>Catalog</p><p style={{ fontSize: '10px', color: '#6B7280', margin: 0 }}>Export CSV</p></div>
                 </button>
               </div>
 
@@ -5415,14 +5507,14 @@ buildPages(4);
           )}
 
           {/* ── SOCIAL MEDIA TAB ── */}
-          {page==='social' && (
+          {page === 'social' && (
             <div className="page-enter">
               <SocialMediaManager />
             </div>
           )}
 
           {/* ── HOMEPAGE CMS TAB ── */}
-          {page==='cms' && (
+          {page === 'cms' && (
             <div className="page-enter">
               <HomepageManager products={products} />
             </div>
@@ -5436,8 +5528,8 @@ buildPages(4);
         {modal && (
           <ProductModal
             product={typeof modal === 'string' ? { isAdd: true, defaultCategory: modal.includes('fashion') ? 'fashion' : 'tailoring' } : modal}
-            onClose={()=>setModal(null)}
-            onSave={()=>{setModal(null);fetchProducts();}}
+            onClose={() => setModal(null)}
+            onSave={() => { setModal(null); fetchProducts(); }}
           />
         )}
       </AnimatePresence>
@@ -5448,7 +5540,7 @@ buildPages(4);
           <div style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'rgba(15, 23, 42, 0.65)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
             <motion.div initial={{ opacity: 0, scale: 0.95, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }}
               style={{ background: '#FFFFFF', borderRadius: '20px', padding: '24px', width: '100%', maxWidth: '540px', maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}>
-              
+
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
                 <h2 style={{ fontSize: '18px', fontWeight: 900, color: '#0F172A', margin: 0 }}>
                   {editingCoupon ? `Edit Coupon: ${editingCoupon.code}` : 'Create New Promo Coupon 🏷️'}
@@ -5724,7 +5816,7 @@ buildPages(4);
         <QuickActions
           onAddProduct={() => { setPage('products'); setModal('add'); }}
           onExportOrders={() => exportOrdersCSV(orders)}
-          onRefresh={() => { fetchOrders(); fetchCounts(); fetchProducts(); toast('Dashboard refreshed','success'); }}
+          onRefresh={() => { fetchOrders(); fetchCounts(); fetchProducts(); toast('Dashboard refreshed', 'success'); }}
         />
       )}
 
