@@ -290,6 +290,14 @@ export function AppProvider({ children }) {
       fashion: fashionSubsWithKids,
     };
 
+    const rawFashionCols = Array.isArray(data.collections?.fashion) && data.collections.fashion.length > 0
+      ? data.collections.fashion
+      : DEFAULT_CMS_DATA.collections.fashion;
+
+    const fashionColsWithKids = rawFashionCols.some(c => c.id === 'kids')
+      ? rawFashionCols
+      : [...rawFashionCols, { id: 'kids', label: 'Kids Wear', emoji: '🧸', desc: 'Festive & cotton outfits', active: true, image: '/images/collections/kids_wear.jpg' }];
+
     const updated = {
       hero: {
         tailoring: heroTailoring,
@@ -298,7 +306,7 @@ export function AppProvider({ children }) {
       flashDeals: { ...DEFAULT_CMS_DATA.flashDeals, ...(data.flashDeals || {}) },
       collections: {
         tailoring: tailoringCols,
-        fashion: Array.isArray(data.collections?.fashion) ? data.collections.fashion : DEFAULT_CMS_DATA.collections.fashion
+        fashion: fashionColsWithKids
       },
       subcategories: subcategoriesData,
       announcementBar: { ...DEFAULT_CMS_DATA.announcementBar, ...(data.announcementBar || {}) },

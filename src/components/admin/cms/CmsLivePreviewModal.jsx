@@ -124,7 +124,7 @@ export default function CmsLivePreviewModal({ draftData, onClose }) {
           height: heightMap[viewport],
           maxWidth: '100%',
           maxHeight: '100%',
-          background: 'transparent',
+          background: '#FFFFFF',
           borderRadius: (viewport === 'desktop' || isMobileScreen) ? '0' : '20px',
           boxShadow: (viewport === 'desktop' || isMobileScreen) ? 'none' : '0 25px 50px -12px rgba(0,0,0,0.5), 0 0 0 8px #1E293B',
           overflow: 'hidden',
@@ -134,7 +134,7 @@ export default function CmsLivePreviewModal({ draftData, onClose }) {
             key={refreshKey}
             src={`/?preview=draft&t=${refreshKey}`}
             title="Homepage Live Preview"
-            style={{ width: '100%', height: '100%', border: 'none', display: 'block' }}
+            style={{ width: '100%', height: '100%', border: 'none', display: 'block', background: '#FFFFFF' }}
           />
         </div>
       </div>

@@ -31,23 +31,23 @@ const CONTENT = {
     illustration: '/images/tailoring_hero_ivory.jpg',
     illustrationAlt: 'Luxury professional tailoring tools atelier',
     collections: [
-      { id:'machines',     label:'Tailoring Kit',     emoji:'🧰', desc:'Complete professional atelier set', image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&auto=format&fit=crop&q=85' },
-      { id:'scissors',     label:'Scissors & Blades', emoji:'✂️', desc:'Precision-engineered cutting tools', image: 'https://images.unsplash.com/photo-1609445028040-18cd0ab2b7de?w=1200&auto=format&fit=crop&q=85' },
-      { id:'threads',      label:'Threads & Yarn',    emoji:'🧵', desc:'Premium quality threads & yarn',    image: 'https://images.unsplash.com/photo-1558618047-f4e70e2c8e16?w=1200&auto=format&fit=crop&q=85' },
-      { id:'presser_feet', label:'Presser Feet',      emoji:'🦶', desc:'Precision sewing machine feet',     image: 'https://images.unsplash.com/photo-1612198527565-37679aa77ee7?w=1200&auto=format&fit=crop&q=85' },
-      { id:'needles',      label:'Needles',           emoji:'🪡', desc:'Sharp, durable & long-lasting',     image: 'https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=1200&auto=format&fit=crop&q=85' },
-      { id:'measuring',    label:'Measuring Tools',   emoji:'📏', desc:'Accuracy in every measurement',    image: 'https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?w=1200&auto=format&fit=crop&q=85' },
-      { id:'other_tools',  label:'Other Tools',       emoji:'🛠️', desc:'Essential crafting accessories',   image: 'https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=1200&auto=format&fit=crop&q=85' },
+      { id: 'machines', label: 'Tailoring Kit', emoji: '🧰', desc: 'Complete professional atelier set', image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&auto=format&fit=crop&q=85' },
+      { id: 'scissors', label: 'Scissors & Blades', emoji: '✂️', desc: 'Precision-engineered cutting tools', image: 'https://images.unsplash.com/photo-1609445028040-18cd0ab2b7de?w=1200&auto=format&fit=crop&q=85' },
+      { id: 'threads', label: 'Threads & Yarn', emoji: '🧵', desc: 'Premium quality threads & yarn', image: 'https://images.unsplash.com/photo-1558618047-f4e70e2c8e16?w=1200&auto=format&fit=crop&q=85' },
+      { id: 'presser_feet', label: 'Presser Feet', emoji: '🦶', desc: 'Precision sewing machine feet', image: 'https://images.unsplash.com/photo-1612198527565-37679aa77ee7?w=1200&auto=format&fit=crop&q=85' },
+      { id: 'needles', label: 'Needles', emoji: '🪡', desc: 'Sharp, durable & long-lasting', image: 'https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=1200&auto=format&fit=crop&q=85' },
+      { id: 'measuring', label: 'Measuring Tools', emoji: '📏', desc: 'Accuracy in every measurement', image: 'https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?w=1200&auto=format&fit=crop&q=85' },
+      { id: 'other_tools', label: 'Other Tools', emoji: '🛠️', desc: 'Essential crafting accessories', image: 'https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=1200&auto=format&fit=crop&q=85' },
     ],
     subs: [
-      { id: 'all',          icon: 'Sparkles',          label: 'All' },
-      { id: 'machines',     icon: 'Package',           label: 'Tailoring Kit' },
-      { id: 'scissors',     icon: 'Scissors',          label: 'Scissors' },
-      { id: 'threads',      icon: 'CircleDot',         label: 'Threads' },
+      { id: 'all', icon: 'Sparkles', label: 'All' },
+      { id: 'machines', icon: 'Package', label: 'Tailoring Kit' },
+      { id: 'scissors', icon: 'Scissors', label: 'Scissors' },
+      { id: 'threads', icon: 'CircleDot', label: 'Threads' },
       { id: 'presser_feet', icon: 'SlidersHorizontal', label: 'Presser Feet' },
-      { id: 'needles',      icon: 'Pin',               label: 'Needles' },
-      { id: 'measuring',    icon: 'Ruler',             label: 'Measuring' },
-      { id: 'other_tools',  icon: 'Wrench',            label: 'Other Tools' },
+      { id: 'needles', icon: 'Pin', label: 'Needles' },
+      { id: 'measuring', icon: 'Ruler', label: 'Measuring' },
+      { id: 'other_tools', icon: 'Wrench', label: 'Other Tools' },
     ],
   },
   fashion: {
@@ -59,45 +59,46 @@ const CONTENT = {
     illustration: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=640&auto=format&fit=crop&q=80',
     illustrationAlt: 'Women fashion',
     collections: [
-      { id:'dresses',     label:'Dresses',         emoji:'👗', desc:'Latest trends & styles',      image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200&auto=format&fit=crop&q=85' },
-      { id:'tops',        label:'Tops & Blouses',  emoji:'👚', desc:'Casual & formal wear',         image: 'https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=1200&auto=format&fit=crop&q=85' },
-      { id:'ethnic',      label:'Ethnic Wear',     emoji:'🥻', desc:'Traditional Indian beauty',    image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=1200&auto=format&fit=crop&q=85' },
-      { id:'accessories', label:'Accessories',     emoji:'👜', desc:'Complete the perfect look',    image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=1200&auto=format&fit=crop&q=85' },
+      { id: 'dresses', label: 'Dresses', emoji: '👗', desc: 'Latest trends & styles', image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200&auto=format&fit=crop&q=85' },
+      { id: 'tops', label: 'Tops & Blouses', emoji: '👚', desc: 'Casual & formal wear', image: 'https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=1200&auto=format&fit=crop&q=85' },
+      { id: 'ethnic', label: 'Ethnic Wear', emoji: '🥻', desc: 'Traditional Indian beauty', image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=1200&auto=format&fit=crop&q=85' },
+      { id: 'accessories', label: 'Accessories', emoji: '👜', desc: 'Complete the perfect look', image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=1200&auto=format&fit=crop&q=85' },
+      { id: 'kids', label: 'Kids Wear', emoji: '🧸', desc: 'Festive & cotton outfits', image: '/images/collections/kids_wear.jpg' },
     ],
     subs: [
-      { id: 'all',         icon: 'Sparkles',    label: 'All' },
-      { id: 'dresses',     icon: 'Crown',       label: 'Dresses' },
-      { id: 'tops',        icon: 'Shirt',       label: 'Tops' },
-      { id: 'bottoms',     icon: 'Layers',      label: 'Bottoms' },
-      { id: 'ethnic',      icon: 'Sparkles',    label: 'Ethnic' },
+      { id: 'all', icon: 'Sparkles', label: 'All' },
+      { id: 'dresses', icon: 'Crown', label: 'Dresses' },
+      { id: 'tops', icon: 'Shirt', label: 'Tops' },
+      { id: 'bottoms', icon: 'Layers', label: 'Bottoms' },
+      { id: 'ethnic', icon: 'Sparkles', label: 'Ethnic' },
       { id: 'accessories', icon: 'ShoppingBag', label: 'Accessories' },
-      { id: 'kids',        icon: 'Baby',        label: 'Kids Wear' },
+      { id: 'kids', icon: 'Baby', label: 'Kids Wear' },
     ],
   },
 };
 
 /* ─── Variants ────────────────────────────────────────────── */
-const fu = {hidden:{opacity:0,y:28},visible:{opacity:1,y:0,transition:{duration:.55,ease:[.22,1,.36,1]}}};
-const fuNoY = {hidden:{opacity:0,y:0},visible:{opacity:1,y:0,transition:{duration:.55,ease:[.22,1,.36,1]}}};
-const fl = {hidden:{opacity:0,x:-24},visible:{opacity:1,x:0,transition:{duration:.55,ease:[.22,1,.36,1]}}};
+const fu = { hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0, transition: { duration: .55, ease: [.22, 1, .36, 1] } } };
+const fuNoY = { hidden: { opacity: 0, y: 0 }, visible: { opacity: 1, y: 0, transition: { duration: .55, ease: [.22, 1, .36, 1] } } };
+const fl = { hidden: { opacity: 0, x: -24 }, visible: { opacity: 1, x: 0, transition: { duration: .55, ease: [.22, 1, .36, 1] } } };
 
 /* ─── Section ─────────────────────────────────────────────── */
-function Reveal({ children, style={}, v=fu }) {
+function Reveal({ children, style = {}, v = fu }) {
   const ref = useRef(null);
-  const ok  = useInView(ref, { once:true, amount: 0.02 });
+  const ok = useInView(ref, { once: true, amount: 0.02 });
   return (
-    <motion.div ref={ref} initial="hidden" animate={ok?'visible':'hidden'} variants={v} style={style}>
+    <motion.div ref={ref} initial="hidden" animate={ok ? 'visible' : 'hidden'} variants={v} style={style}>
       {children}
     </motion.div>
   );
 }
 
 /* ─── Animated counter ────────────────────────────────────── */
-function Counter({ value, suffix='' }) {
-  const ref    = useRef(null);
-  const ok     = useInView(ref, { once:true });
+function Counter({ value, suffix = '' }) {
+  const ref = useRef(null);
+  const ok = useInView(ref, { once: true });
   const [n, setN] = useState(0);
-  const num = parseInt(String(value).replace(/[^0-9]/g,'')) || 0;
+  const num = parseInt(String(value).replace(/[^0-9]/g, '')) || 0;
   useEffect(() => {
     if (!ok) return;
     let cur = 0; const steps = 40; const inc = num / steps;
@@ -112,22 +113,22 @@ function Counter({ value, suffix='' }) {
 
 /* ─── Deal Timer ──────────────────────────────────────────── */
 function DealTimer() {
-  const [time, setTime] = useState({ h:4, m:32, s:17 });
+  const [time, setTime] = useState({ h: 4, m: 32, s: 17 });
   useEffect(() => {
     const t = setInterval(() => {
       setTime(p => {
-        let {h,m,s} = p;
-        s--; if (s < 0) { s=59; m--; } if (m < 0) { m=59; h--; } if (h < 0) h=0;
-        return {h,m,s};
+        let { h, m, s } = p;
+        s--; if (s < 0) { s = 59; m--; } if (m < 0) { m = 59; h--; } if (h < 0) h = 0;
+        return { h, m, s };
       });
     }, 1000);
     return () => clearInterval(t);
   }, []);
-  const pad = n => String(n).padStart(2,'0');
+  const pad = n => String(n).padStart(2, '0');
   return (
-    <div style={{display:'flex',alignItems:'center',gap:'6px'}} className="flash-deal-timer-wrap">
-      {[time.h, time.m, time.s].map((v,i) => (
-        <span key={i} style={{display:'flex',alignItems:'center',gap:'6px'}}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }} className="flash-deal-timer-wrap">
+      {[time.h, time.m, time.s].map((v, i) => (
+        <span key={i} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
           <div className="flash-timer-card" style={{
             background: 'linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06))',
             border: '1px solid rgba(255,255,255,0.25)',
@@ -144,7 +145,7 @@ function DealTimer() {
           }}>
             {pad(v)}
           </div>
-          {i < 2 && <span style={{color:'white',fontWeight:900,fontSize:'16px'}}>:</span>}
+          {i < 2 && <span style={{ color: 'white', fontWeight: 900, fontSize: '16px' }}>:</span>}
         </span>
       ))}
     </div>
@@ -175,7 +176,7 @@ const MiniCard = memo(function MiniCardComponent({ product, badge: customBadge }
 
   return (
     <Link to={`/product/${product.id}`}
-      style={{textDecoration:'none',display:'flex',flexDirection:'column',minWidth:'210px',maxWidth:'210px',flexShrink:0,height:'100%'}}>
+      style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', minWidth: '210px', maxWidth: '210px', flexShrink: 0, height: '100%' }}>
       <motion.div
         whileHover={{
           y: -8,
@@ -196,14 +197,14 @@ const MiniCard = memo(function MiniCardComponent({ product, badge: customBadge }
           height: '100%',
           justifyContent: 'space-between'
         }}>
-        <div style={{position:'relative',height:'150px',background:'#F8FAFC',overflow:'hidden',margin:'6px 6px 0 6px',borderRadius:'18px',flexShrink:0}}>
+        <div style={{ position: 'relative', height: '150px', background: '#F8FAFC', overflow: 'hidden', margin: '6px 6px 0 6px', borderRadius: '18px', flexShrink: 0 }}>
           <img
             src={imgUrl}
             alt={product.name || 'Product'}
             loading="lazy"
             decoding="async"
-            style={{width:'100%',height:'100%',objectFit:'cover',borderRadius:'18px'}}
-            onError={e=>{e.target.src='https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&auto=format&fit=crop&q=80';}}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '18px' }}
+            onError={e => { e.target.src = 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&auto=format&fit=crop&q=80'; }}
           />
           {/* Circular Rust-Red Discount Badge (like img1) */}
           {discount && (
@@ -224,12 +225,12 @@ const MiniCard = memo(function MiniCardComponent({ product, badge: customBadge }
           {/* Badge tag on home page cards (like img3 in vibrant purple) */}
           {badge && (
             <div style={{
-              position:'absolute', top:'8px', left: discount ? '48px' : '8px',
+              position: 'absolute', top: '8px', left: discount ? '48px' : '8px',
               background: '#6318EB', color: '#FFFFFF',
-              fontSize:'8.5px', fontWeight:800, padding:'3px 8px',
-              borderRadius:'5px', display:'flex', alignItems:'center', gap:'3px',
-              boxShadow:'0 2px 6px rgba(99, 24, 235, 0.3)',
-              maxWidth:'60%', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis',
+              fontSize: '8.5px', fontWeight: 800, padding: '3px 8px',
+              borderRadius: '5px', display: 'flex', alignItems: 'center', gap: '3px',
+              boxShadow: '0 2px 6px rgba(99, 24, 235, 0.3)',
+              maxWidth: '60%', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
               textTransform: 'uppercase'
             }}>
               {badge.label || badge}
@@ -250,32 +251,36 @@ const MiniCard = memo(function MiniCardComponent({ product, badge: customBadge }
             <Heart size={13} fill={inWL ? '#E94560' : 'none'} color={inWL ? '#E94560' : '#555'} />
           </button>
         </div>
-        <div style={{padding:'12px 14px 14px',flex:1,display:'flex',flexDirection:'column',justify:'space-between'}}>
+        <div style={{ padding: '12px 14px 14px', flex: 1, display: 'flex', flexDirection: 'column', justify: 'space-between' }}>
           <div>
-            <p style={{fontSize:'13px',fontWeight:700,color:'#0F172A',marginBottom:'4px',
-              overflow:'hidden',display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical',lineHeight:1.3,minHeight:'36px'}}>
+            <p style={{
+              fontSize: '13px', fontWeight: 700, color: '#0F172A', marginBottom: '4px',
+              overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', lineHeight: 1.3, minHeight: '36px'
+            }}>
               {product.name}
             </p>
-            <div style={{display:'flex',alignItems:'center',gap:'5px',marginBottom:'8px',minHeight:'20px',flexWrap:'wrap'}}>
-              <span style={{fontSize:'15px',fontWeight:900,color:'#0F172A'}}>₹{pPrice.toFixed(0)}</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '8px', minHeight: '20px', flexWrap: 'wrap' }}>
+              <span style={{ fontSize: '15px', fontWeight: 900, color: '#0F172A' }}>₹{pPrice.toFixed(0)}</span>
               {pOrig > pPrice &&
-                <span style={{fontSize:'11px',color:'#94A3B8',textDecoration:'line-through'}}>
+                <span style={{ fontSize: '11px', color: '#94A3B8', textDecoration: 'line-through' }}>
                   ₹{pOrig.toFixed(0)}
                 </span>}
               {customDisc && (
-                <span style={{fontSize:'10px',fontWeight:700,color:'#388E3C'}}>
+                <span style={{ fontSize: '10px', fontWeight: 700, color: '#388E3C' }}>
                   {customDisc}
                 </span>
               )}
             </div>
           </div>
-          <button onClick={e=>{e.preventDefault();addToCart(product,1);}}
-            style={{width:'100%',padding:'8px',borderRadius:'9999px',
-              background:'linear-gradient(135deg,#1A1A2E,#0F3460)',color:'white',
-              fontWeight:800,fontSize:'11px',border:'none',cursor:'pointer',
-              display:'flex',alignItems:'center',justifyContent:'center',gap:'5px',
-              boxShadow:'0 4px 14px rgba(26,26,46,.25)',marginTop:'auto'}}>
-            <ShoppingCart size={12}/> Add to Cart
+          <button onClick={e => { e.preventDefault(); addToCart(product, 1); }}
+            style={{
+              width: '100%', padding: '8px', borderRadius: '9999px',
+              background: 'linear-gradient(135deg,#1A1A2E,#0F3460)', color: 'white',
+              fontWeight: 800, fontSize: '11px', border: 'none', cursor: 'pointer',
+              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px',
+              boxShadow: '0 4px 14px rgba(26,26,46,.25)', marginTop: 'auto'
+            }}>
+            <ShoppingCart size={12} /> Add to Cart
           </button>
         </div>
       </motion.div>
@@ -287,37 +292,41 @@ const MiniCard = memo(function MiniCardComponent({ product, badge: customBadge }
 function Carousel({ children }) {
   const ref = useRef(null);
   const scroll = (dir) => {
-    if (ref.current) ref.current.scrollBy({left: dir * 220, behavior:'smooth'});
+    if (ref.current) ref.current.scrollBy({ left: dir * 220, behavior: 'smooth' });
   };
   return (
-    <div className="carousel-outer" style={{position:'relative', overflow:'hidden'}}>
-      <button onClick={()=>scroll(-1)}
+    <div className="carousel-outer" style={{ position: 'relative', overflow: 'hidden' }}>
+      <button onClick={() => scroll(-1)}
         className="carousel-arrow carousel-arrow-left"
-        style={{position:'absolute',left:'4px',top:'50%',transform:'translateY(-50%)',
-          width:'36px',height:'36px',borderRadius:'9999px',background:'#FFFFFF',
-          border:'1px solid #E2E8F0',
-          boxShadow:'0 4px 16px rgba(0,0,0,.12)',
-          cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',zIndex:2,flexShrink:0}}>
-        <ChevronLeft size={16} color="#475569"/>
+        style={{
+          position: 'absolute', left: '4px', top: '50%', transform: 'translateY(-50%)',
+          width: '36px', height: '36px', borderRadius: '9999px', background: '#FFFFFF',
+          border: '1px solid #E2E8F0',
+          boxShadow: '0 4px 16px rgba(0,0,0,.12)',
+          cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2, flexShrink: 0
+        }}>
+        <ChevronLeft size={16} color="#475569" />
       </button>
       <div ref={ref} style={{
-        display:'flex',gap:'16px',overflowX:'auto',alignItems:'stretch',
-        padding:'6px 48px 16px',
-        scrollbarWidth:'none',msOverflowStyle:'none',
-        WebkitOverflowScrolling:'touch',
-        touchAction:'pan-x pan-y',
-        overscrollBehaviorX:'contain'
+        display: 'flex', gap: '16px', overflowX: 'auto', alignItems: 'stretch',
+        padding: '6px 48px 16px',
+        scrollbarWidth: 'none', msOverflowStyle: 'none',
+        WebkitOverflowScrolling: 'touch',
+        touchAction: 'pan-x pan-y',
+        overscrollBehaviorX: 'contain'
       }}>
         {children}
       </div>
-      <button onClick={()=>scroll(1)}
+      <button onClick={() => scroll(1)}
         className="carousel-arrow carousel-arrow-right"
-        style={{position:'absolute',right:'4px',top:'50%',transform:'translateY(-50%)',
-          width:'36px',height:'36px',borderRadius:'9999px',background:'#FFFFFF',
-          border:'1px solid #E2E8F0',
-          boxShadow:'0 4px 16px rgba(0,0,0,.12)',
-          cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',zIndex:2,flexShrink:0}}>
-        <ChevronRight size={16} color="#475569"/>
+        style={{
+          position: 'absolute', right: '4px', top: '50%', transform: 'translateY(-50%)',
+          width: '36px', height: '36px', borderRadius: '9999px', background: '#FFFFFF',
+          border: '1px solid #E2E8F0',
+          boxShadow: '0 4px 16px rgba(0,0,0,.12)',
+          cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2, flexShrink: 0
+        }}>
+        <ChevronRight size={16} color="#475569" />
       </button>
     </div>
   );
@@ -696,9 +705,9 @@ const FullWidthCollectionBannerSlider = memo(function FullWidthCollectionBannerS
 });
 
 /* ─── Collection Card ─────────────────────────────────────── */
-function CollectionCard({ cls='', label, title, count, img, onClick, dark=false }) {
+function CollectionCard({ cls = '', label, title, count, img, onClick, dark = false }) {
   return (
-    <Reveal style={{ display:'contents' }}>
+    <Reveal style={{ display: 'contents' }}>
       <motion.div className={`col-card ${cls}`}
         whileHover={{
           y: -8,
@@ -708,38 +717,46 @@ function CollectionCard({ cls='', label, title, count, img, onClick, dark=false 
         }}
         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
         onClick={onClick}
-        style={{ position:'relative', overflow:'hidden', borderRadius:'28px',
-          cursor:'pointer', background:'#1A1A2E',
-          boxShadow:'0 8px 32px rgba(0,0,0,.12)', border:'1px solid rgba(255,255,255,.15)' }}>
+        style={{
+          position: 'relative', overflow: 'hidden', borderRadius: '28px',
+          cursor: 'pointer', background: '#1A1A2E',
+          boxShadow: '0 8px 32px rgba(0,0,0,.12)', border: '1px solid rgba(255,255,255,.15)'
+        }}>
 
-        <motion.div whileHover={{ scale:1.06 }}
-          transition={{ duration:.5, ease:[0.16, 1, 0.3, 1] }}
-          style={{ position:'absolute', inset:0 }}>
+        <motion.div whileHover={{ scale: 1.06 }}
+          transition={{ duration: .5, ease: [0.16, 1, 0.3, 1] }}
+          style={{ position: 'absolute', inset: 0 }}>
           <img src={img} alt={title} loading="lazy"
-            style={{ width:'100%', height:'100%', objectFit:'cover', display:'block' }}
-            onError={e => { e.target.style.display='none'; }}/>
+            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            onError={e => { e.target.style.display = 'none'; }} />
         </motion.div>
 
         {/* Overlay removed per user request */}
 
-        <div className="col-card-padding" style={{ position:'absolute', inset:0, padding:'18px 20px',
-          display:'flex', flexDirection:'column', justifyContent:'space-between' }}>
-          <div style={{ display:'flex', alignItems:'center', justifyContent:'flex-end', gap:'6px' }}>
-            {count && <span className="col-card-count" style={{ fontSize:'11px', fontWeight:800, fontFamily: "'Plus Jakarta Sans', sans-serif", color:'rgba(255, 255, 255, 0.95)', whiteSpace:'nowrap' }}>{count}</span>}
+        <div className="col-card-padding" style={{
+          position: 'absolute', inset: 0, padding: '18px 20px',
+          display: 'flex', flexDirection: 'column', justifyContent: 'space-between'
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '6px' }}>
+            {count && <span className="col-card-count" style={{ fontSize: '11px', fontWeight: 800, fontFamily: "'Plus Jakarta Sans', sans-serif", color: 'rgba(255, 255, 255, 0.95)', whiteSpace: 'nowrap' }}>{count}</span>}
           </div>
-          <div style={{ display:'flex', alignItems:'flex-end', justifyContent:'space-between', gap:'8px' }}>
-            <h3 className="col-card-title" style={{ fontSize:'clamp(15px,1.9vw,22px)', fontWeight:700,
+          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '8px' }}>
+            <h3 className="col-card-title" style={{
+              fontSize: 'clamp(15px,1.9vw,22px)', fontWeight: 700,
               fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
               color: '#FFFFFF',
-              letterSpacing:'-.025em', lineHeight:1.15, margin:0, overflow:'hidden', textOverflow:'ellipsis', display:'-webkit-box', WebkitLineClamp:2, WebkitBoxOrient:'vertical' }}>{title}</h3>
-            <motion.div whileHover={{ x:4, scale:1.1 }}
-              style={{ width:'36px', height:'36px', borderRadius:'9999px', flexShrink:0,
+              letterSpacing: '-.025em', lineHeight: 1.15, margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical'
+            }}>{title}</h3>
+            <motion.div whileHover={{ x: 4, scale: 1.1 }}
+              style={{
+                width: '36px', height: '36px', borderRadius: '9999px', flexShrink: 0,
                 background: 'rgba(255, 255, 255, 0.22)',
-                backdropFilter:'blur(16px)', WebkitBackdropFilter:'blur(16px)',
-                display:'flex', alignItems:'center', justifyContent:'center',
+                backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
                 border: '1px solid rgba(255, 255, 255, 0.45)',
-                boxShadow:'0 4px 16px rgba(0,0,0,0.12)' }}>
-              <ArrowRight size={15} color="#FFFFFF"/>
+                boxShadow: '0 4px 16px rgba(0,0,0,0.12)'
+              }}>
+              <ArrowRight size={15} color="#FFFFFF" />
             </motion.div>
           </div>
         </div>
@@ -751,20 +768,20 @@ function CollectionCard({ cls='', label, title, count, img, onClick, dark=false 
 /* ─── Main Home Component ─────────────────────────────────── */
 export default function Home() {
   const { activeCategory, setActiveCategory, isWomenSectionLocked, cmsData, cmsDraft, addToCart, cart, getCartTotal, getCartCount, showAbandonedRecovery, dismissAbandonedRecovery } = useApp();
-  const [searchParams]          = useSearchParams();
-  const searchQuery              = searchParams.get('q') || '';
-  const urlCategory              = searchParams.get('category');
-  const isPreviewMode            = searchParams.get('preview') === 'draft';
-  const activeCms                = isPreviewMode ? (cmsDraft || cmsData) : cmsData;
+  const [searchParams] = useSearchParams();
+  const searchQuery = searchParams.get('q') || '';
+  const urlCategory = searchParams.get('category');
+  const isPreviewMode = searchParams.get('preview') === 'draft';
+  const activeCms = isPreviewMode ? (cmsDraft || cmsData) : cmsData;
 
-  const [sortBy,           setSortBy]           = useState('featured');
+  const [sortBy, setSortBy] = useState('featured');
   const [quickViewProduct, setQuickViewProduct] = useState(null);
-  const [loading,  setLoading]        = useState(true);
-  const [sub,      setSub]            = useState('all');
+  const [loading, setLoading] = useState(true);
+  const [sub, setSub] = useState('all');
   const [recentlyViewed, setRecentlyViewed] = useState([]);
 
   const productsRef = useRef(null);
-  const filterRef   = useRef(null);
+  const filterRef = useRef(null);
 
   const [isMobileMarqueeActive, setIsMobileMarqueeActive] = useState(false);
 
@@ -866,7 +883,7 @@ export default function Home() {
           .then(({ data }) => {
             if (data) productsCache.current[altCategory] = data;
           })
-          .catch(() => {});
+          .catch(() => { });
       }
     }, 1200);
 
@@ -919,7 +936,7 @@ export default function Home() {
 
   // Derive Flash Deals, New Arrivals, and Top Picks directly from cached category products (0 redundant DB queries)
   const cmsFlash = activeCms?.flashDeals || {};
-  const cmsNew   = activeCms?.newArrivals || {};
+  const cmsNew = activeCms?.newArrivals || {};
   const cmsPicks = activeCms?.topPicks || {};
 
   const flashDeals = (() => {
@@ -955,16 +972,16 @@ export default function Home() {
     try {
       const rv = JSON.parse(localStorage.getItem('recently_viewed') || '[]');
       if (rv.length > 0) {
-        supabase.from('products').select('*').in('id', rv.slice(0,6))
+        supabase.from('products').select('*').in('id', rv.slice(0, 6))
           .then(({ data }) => setRecentlyViewed(data || []));
       }
-    } catch(e) {}
+    } catch (e) { }
   }, []);
 
-  const scrollTo = (ref) => ref.current?.scrollIntoView({ behavior:'smooth', block:'start' });
+  const scrollTo = (ref) => ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   return (
-    <div style={{ background:'#FAFAFA', minHeight:'100vh' }}>
+    <div style={{ background: '#FAFAFA', minHeight: '100vh' }}>
       <SEO
         title="Asmalabel | Premium Tailoring Tools & Women's Fashion"
         description="Shop premium tailoring tools, sewing accessories, textiles and women's fashion at Asmalabel. Based in Nellore, Andhra Pradesh."
@@ -996,9 +1013,10 @@ export default function Home() {
       {/* ══ HERO ═════════════════════════════════════════════════ */}
       <div className="hero-container-wrap hero-compact" style={{
         background: isDark ? c.grad : 'linear-gradient(180deg, #F4F2ED 0%, #F7F3E8 12%, #F5F1E6 58%, #F2EEE3 100%)',
-        position:'relative', overflow:'hidden',
-        display:'flex', flexDirection:'column', justifyContent:'center', transition:'background .6s ease',
-        marginTop: '-1px', borderTop: 'none' }}>
+        position: 'relative', overflow: 'hidden',
+        display: 'flex', flexDirection: 'column', justifyContent: 'center', transition: 'background .6s ease',
+        marginTop: '-1px', borderTop: 'none'
+      }}>
 
         {/* ── Tailoring: Seamless Integrated Warm Ivory & Gold Desktop Hero (min-width: 769px only; mobile untouched) ── */}
         {!isDark && (
@@ -1164,112 +1182,128 @@ export default function Home() {
 
         {/* ── Tailoring: subtle texture backdrop (mobile only, preserved unchanged) ── */}
         {!isDark && (
-          <div className="sh-desktop-bg tailoring-mobile-hero-wrap" style={{position:'absolute',inset:0,zIndex:0,overflow:'hidden',pointerEvents:'none'}}>
+          <div className="sh-desktop-bg tailoring-mobile-hero-wrap" style={{ position: 'absolute', inset: 0, zIndex: 0, overflow: 'hidden', pointerEvents: 'none' }}>
             <img src={c.illustration} alt={c.illustrationAlt}
-              style={{width:'100%',height:'100%',objectFit:'cover',
-                objectPosition:'right center',display:'block',userSelect:'none',
-                imageRendering:'-webkit-optimize-contrast'}}
-              onError={e=>{e.target.src='/images/tailoring_hero_ivory.jpg';}}
+              style={{
+                width: '100%', height: '100%', objectFit: 'cover',
+                objectPosition: 'right center', display: 'block', userSelect: 'none',
+                imageRendering: '-webkit-optimize-contrast'
+              }}
+              onError={e => { e.target.src = '/images/tailoring_hero_ivory.jpg'; }}
             />
           </div>
         )}
 
-        <div className={`sh-container hero-inner-wrap${!isDark ? ' tailoring-mobile-hero-wrap' : ''}`} style={{paddingTop:'28px',paddingBottom:'30px',position:'relative',zIndex:1}}>
-          <div className="hero-combined-wrapper" style={{position:'relative',width:'100%',display:'flex',flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:'32px',maxWidth:'100%'}}>
+        <div className={`sh-container hero-inner-wrap${!isDark ? ' tailoring-mobile-hero-wrap' : ''}`} style={{ paddingTop: '28px', paddingBottom: '30px', position: 'relative', zIndex: 1 }}>
+          <div className="hero-combined-wrapper" style={{ position: 'relative', width: '100%', display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: '32px', maxWidth: '100%' }}>
 
             {/* LEFT — Hero Text Content */}
-            <motion.div key={`text-${activeCategory}`} className="hero-content-box" style={{maxWidth:'440px',minWidth:'300px',zIndex:2,flex:'0 0 42%'}} initial={{opacity:0}} animate={{opacity:1}} transition={{duration:0.25}}>
+            <motion.div key={`text-${activeCategory}`} className="hero-content-box" style={{ maxWidth: '440px', minWidth: '300px', zIndex: 2, flex: '0 0 42%' }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }}>
               {/* Badge */}
-              <div style={{marginBottom:'20px'}}>
-                <span style={{display:'inline-flex',alignItems:'center',gap:'7px',
-                  padding:'7px 18px',borderRadius:'99px',
+              <div style={{ marginBottom: '20px' }}>
+                <span style={{
+                  display: 'inline-flex', alignItems: 'center', gap: '7px',
+                  padding: '7px 18px', borderRadius: '99px',
                   background: isDark ? 'rgba(255,255,255,.13)' : 'rgba(255,255,255,.82)',
-                  backdropFilter:'blur(12px)',
-                  WebkitBackdropFilter:'blur(12px)',
+                  backdropFilter: 'blur(12px)',
+                  WebkitBackdropFilter: 'blur(12px)',
                   border: isDark ? '1px solid rgba(255,255,255,.2)' : '1px solid rgba(184,131,70,.32)',
                   boxShadow: isDark ? '0 4px 16px rgba(0,0,0,.12)' : '0 4px 16px rgba(138,97,51,.08)',
-                  fontSize:'11px',fontWeight:800,
+                  fontSize: '11px', fontWeight: 800,
                   color: isDark ? 'rgba(255,255,255,.9)' : '#7C5427',
-                  letterSpacing:'1.2px',textTransform:'uppercase'}}>
-                  <Sparkles size={13} strokeWidth={2.5} color={isDark ? 'rgba(255,255,255,.8)' : '#B88346'}/> New Collection 2026
+                  letterSpacing: '1.2px', textTransform: 'uppercase'
+                }}>
+                  <Sparkles size={13} strokeWidth={2.5} color={isDark ? 'rgba(255,255,255,.8)' : '#B88346'} /> New Collection 2026
                 </span>
               </div>
 
               {/* Heading */}
               <div>
-                <h1 style={{fontSize:'clamp(38px,6vw,68px)',
+                <h1 style={{
+                  fontSize: 'clamp(38px,6vw,68px)',
                   fontWeight: isDark ? 900 : 700,
                   fontFamily: isDark ? 'inherit' : "'Playfair Display', Georgia, serif",
                   color: isDark ? 'rgba(255,255,255,.95)' : '#1E293B',
-                  lineHeight:1.05,
+                  lineHeight: 1.05,
                   letterSpacing: isDark ? '-2.5px' : '-0.8px',
-                  margin:0}}>
+                  margin: 0
+                }}>
                   {c.title}
                 </h1>
-                <h1 style={{fontSize:'clamp(38px,6vw,68px)',
+                <h1 style={{
+                  fontSize: 'clamp(38px,6vw,68px)',
                   fontWeight: isDark ? 900 : 700,
                   fontFamily: isDark ? 'inherit' : "'Playfair Display', Georgia, serif",
                   color: isDark ? c.accentColor : '#9A6B32',
-                  lineHeight:1.05,
+                  lineHeight: 1.05,
                   letterSpacing: isDark ? '-2.5px' : '-0.8px',
-                  marginBottom:'8px',transition:'color .6s'}}>
+                  marginBottom: '8px', transition: 'color .6s'
+                }}>
                   {c.titleAccent}
                 </h1>
-                <p style={{fontSize:'clamp(15px,1.9vw,18px)',fontWeight:700,
+                <p style={{
+                  fontSize: 'clamp(15px,1.9vw,18px)', fontWeight: 700,
                   color: isDark ? 'rgba(255,255,255,.55)' : '#334155',
-                  letterSpacing:'-.2px',marginBottom:'16px'}}>
+                  letterSpacing: '-.2px', marginBottom: '16px'
+                }}>
                   {c.titleLine2}
                 </p>
               </div>
 
-              <p style={{fontSize:'clamp(13px,1.5vw,15px)',
+              <p style={{
+                fontSize: 'clamp(13px,1.5vw,15px)',
                 color: isDark ? 'rgba(255,255,255,.6)' : '#475569',
-                maxWidth:'440px',lineHeight:1.75,marginBottom:'32px',fontWeight:400}}>
+                maxWidth: '440px', lineHeight: 1.75, marginBottom: '32px', fontWeight: 400
+              }}>
                 {c.sub}
               </p>
 
               {/* CTAs */}
-              <div style={{display:'flex',gap:'12px',flexWrap:'wrap',marginBottom:'36px'}}>
+              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '36px' }}>
                 <motion.button onClick={() => scrollTo(productsRef)}
-                  whileHover={{scale:1.04,boxShadow:'0 12px 32px rgba(30,41,59,.28)'}}
-                  whileTap={{scale:.97}}
-                  style={{display:'inline-flex',alignItems:'center',gap:'9px',padding:'14px 30px',
-                    borderRadius:'14px',
+                  whileHover={{ scale: 1.04, boxShadow: '0 12px 32px rgba(30,41,59,.28)' }}
+                  whileTap={{ scale: .97 }}
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', gap: '9px', padding: '14px 30px',
+                    borderRadius: '14px',
                     background: isDark ? 'white' : '#1E293B',
                     color: isDark ? '#0A2540' : '#FAF7F2',
-                    fontSize:'14px',fontWeight:800,border:'none',cursor:'pointer',
-                    boxShadow:'0 8px 24px rgba(30,41,59,.22)'}}>
-                  <Package size={16} strokeWidth={2.5} color={isDark ? '#0A2540' : '#FAF7F2'}/> Shop Now
+                    fontSize: '14px', fontWeight: 800, border: 'none', cursor: 'pointer',
+                    boxShadow: '0 8px 24px rgba(30,41,59,.22)'
+                  }}>
+                  <Package size={16} strokeWidth={2.5} color={isDark ? '#0A2540' : '#FAF7F2'} /> Shop Now
                 </motion.button>
                 <motion.button onClick={() => scrollTo(filterRef)}
-                  whileHover={{scale:1.04}}
-                  whileTap={{scale:.97}}
-                  style={{display:'inline-flex',alignItems:'center',gap:'9px',padding:'14px 24px',
-                    borderRadius:'14px',
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: .97 }}
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', gap: '9px', padding: '14px 24px',
+                    borderRadius: '14px',
                     background: isDark ? 'rgba(255,255,255,.12)' : 'rgba(255,255,255,.85)',
-                    backdropFilter:'blur(12px)',
-                    WebkitBackdropFilter:'blur(12px)',
+                    backdropFilter: 'blur(12px)',
+                    WebkitBackdropFilter: 'blur(12px)',
                     border: isDark ? '1.5px solid rgba(255,255,255,.25)' : '1.5px solid #C8B59B',
                     color: isDark ? 'white' : '#1E293B',
-                    fontSize:'14px',fontWeight:800,cursor:'pointer',
-                    boxShadow:'0 4px 16px rgba(138,97,51,.08)'}}>
+                    fontSize: '14px', fontWeight: 800, cursor: 'pointer',
+                    boxShadow: '0 4px 16px rgba(138,97,51,.08)'
+                  }}>
                   Explore
-                  <motion.span animate={{x:[0,4,0]}} transition={{duration:1.5,repeat:Infinity}}>
-                    <ArrowRight size={16} strokeWidth={2.5} color={isDark ? 'white' : '#1E293B'}/>
+                  <motion.span animate={{ x: [0, 4, 0] }} transition={{ duration: 1.5, repeat: Infinity }}>
+                    <ArrowRight size={16} strokeWidth={2.5} color={isDark ? 'white' : '#1E293B'} />
                   </motion.span>
                 </motion.button>
               </div>
 
               {/* Trust badges */}
-              <div style={{display:'flex',gap:'18px',flexWrap:'wrap'}}>
+              <div style={{ display: 'flex', gap: '18px', flexWrap: 'wrap' }}>
                 {[
-                  {icon:Truck,     text:'Fast Delivery'},
-                  {icon:Shield,    text:'Secure Pay'},
-                  {icon:BadgeCheck,text:'100% Genuine'},
-                ].map(({icon:Icon,text})=>(
-                  <div key={text} style={{display:'flex',alignItems:'center',gap:'6px'}}>
-                    <Icon size={14} strokeWidth={2.2} color={c.accentColor}/>
-                    <span style={{fontSize:'12px',fontWeight:700,color: isDark ? 'rgba(255,255,255,.7)' : '#334155'}}>{text}</span>
+                  { icon: Truck, text: 'Fast Delivery' },
+                  { icon: Shield, text: 'Secure Pay' },
+                  { icon: BadgeCheck, text: '100% Genuine' },
+                ].map(({ icon: Icon, text }) => (
+                  <div key={text} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <Icon size={14} strokeWidth={2.2} color={c.accentColor} />
+                    <span style={{ fontSize: '12px', fontWeight: 700, color: isDark ? 'rgba(255,255,255,.7)' : '#334155' }}>{text}</span>
                   </div>
                 ))}
               </div>
@@ -1277,69 +1311,196 @@ export default function Home() {
 
             {/* RIGHT — Photo Column (image-column) */}
             <motion.div className="hero-photo-column" key={`illus-${activeCategory}`}
-              initial={{opacity:0}} animate={{opacity:1}} transition={{duration:0.25}}
-              style={{position:'relative',flex:'0 0 58%',minWidth:0,display:'flex',alignItems:'center',justifyContent:'center'}}>
-                {isDark ? (
-                  <>
-                    {/* ── DESKTOP COLLAGE — 100% Untouched original layout ── */}
-                    <div className="hero-image-collage sh-desktop-only" style={{
-                      position: 'relative',
-                      width: '760px',
-                      height: '500px',
-                      boxSizing: 'border-box',
-                      userSelect: 'none',
-                      overflow: 'visible',
-                      margin: '0 auto',
-                      flex: 'none',
-                      transformOrigin: 'center center',
-                    }}>
-                      {/* ① CARD 1 — NAVY FLORAL DRESS */}
-                      <motion.div initial={{ opacity: 0, x: -60 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.0, ease: [0.22, 1, 0.36, 1] }} whileHover={{ scale: 1.02, zIndex: 20 }} style={{ position: 'absolute', zIndex: 1, left: '0px', top: '0px', width: '255px', height: '355px', borderRadius: '26px', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 16px 40px rgba(0,0,0,0.22)' }}>
-                        <img src="/images/fashion_photo_1.jpg" alt="Navy Floral Dress" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                      </motion.div>
-                      {/* ② CARD 2 — LAVENDER OUTFIT */}
-                      <motion.div initial={{ opacity: 0, y: -60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }} whileHover={{ scale: 1.02, zIndex: 20 }} style={{ position: 'absolute', zIndex: 1, left: '265px', top: '0px', width: '278px', height: '225px', borderRadius: '26px', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 14px 32px rgba(0,0,0,0.18)' }}>
-                        <img src="/images/fashion_photo_2.jpg" alt="Lavender Outfit" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                      </motion.div>
-                      {/* ③ CARD 3 — BEIGE BLAZER */}
-                      <motion.div initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }} whileHover={{ scale: 1.02, zIndex: 20 }} style={{ position: 'absolute', zIndex: 1, left: '555px', top: '40px', width: '200px', height: '360px', borderRadius: '26px', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 14px 38px rgba(0,0,0,0.22)' }}>
-                        <img src="/images/fashion_photo_3.jpg" alt="Beige Blazer" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                      </motion.div>
-                      {/* ④ CARD 4 — CREAM DRESS */}
-                      <motion.div initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }} whileHover={{ scale: 1.02, zIndex: 20 }} style={{ position: 'absolute', zIndex: 2, left: '228px', top: '240px', width: '195px', height: '242px', borderRadius: '26px', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 16px 42px rgba(0,0,0,0.22)' }}>
-                        <img src="/images/fashion_photo_4.jpg" alt="Cream Dress" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                      </motion.div>
-                      {/* ⑤ CARD 5 — GREEN DRESS */}
-                      <motion.div initial={{ opacity: 0, x: -40, y: 40 }} animate={{ opacity: 1, x: 0, y: 0 }} transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }} whileHover={{ scale: 1.02, zIndex: 20 }} style={{ position: 'absolute', zIndex: 3, left: '43px', top: '345px', width: '175px', height: '137px', borderRadius: '26px', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 12px 30px rgba(0,0,0,0.22)' }}>
-                        <img src="/images/fashion_photo_5.jpg" alt="Green Dress" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                      </motion.div>
-                      {/* ⑥ CARD 6 — PINK DRESS */}
-                      <motion.div initial={{ opacity: 0, x: 40, y: 40 }} animate={{ opacity: 1, x: 0, y: 0 }} transition={{ duration: 0.8, delay: 0.5, ease: [0.22, 1, 0.36, 1] }} whileHover={{ scale: 1.02, zIndex: 20 }} style={{ position: 'absolute', zIndex: 3, left: '425px', top: '300px', width: '160px', height: '180px', borderRadius: '26px', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 12px 30px rgba(0,0,0,0.22)' }}>
-                        <img src="/images/fashion_photo_6.jpg" alt="Pink Dress" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                      </motion.div>
-                    </div>
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }}
+              style={{ position: 'relative', flex: '0 0 58%', minWidth: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              {isDark ? (
+                <>
+                  {/* ── DESKTOP COLLAGE — 100% Untouched original layout ── */}
+                  <div className="hero-image-collage sh-desktop-only" style={{
+                    position: 'relative',
+                    width: '760px',
+                    height: '500px',
+                    boxSizing: 'border-box',
+                    userSelect: 'none',
+                    overflow: 'visible',
+                    margin: '0 auto',
+                    flex: 'none',
+                    transformOrigin: 'center center',
+                  }}>
+                    {/* ① CARD 1 — NAVY FLORAL DRESS */}
+                    <motion.div initial={{ opacity: 0, x: -60 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.0, ease: [0.22, 1, 0.36, 1] }} whileHover={{ scale: 1.02, zIndex: 20 }} style={{ position: 'absolute', zIndex: 1, left: '0px', top: '0px', width: '255px', height: '355px', borderRadius: '26px', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 16px 40px rgba(0,0,0,0.22)' }}>
+                      <img src="/images/fashion_photo_1.jpg" alt="Navy Floral Dress" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                    </motion.div>
+                    {/* ② CARD 2 — LAVENDER OUTFIT */}
+                    <motion.div initial={{ opacity: 0, y: -60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }} whileHover={{ scale: 1.02, zIndex: 20 }} style={{ position: 'absolute', zIndex: 1, left: '265px', top: '0px', width: '278px', height: '225px', borderRadius: '26px', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 14px 32px rgba(0,0,0,0.18)' }}>
+                      <img src="/images/fashion_photo_2.jpg" alt="Lavender Outfit" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                    </motion.div>
+                    {/* ③ CARD 3 — BEIGE BLAZER */}
+                    <motion.div initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }} whileHover={{ scale: 1.02, zIndex: 20 }} style={{ position: 'absolute', zIndex: 1, left: '555px', top: '40px', width: '200px', height: '360px', borderRadius: '26px', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 14px 38px rgba(0,0,0,0.22)' }}>
+                      <img src="/images/fashion_photo_3.jpg" alt="Beige Blazer" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                    </motion.div>
+                    {/* ④ CARD 4 — CREAM DRESS */}
+                    <motion.div initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }} whileHover={{ scale: 1.02, zIndex: 20 }} style={{ position: 'absolute', zIndex: 2, left: '228px', top: '240px', width: '195px', height: '242px', borderRadius: '26px', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 16px 42px rgba(0,0,0,0.22)' }}>
+                      <img src="/images/fashion_photo_4.jpg" alt="Cream Dress" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                    </motion.div>
+                    {/* ⑤ CARD 5 — GREEN DRESS */}
+                    <motion.div initial={{ opacity: 0, x: -40, y: 40 }} animate={{ opacity: 1, x: 0, y: 0 }} transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }} whileHover={{ scale: 1.02, zIndex: 20 }} style={{ position: 'absolute', zIndex: 3, left: '43px', top: '345px', width: '175px', height: '137px', borderRadius: '26px', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 12px 30px rgba(0,0,0,0.22)' }}>
+                      <img src="/images/fashion_photo_5.jpg" alt="Green Dress" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                    </motion.div>
+                    {/* ⑥ CARD 6 — PINK DRESS */}
+                    <motion.div initial={{ opacity: 0, x: 40, y: 40 }} animate={{ opacity: 1, x: 0, y: 0 }} transition={{ duration: 0.8, delay: 0.5, ease: [0.22, 1, 0.36, 1] }} whileHover={{ scale: 1.02, zIndex: 20 }} style={{ position: 'absolute', zIndex: 3, left: '425px', top: '300px', width: '160px', height: '180px', borderRadius: '26px', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 12px 30px rgba(0,0,0,0.22)' }}>
+                      <img src="/images/fashion_photo_6.jpg" alt="Pink Dress" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                    </motion.div>
+                  </div>
 
-                    {/* ── MOBILE COLLAGE CAROUSEL — Active ONLY on Mobile ── */}
-                    <div className="sh-mobile-only" style={{
-                      width: '100%',
-                      maxWidth: '100vw',
-                      overflow: 'hidden',
-                      marginTop: '16px',
-                      position: 'relative',
+                  {/* ── MOBILE COLLAGE CAROUSEL — Active ONLY on Mobile ── */}
+                  <div className="sh-mobile-only" style={{
+                    width: '100%',
+                    maxWidth: '100vw',
+                    overflow: 'hidden',
+                    marginTop: '16px',
+                    position: 'relative',
+                    justifyContent: isMobileMarqueeActive ? 'flex-start' : 'center',
+                  }}>
+                    <div style={{
+                      display: 'flex',
+                      flexShrink: 0,
+                      width: isMobileMarqueeActive ? 'max-content' : '100%',
                       justifyContent: isMobileMarqueeActive ? 'flex-start' : 'center',
+                      transform: 'translate3d(0,0,0)',
+                      animation: isMobileMarqueeActive ? 'mobileCollageMarqueeLoop 24s linear infinite' : 'none',
+                      willChange: isMobileMarqueeActive ? 'transform' : 'auto',
                     }}>
-                      <div style={{
-                        display: 'flex',
-                        flexShrink: 0,
-                        width: isMobileMarqueeActive ? 'max-content' : '100%',
-                        justifyContent: isMobileMarqueeActive ? 'flex-start' : 'center',
-                        transform: 'translate3d(0,0,0)',
-                        animation: isMobileMarqueeActive ? 'mobileCollageMarqueeLoop 24s linear infinite' : 'none',
-                        willChange: isMobileMarqueeActive ? 'transform' : 'auto',
-                      }}>
 
-                        {/* ── COMPLETE COLLAGE COPY A (With 6 original card entrance animations) ── */}
-                        <div style={{
+                      {/* ── COMPLETE COLLAGE COPY A (With 6 original card entrance animations) ── */}
+                      <div style={{
+                        position: 'relative',
+                        width: 'calc(100vw - 32px)',
+                        maxWidth: '420px',
+                        aspectRatio: '760 / 500',
+                        flexShrink: 0,
+                        boxSizing: 'border-box',
+                        userSelect: 'none',
+                        margin: '0 auto',
+                      }}>
+                        {/* ① CARD 1 — NAVY FLORAL DRESS */}
+                        <motion.div
+                          key={`mc1-${activeCategory}`}
+                          initial={{ opacity: 0, x: -60 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.8, delay: 0.0, ease: [0.22, 1, 0.36, 1] }}
+                          style={{
+                            position: 'absolute', zIndex: 1,
+                            left: '0%', top: '0%',
+                            width: '33.55%', height: '71%',
+                            borderRadius: 'clamp(10px, 3.4vw, 26px)',
+                            overflow: 'hidden', boxSizing: 'border-box',
+                            border: '1.5px solid rgba(255,255,255,0.35)',
+                            boxShadow: '0 16px 40px rgba(0,0,0,0.22)'
+                          }}
+                        >
+                          <img src="/images/fashion_photo_1.jpg" alt="Navy Floral Dress" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                        </motion.div>
+
+                        {/* ② CARD 2 — LAVENDER OUTFIT */}
+                        <motion.div
+                          key={`mc2-${activeCategory}`}
+                          initial={{ opacity: 0, y: -60 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                          style={{
+                            position: 'absolute', zIndex: 1,
+                            left: '34.87%', top: '0%',
+                            width: '36.58%', height: '45%',
+                            borderRadius: 'clamp(10px, 3.4vw, 26px)',
+                            overflow: 'hidden', boxSizing: 'border-box',
+                            border: '1.5px solid rgba(255,255,255,0.35)',
+                            boxShadow: '0 14px 32px rgba(0,0,0,0.18)'
+                          }}
+                        >
+                          <img src="/images/fashion_photo_2.jpg" alt="Lavender Outfit" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                        </motion.div>
+
+                        {/* ③ CARD 3 — BEIGE BLAZER */}
+                        <motion.div
+                          key={`mc3-${activeCategory}`}
+                          initial={{ opacity: 0, x: 60 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                          style={{
+                            position: 'absolute', zIndex: 1,
+                            left: '73.03%', top: '8%',
+                            width: '26.32%', height: '72%',
+                            borderRadius: 'clamp(10px, 3.4vw, 26px)',
+                            overflow: 'hidden', boxSizing: 'border-box',
+                            border: '1.5px solid rgba(255,255,255,0.35)',
+                            boxShadow: '0 14px 38px rgba(0,0,0,0.22)'
+                          }}
+                        >
+                          <img src="/images/fashion_photo_3.jpg" alt="Beige Blazer" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                        </motion.div>
+
+                        {/* ④ CARD 4 — CREAM DRESS */}
+                        <motion.div
+                          key={`mc4-${activeCategory}`}
+                          initial={{ opacity: 0, y: 60 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                          style={{
+                            position: 'absolute', zIndex: 2,
+                            left: '30%', top: '48%',
+                            width: '25.66%', height: '48.4%',
+                            borderRadius: 'clamp(10px, 3.4vw, 26px)',
+                            overflow: 'hidden', boxSizing: 'border-box',
+                            border: '1.5px solid rgba(255,255,255,0.35)',
+                            boxShadow: '0 16px 42px rgba(0,0,0,0.22)'
+                          }}
+                        >
+                          <img src="/images/fashion_photo_4.jpg" alt="Cream Dress" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                        </motion.div>
+
+                        {/* ⑤ CARD 5 — GREEN DRESS */}
+                        <motion.div
+                          key={`mc5-${activeCategory}`}
+                          initial={{ opacity: 0, x: -40, y: 40 }}
+                          animate={{ opacity: 1, x: 0, y: 0 }}
+                          transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                          style={{
+                            position: 'absolute', zIndex: 3,
+                            left: '5.66%', top: '69%',
+                            width: '23.03%', height: '27.4%',
+                            borderRadius: 'clamp(10px, 3.4vw, 26px)',
+                            overflow: 'hidden', boxSizing: 'border-box',
+                            border: '1.5px solid rgba(255,255,255,0.35)',
+                            boxShadow: '0 12px 30px rgba(0,0,0,0.22)'
+                          }}
+                        >
+                          <img src="/images/fashion_photo_5.jpg" alt="Green Dress" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                        </motion.div>
+
+                        {/* ⑥ CARD 6 — PINK DRESS */}
+                        <motion.div
+                          key={`mc6-${activeCategory}`}
+                          initial={{ opacity: 0, x: 40, y: 40 }}
+                          animate={{ opacity: 1, x: 0, y: 0 }}
+                          transition={{ duration: 0.8, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                          style={{
+                            position: 'absolute', zIndex: 3,
+                            left: '55.92%', top: '60%',
+                            width: '21.05%', height: '36%',
+                            borderRadius: 'clamp(10px, 3.4vw, 26px)',
+                            overflow: 'hidden', boxSizing: 'border-box',
+                            border: '1.5px solid rgba(255,255,255,0.35)',
+                            boxShadow: '0 12px 30px rgba(0,0,0,0.22)'
+                          }}
+                        >
+                          <img src="/images/fashion_photo_6.jpg" alt="Pink Dress" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                        </motion.div>
+                      </div>
+
+                      {/* ── COMPLETE COLLAGE COPIES B, C, D — Seamless full-width marquee across all mobile/tablet widths ── */}
+                      {isMobileMarqueeActive && [1, 2, 3].map((copyIdx) => (
+                        <div key={`mc-copy-${copyIdx}`} style={{
                           position: 'relative',
                           width: 'calc(100vw - 32px)',
                           maxWidth: '420px',
@@ -1347,307 +1508,187 @@ export default function Home() {
                           flexShrink: 0,
                           boxSizing: 'border-box',
                           userSelect: 'none',
-                          margin: '0 auto',
                         }}>
                           {/* ① CARD 1 — NAVY FLORAL DRESS */}
-                          <motion.div
-                            key={`mc1-${activeCategory}`}
-                            initial={{ opacity: 0, x: -60 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.8, delay: 0.0, ease: [0.22, 1, 0.36, 1] }}
-                            style={{
-                              position: 'absolute', zIndex: 1,
-                              left: '0%', top: '0%',
-                              width: '33.55%', height: '71%',
-                              borderRadius: 'clamp(10px, 3.4vw, 26px)',
-                              overflow: 'hidden', boxSizing: 'border-box',
-                              border: '1.5px solid rgba(255,255,255,0.35)',
-                              boxShadow: '0 16px 40px rgba(0,0,0,0.22)'
-                            }}
-                          >
+                          <div style={{ position: 'absolute', zIndex: 1, left: '0%', top: '0%', width: '33.55%', height: '71%', borderRadius: 'clamp(10px, 3.4vw, 26px)', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 16px 40px rgba(0,0,0,0.22)' }}>
                             <img src="/images/fashion_photo_1.jpg" alt="Navy Floral Dress" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                          </motion.div>
+                          </div>
 
                           {/* ② CARD 2 — LAVENDER OUTFIT */}
-                          <motion.div
-                            key={`mc2-${activeCategory}`}
-                            initial={{ opacity: 0, y: -60 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                            style={{
-                              position: 'absolute', zIndex: 1,
-                              left: '34.87%', top: '0%',
-                              width: '36.58%', height: '45%',
-                              borderRadius: 'clamp(10px, 3.4vw, 26px)',
-                              overflow: 'hidden', boxSizing: 'border-box',
-                              border: '1.5px solid rgba(255,255,255,0.35)',
-                              boxShadow: '0 14px 32px rgba(0,0,0,0.18)'
-                            }}
-                          >
+                          <div style={{ position: 'absolute', zIndex: 1, left: '34.87%', top: '0%', width: '36.58%', height: '45%', borderRadius: 'clamp(10px, 3.4vw, 26px)', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 14px 32px rgba(0,0,0,0.18)' }}>
                             <img src="/images/fashion_photo_2.jpg" alt="Lavender Outfit" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                          </motion.div>
+                          </div>
 
                           {/* ③ CARD 3 — BEIGE BLAZER */}
-                          <motion.div
-                            key={`mc3-${activeCategory}`}
-                            initial={{ opacity: 0, x: 60 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                            style={{
-                              position: 'absolute', zIndex: 1,
-                              left: '73.03%', top: '8%',
-                              width: '26.32%', height: '72%',
-                              borderRadius: 'clamp(10px, 3.4vw, 26px)',
-                              overflow: 'hidden', boxSizing: 'border-box',
-                              border: '1.5px solid rgba(255,255,255,0.35)',
-                              boxShadow: '0 14px 38px rgba(0,0,0,0.22)'
-                            }}
-                          >
+                          <div style={{ position: 'absolute', zIndex: 1, left: '73.03%', top: '8%', width: '26.32%', height: '72%', borderRadius: 'clamp(10px, 3.4vw, 26px)', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 14px 38px rgba(0,0,0,0.22)' }}>
                             <img src="/images/fashion_photo_3.jpg" alt="Beige Blazer" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                          </motion.div>
+                          </div>
 
                           {/* ④ CARD 4 — CREAM DRESS */}
-                          <motion.div
-                            key={`mc4-${activeCategory}`}
-                            initial={{ opacity: 0, y: 60 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                            style={{
-                              position: 'absolute', zIndex: 2,
-                              left: '30%', top: '48%',
-                              width: '25.66%', height: '48.4%',
-                              borderRadius: 'clamp(10px, 3.4vw, 26px)',
-                              overflow: 'hidden', boxSizing: 'border-box',
-                              border: '1.5px solid rgba(255,255,255,0.35)',
-                              boxShadow: '0 16px 42px rgba(0,0,0,0.22)'
-                            }}
-                          >
+                          <div style={{ position: 'absolute', zIndex: 2, left: '30%', top: '48%', width: '25.66%', height: '48.4%', borderRadius: 'clamp(10px, 3.4vw, 26px)', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 16px 42px rgba(0,0,0,0.22)' }}>
                             <img src="/images/fashion_photo_4.jpg" alt="Cream Dress" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                          </motion.div>
+                          </div>
 
                           {/* ⑤ CARD 5 — GREEN DRESS */}
-                          <motion.div
-                            key={`mc5-${activeCategory}`}
-                            initial={{ opacity: 0, x: -40, y: 40 }}
-                            animate={{ opacity: 1, x: 0, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                            style={{
-                              position: 'absolute', zIndex: 3,
-                              left: '5.66%', top: '69%',
-                              width: '23.03%', height: '27.4%',
-                              borderRadius: 'clamp(10px, 3.4vw, 26px)',
-                              overflow: 'hidden', boxSizing: 'border-box',
-                              border: '1.5px solid rgba(255,255,255,0.35)',
-                              boxShadow: '0 12px 30px rgba(0,0,0,0.22)'
-                            }}
-                          >
+                          <div style={{ position: 'absolute', zIndex: 3, left: '5.66%', top: '69%', width: '23.03%', height: '27.4%', borderRadius: 'clamp(10px, 3.4vw, 26px)', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 12px 30px rgba(0,0,0,0.22)' }}>
                             <img src="/images/fashion_photo_5.jpg" alt="Green Dress" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                          </motion.div>
+                          </div>
 
                           {/* ⑥ CARD 6 — PINK DRESS */}
-                          <motion.div
-                            key={`mc6-${activeCategory}`}
-                            initial={{ opacity: 0, x: 40, y: 40 }}
-                            animate={{ opacity: 1, x: 0, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                            style={{
-                              position: 'absolute', zIndex: 3,
-                              left: '55.92%', top: '60%',
-                              width: '21.05%', height: '36%',
-                              borderRadius: 'clamp(10px, 3.4vw, 26px)',
-                              overflow: 'hidden', boxSizing: 'border-box',
-                              border: '1.5px solid rgba(255,255,255,0.35)',
-                              boxShadow: '0 12px 30px rgba(0,0,0,0.22)'
-                            }}
-                          >
+                          <div style={{ position: 'absolute', zIndex: 3, left: '55.92%', top: '60%', width: '21.05%', height: '36%', borderRadius: 'clamp(10px, 3.4vw, 26px)', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 12px 30px rgba(0,0,0,0.22)' }}>
                             <img src="/images/fashion_photo_6.jpg" alt="Pink Dress" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                          </motion.div>
-                        </div>
-
-                        {/* ── COMPLETE COLLAGE COPIES B, C, D — Seamless full-width marquee across all mobile/tablet widths ── */}
-                        {isMobileMarqueeActive && [1, 2, 3].map((copyIdx) => (
-                          <div key={`mc-copy-${copyIdx}`} style={{
-                            position: 'relative',
-                            width: 'calc(100vw - 32px)',
-                            maxWidth: '420px',
-                            aspectRatio: '760 / 500',
-                            flexShrink: 0,
-                            boxSizing: 'border-box',
-                            userSelect: 'none',
-                          }}>
-                            {/* ① CARD 1 — NAVY FLORAL DRESS */}
-                            <div style={{ position: 'absolute', zIndex: 1, left: '0%', top: '0%', width: '33.55%', height: '71%', borderRadius: 'clamp(10px, 3.4vw, 26px)', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 16px 40px rgba(0,0,0,0.22)' }}>
-                              <img src="/images/fashion_photo_1.jpg" alt="Navy Floral Dress" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                            </div>
-
-                            {/* ② CARD 2 — LAVENDER OUTFIT */}
-                            <div style={{ position: 'absolute', zIndex: 1, left: '34.87%', top: '0%', width: '36.58%', height: '45%', borderRadius: 'clamp(10px, 3.4vw, 26px)', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 14px 32px rgba(0,0,0,0.18)' }}>
-                              <img src="/images/fashion_photo_2.jpg" alt="Lavender Outfit" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                            </div>
-
-                            {/* ③ CARD 3 — BEIGE BLAZER */}
-                            <div style={{ position: 'absolute', zIndex: 1, left: '73.03%', top: '8%', width: '26.32%', height: '72%', borderRadius: 'clamp(10px, 3.4vw, 26px)', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 14px 38px rgba(0,0,0,0.22)' }}>
-                              <img src="/images/fashion_photo_3.jpg" alt="Beige Blazer" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                            </div>
-
-                            {/* ④ CARD 4 — CREAM DRESS */}
-                            <div style={{ position: 'absolute', zIndex: 2, left: '30%', top: '48%', width: '25.66%', height: '48.4%', borderRadius: 'clamp(10px, 3.4vw, 26px)', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 16px 42px rgba(0,0,0,0.22)' }}>
-                              <img src="/images/fashion_photo_4.jpg" alt="Cream Dress" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                            </div>
-
-                            {/* ⑤ CARD 5 — GREEN DRESS */}
-                            <div style={{ position: 'absolute', zIndex: 3, left: '5.66%', top: '69%', width: '23.03%', height: '27.4%', borderRadius: 'clamp(10px, 3.4vw, 26px)', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 12px 30px rgba(0,0,0,0.22)' }}>
-                              <img src="/images/fashion_photo_5.jpg" alt="Green Dress" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                            </div>
-
-                            {/* ⑥ CARD 6 — PINK DRESS */}
-                            <div style={{ position: 'absolute', zIndex: 3, left: '55.92%', top: '60%', width: '21.05%', height: '36%', borderRadius: 'clamp(10px, 3.4vw, 26px)', overflow: 'hidden', boxSizing: 'border-box', border: '1.5px solid rgba(255,255,255,0.35)', boxShadow: '0 12px 30px rgba(0,0,0,0.22)' }}>
-                              <img src="/images/fashion_photo_6.jpg" alt="Pink Dress" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                            </div>
                           </div>
-                        ))}
+                        </div>
+                      ))}
 
-                      </div>
                     </div>
-                  </>
-                ) : (
-                  /* Mobile / Tablet Tailoring Editorial Showcase Card */
-                  <div
-                    className="sh-mobile-only"
-                    onClick={() => scrollTo(productsRef)}
+                  </div>
+                </>
+              ) : (
+                /* Mobile / Tablet Tailoring Editorial Showcase Card */
+                <div
+                  className="sh-mobile-only"
+                  onClick={() => scrollTo(productsRef)}
+                  style={{
+                    position: 'relative',
+                    width: '100%',
+                    height: 'clamp(220px, 50vw, 290px)',
+                    marginTop: '20px',
+                    borderRadius: '24px',
+                    overflow: 'hidden',
+                    cursor: 'pointer',
+                    boxShadow: '0 18px 42px -10px rgba(138, 97, 51, 0.24)',
+                    border: '1.5px solid rgba(255,255,255,0.85)',
+                    background: '#EDE3D4'
+                  }}
+                >
+                  <img
+                    src={c.illustration}
+                    alt={c.illustrationAlt}
                     style={{
-                      position: 'relative',
                       width: '100%',
-                      height: 'clamp(220px, 50vw, 290px)',
-                      marginTop: '20px',
-                      borderRadius: '24px',
-                      overflow: 'hidden',
-                      cursor: 'pointer',
-                      boxShadow: '0 18px 42px -10px rgba(138, 97, 51, 0.24)',
-                      border: '1.5px solid rgba(255,255,255,0.85)',
-                      background: '#EDE3D4'
+                      height: '100%',
+                      display: 'block',
+                      userSelect: 'none',
+                      objectFit: 'cover',
+                      objectPosition: '82% center',
+                      transform: 'scale(1.06)'
                     }}
-                  >
-                    <img
-                      src={c.illustration}
-                      alt={c.illustrationAlt}
-                      style={{
-                        width: '100%',
-                        height: '100%',
-                        display: 'block',
-                        userSelect: 'none',
-                        objectFit: 'cover',
-                        objectPosition: '82% center',
-                        transform: 'scale(1.06)'
-                      }}
-                      onError={e => { e.target.src = 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1000&auto=format&fit=crop&q=80'; }}
-                    />
-                    {/* Editorial Left Gradient Overlay */}
-                    <div style={{
-                      position: 'absolute',
-                      inset: 0,
-                      background: 'linear-gradient(95deg, rgba(30, 27, 24, 0.86) 0%, rgba(56, 44, 30, 0.56) 44%, rgba(56, 44, 30, 0.08) 78%, transparent 100%)',
-                      pointerEvents: 'none'
-                    }} />
-                    {/* Editorial Overlay Content filling the left space */}
-                    <div style={{
-                      position: 'absolute',
-                      inset: 0,
-                      padding: 'clamp(16px, 4vw, 26px)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'space-between',
-                      alignItems: 'flex-start',
-                      zIndex: 2
+                    onError={e => { e.target.src = 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1000&auto=format&fit=crop&q=80'; }}
+                  />
+                  {/* Editorial Left Gradient Overlay */}
+                  <div style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background: 'linear-gradient(95deg, rgba(30, 27, 24, 0.86) 0%, rgba(56, 44, 30, 0.56) 44%, rgba(56, 44, 30, 0.08) 78%, transparent 100%)',
+                    pointerEvents: 'none'
+                  }} />
+                  {/* Editorial Overlay Content filling the left space */}
+                  <div style={{
+                    position: 'absolute',
+                    inset: 0,
+                    padding: 'clamp(16px, 4vw, 26px)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    alignItems: 'flex-start',
+                    zIndex: 2
+                  }}>
+                    <span style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      padding: '5px 12px',
+                      borderRadius: '99px',
+                      background: 'rgba(255, 255, 255, 0.16)',
+                      backdropFilter: 'blur(10px)',
+                      WebkitBackdropFilter: 'blur(10px)',
+                      border: '1px solid rgba(255, 255, 255, 0.28)',
+                      color: '#FFFFFF',
+                      fontSize: '10px',
+                      fontWeight: 800,
+                      letterSpacing: '1.2px',
+                      textTransform: 'uppercase'
                     }}>
+                      <Scissors size={11} /> Atelier Essentials
+                    </span>
+
+                    <div style={{ maxWidth: '58%' }}>
+                      <p style={{
+                        margin: '0 0 4px 0',
+                        fontSize: 'clamp(18px, 4.2vw, 24px)',
+                        fontWeight: 800,
+                        lineHeight: 1.15,
+                        color: '#FFFFFF',
+                        fontFamily: "'Playfair Display', Georgia, serif",
+                        textShadow: '0 2px 10px rgba(0,0,0,0.3)'
+                      }}>
+                        Crafted for<br />Every Stitch
+                      </p>
+                      <p style={{
+                        margin: '0 0 12px 0',
+                        fontSize: '12px',
+                        fontWeight: 500,
+                        color: 'rgba(255,255,255,0.86)',
+                        lineHeight: 1.4
+                      }}>
+                        Shears, needles, threads &amp; pro kits
+                      </p>
                       <span style={{
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '6px',
-                        padding: '5px 12px',
+                        padding: '7px 14px',
                         borderRadius: '99px',
-                        background: 'rgba(255, 255, 255, 0.16)',
-                        backdropFilter: 'blur(10px)',
-                        WebkitBackdropFilter: 'blur(10px)',
-                        border: '1px solid rgba(255, 255, 255, 0.28)',
-                        color: '#FFFFFF',
-                        fontSize: '10px',
+                        background: '#FFFFFF',
+                        color: '#252329',
+                        fontSize: '11.5px',
                         fontWeight: 800,
-                        letterSpacing: '1.2px',
-                        textTransform: 'uppercase'
+                        boxShadow: '0 4px 14px rgba(0,0,0,0.18)'
                       }}>
-                        <Scissors size={11} /> Atelier Essentials
+                        Explore Tools <ArrowRight size={13} />
                       </span>
-
-                      <div style={{ maxWidth: '58%' }}>
-                        <p style={{
-                          margin: '0 0 4px 0',
-                          fontSize: 'clamp(18px, 4.2vw, 24px)',
-                          fontWeight: 800,
-                          lineHeight: 1.15,
-                          color: '#FFFFFF',
-                          fontFamily: "'Playfair Display', Georgia, serif",
-                          textShadow: '0 2px 10px rgba(0,0,0,0.3)'
-                        }}>
-                          Crafted for<br />Every Stitch
-                        </p>
-                        <p style={{
-                          margin: '0 0 12px 0',
-                          fontSize: '12px',
-                          fontWeight: 500,
-                          color: 'rgba(255,255,255,0.86)',
-                          lineHeight: 1.4
-                        }}>
-                          Shears, needles, threads &amp; pro kits
-                        </p>
-                        <span style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '6px',
-                          padding: '7px 14px',
-                          borderRadius: '99px',
-                          background: '#FFFFFF',
-                          color: '#252329',
-                          fontSize: '11.5px',
-                          fontWeight: 800,
-                          boxShadow: '0 4px 14px rgba(0,0,0,0.18)'
-                        }}>
-                          Explore Tools <ArrowRight size={13} />
-                        </span>
-                      </div>
                     </div>
                   </div>
-                )}
-                </motion.div>
-            </div>
+                </div>
+              )}
+            </motion.div>
           </div>
+        </div>
 
         {/* Stats bar */}
         <div className="hero-stats-bar" style={{
           background: isDark ? 'rgba(0,0,0,.28)' : 'rgba(255,255,255,.78)',
-          backdropFilter:'blur(20px)',WebkitBackdropFilter:'blur(20px)',
+          backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)',
           borderTop: isDark ? '1px solid rgba(255,255,255,.08)' : '1px solid rgba(255,255,255,.9)',
-          borderBottom: isDark ? '1px solid rgba(255,255,255,.06)' : '1px solid rgba(184,131,70,.18)'}}>
-          <div className="sh-container" style={{padding:'14px 0'}}>
-            <div className="hero-stats-inner" style={{display:'flex',justifyContent:'space-around',flexWrap:'wrap',gap:'10px 16px'}}>
+          borderBottom: isDark ? '1px solid rgba(255,255,255,.06)' : '1px solid rgba(184,131,70,.18)'
+        }}>
+          <div className="sh-container" style={{ padding: '14px 0' }}>
+            <div className="hero-stats-inner" style={{ display: 'flex', justifyContent: 'space-around', flexWrap: 'wrap', gap: '10px 16px' }}>
               {[
-                {icon:Star,   val:'4.9', suf:' ★', label:'Rating',   isStatic:true},
-                {icon:Package,val:500,   suf:'+',  label:'Products',  isStatic:false},
-                {icon:Users,  val:2400,  suf:'+',  label:'Customers', isStatic:false},
-                {icon:Truck,  val:null,  suf:'',   label:'Pan India Delivery', isStatic:true},
-              ].map(({icon:Icon,val,suf,label,isStatic})=>(
-                <div key={label} style={{display:'flex',alignItems:'center',gap:'7px',flexShrink:0}}>
-                  <Icon size={14} strokeWidth={2.2} color={c.accentColor}/>
-                  <span style={{fontSize:'14px',fontWeight:900,
-                    color: isDark ? 'white' : '#1E293B',whiteSpace:'nowrap'}}>
+                { icon: Star, val: '4.9', suf: ' ★', label: 'Rating', isStatic: true },
+                { icon: Package, val: 500, suf: '+', label: 'Products', isStatic: false },
+                { icon: Users, val: 2400, suf: '+', label: 'Customers', isStatic: false },
+                { icon: Truck, val: null, suf: '', label: 'Pan India Delivery', isStatic: true },
+              ].map(({ icon: Icon, val, suf, label, isStatic }) => (
+                <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '7px', flexShrink: 0 }}>
+                  <Icon size={14} strokeWidth={2.2} color={c.accentColor} />
+                  <span style={{
+                    fontSize: '14px', fontWeight: 900,
+                    color: isDark ? 'white' : '#1E293B', whiteSpace: 'nowrap'
+                  }}>
                     {isStatic
                       ? (val === null ? null : val + suf)
-                      : <><Counter value={val} suffix={suf}/></>}
+                      : <><Counter value={val} suffix={suf} /></>}
                   </span>
-                  {val !== null && <span style={{fontSize:'12px',fontWeight:600,
-                    color: isDark ? 'rgba(255,255,255,.45)' : '#64748B',whiteSpace:'nowrap'}}>{label}</span>}
-                  {val === null && <span style={{fontSize:'14px',fontWeight:900,
-                    color: isDark ? 'white' : '#1E293B',whiteSpace:'nowrap'}}>{label}</span>}
+                  {val !== null && <span style={{
+                    fontSize: '12px', fontWeight: 600,
+                    color: isDark ? 'rgba(255,255,255,.45)' : '#64748B', whiteSpace: 'nowrap'
+                  }}>{label}</span>}
+                  {val === null && <span style={{
+                    fontSize: '14px', fontWeight: 900,
+                    color: isDark ? 'white' : '#1E293B', whiteSpace: 'nowrap'
+                  }}>{label}</span>}
                 </div>
               ))}
             </div>
@@ -1656,15 +1697,19 @@ export default function Home() {
 
         {/* Scroll hint (Women's Fashion desktop only so Tailoring Atelier card stays uncluttered & mobile untouched) */}
         {isDark && (
-          <motion.div className="sh-desktop-only" animate={{y:[0,7,0]}} transition={{duration:2,repeat:Infinity}}
+          <motion.div className="sh-desktop-only" animate={{ y: [0, 7, 0] }} transition={{ duration: 2, repeat: Infinity }}
             onClick={() => scrollTo(filterRef)}
-            style={{position:'absolute',bottom:'64px',left:'50%',transform:'translateX(-50%)',
-              cursor:'pointer',zIndex:1,opacity:0.65,
-              display:'flex',flexDirection:'column',alignItems:'center',gap:'3px'}}>
-            <span style={{fontSize:'9px',fontWeight:700,letterSpacing:'1.5px',
-              textTransform:'uppercase',
-              color: 'rgba(255,255,255,.5)'}}>scroll</span>
-            <ChevronDown size={18} strokeWidth={2} color="rgba(255,255,255,.5)"/>
+            style={{
+              position: 'absolute', bottom: '64px', left: '50%', transform: 'translateX(-50%)',
+              cursor: 'pointer', zIndex: 1, opacity: 0.65,
+              display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px'
+            }}>
+            <span style={{
+              fontSize: '9px', fontWeight: 700, letterSpacing: '1.5px',
+              textTransform: 'uppercase',
+              color: 'rgba(255,255,255,.5)'
+            }}>scroll</span>
+            <ChevronDown size={18} strokeWidth={2} color="rgba(255,255,255,.5)" />
           </motion.div>
         )}
       </div>
@@ -1789,23 +1834,25 @@ export default function Home() {
 
       {/* ══ FLASH DEALS (if enabled & has discounted/selected products) ═════════ */}
       {activeCms?.flashDeals?.enabled !== false && flashDeals.length > 0 && (
-        <div style={{background:'linear-gradient(135deg,#1A1A2E,#0F3460)',padding:'80px 0'}}>
+        <div style={{ background: 'linear-gradient(135deg,#1A1A2E,#0F3460)', padding: '80px 0' }}>
           <div className="sh-container">
             <Reveal>
-              <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',
-                marginBottom:'24px',flexWrap:'wrap',gap:'12px'}}>
-                <div style={{display:'flex',alignItems:'center',gap:'14px',flexWrap:'wrap'}}>
+              <div style={{
+                display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                marginBottom: '24px', flexWrap: 'wrap', gap: '12px'
+              }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
                   <div className="flash-deals-badge-glow" style={{
                     background: 'linear-gradient(135deg, #EF4444 0%, #DC2626 50%, #B91C1C 100%)',
-                    color:'white',fontSize:'11px',fontWeight:900,
-                    padding:'7px 16px',borderRadius:'9999px',display:'flex',alignItems:'center',
-                    gap:'6px', letterSpacing:'1px', textTransform:'uppercase'
+                    color: 'white', fontSize: '11px', fontWeight: 900,
+                    padding: '7px 16px', borderRadius: '9999px', display: 'flex', alignItems: 'center',
+                    gap: '6px', letterSpacing: '1px', textTransform: 'uppercase'
                   }}>
-                    <Zap size={14} fill="white" className="zap-flash-icon"/> {activeCms?.flashDeals?.badge || 'FLASH DEALS'}
+                    <Zap size={14} fill="white" className="zap-flash-icon" /> {activeCms?.flashDeals?.badge || 'FLASH DEALS'}
                   </div>
-                  <DealTimer/>
+                  <DealTimer />
                 </div>
-                <span style={{fontSize:'12px',fontWeight:700,color:'rgba(255,255,255,.5)'}}>
+                <span style={{ fontSize: '12px', fontWeight: 700, color: 'rgba(255,255,255,.5)' }}>
                   {activeCms?.flashDeals?.subtitle || 'Limited time offers'}
                 </span>
               </div>
@@ -1813,7 +1860,7 @@ export default function Home() {
             <Carousel>
               {flashDeals.map(p => (
                 <MiniCard key={p.id} product={p}
-                  badge={{label:'SALE',icon:'🔥',bg:'#FEF2F2',color:'#EF4444'}}/>
+                  badge={{ label: 'SALE', icon: '🔥', bg: '#FEF2F2', color: '#EF4444' }} />
               ))}
             </Carousel>
           </div>
@@ -1823,7 +1870,7 @@ export default function Home() {
 
       {/* ══ FEATURED COLLECTIONS (FULL-WIDTH AUTO-SCROLLING BANNER SLIDER) ════════════════════ */}
       {c.collections && c.collections.length > 0 && (
-        <div className="collections-section" style={{padding:'32px 0 12px',background:'#FAFAFA',overflow:'hidden'}}>
+        <div className="collections-section" style={{ padding: '32px 0 12px', background: '#FAFAFA', overflow: 'hidden' }}>
           <div className="sh-container">
             <FullWidthCollectionBannerSlider
               items={c.collections.filter(item => item.active !== false)}
@@ -1837,21 +1884,25 @@ export default function Home() {
 
       {/* ══ NEW ARRIVALS ════════════════════════════════════ */}
       {activeCms?.newArrivals?.enabled !== false && newArrivals.length > 0 && (
-        <div className="new-arrivals-section" style={{padding:'20px 0 20px',background:'#F8F9FA'}}>
+        <div className="new-arrivals-section" style={{ padding: '20px 0 20px', background: '#F8F9FA' }}>
           <div className="sh-container">
             <Reveal>
-              <div style={{display:'flex',alignItems:'center',gap:'12px',marginBottom:'20px'}}>
-                <div style={{background:'#1A1A2E',color:'white',fontSize:'10px',fontWeight:900,
-                  padding:'4px 10px',borderRadius:'6px',letterSpacing:'1px',
-                  animation:'pulse 2s infinite'}}>NEW</div>
-                <h2 style={{fontSize:'clamp(20px,3vw,28px)',fontWeight:900,color:'#0A0A0A',
-                  letterSpacing:'-0.5px'}}>{activeCms?.newArrivals?.title || 'New Arrivals'}</h2>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
+                <div style={{
+                  background: '#1A1A2E', color: 'white', fontSize: '10px', fontWeight: 900,
+                  padding: '4px 10px', borderRadius: '6px', letterSpacing: '1px',
+                  animation: 'pulse 2s infinite'
+                }}>NEW</div>
+                <h2 style={{
+                  fontSize: 'clamp(20px,3vw,28px)', fontWeight: 900, color: '#0A0A0A',
+                  letterSpacing: '-0.5px'
+                }}>{activeCms?.newArrivals?.title || 'New Arrivals'}</h2>
               </div>
             </Reveal>
             <Carousel>
               {newArrivals.map(p => (
                 <MiniCard key={p.id} product={p}
-                  badge={{label:'NEW',icon:'✨',bg:'#F0FDF4',color:'#16A34A'}}/>
+                  badge={{ label: 'NEW', icon: '✨', bg: '#F0FDF4', color: '#16A34A' }} />
               ))}
             </Carousel>
           </div>
@@ -1859,7 +1910,7 @@ export default function Home() {
       )}
 
       {/* ══ ALL PRODUCTS ════════════════════════════════════ */}
-      <div ref={productsRef} className="sh-container products-section-container" style={{padding:'48px 0 0'}}>
+      <div ref={productsRef} className="sh-container products-section-container" style={{ padding: '48px 0 0' }}>
         {/* Unified Category & Sort Toolbar */}
         <div ref={filterRef} className="sh-products-toolbar">
           {/* Row 1: Subcategory filter chips */}
@@ -1907,13 +1958,13 @@ export default function Home() {
 
         {loading && (
           <div className="sh-grid-products">
-            {[...Array(8)].map((_,i) => (
-              <div key={i} style={{borderRadius:'20px',overflow:'hidden',background:'white',boxShadow:'var(--shadow-sm)',minWidth:0,width:'100%'}}>
-                <div className="sh-skel" style={{height:'180px',borderRadius:0}}/>
-                <div style={{padding:'14px',display:'flex',flexDirection:'column',gap:'8px'}}>
-                  <div className="sh-skel" style={{height:'13px',width:'80%'}}/>
-                  <div className="sh-skel" style={{height:'11px',width:'50%'}}/>
-                  <div className="sh-skel" style={{height:'18px',width:'38%',marginTop:'4px'}}/>
+            {[...Array(8)].map((_, i) => (
+              <div key={i} style={{ borderRadius: '20px', overflow: 'hidden', background: 'white', boxShadow: 'var(--shadow-sm)', minWidth: 0, width: '100%' }}>
+                <div className="sh-skel" style={{ height: '180px', borderRadius: 0 }} />
+                <div style={{ padding: '14px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <div className="sh-skel" style={{ height: '13px', width: '80%' }} />
+                  <div className="sh-skel" style={{ height: '11px', width: '50%' }} />
+                  <div className="sh-skel" style={{ height: '18px', width: '38%', marginTop: '4px' }} />
                 </div>
               </div>
             ))}
@@ -1936,13 +1987,13 @@ export default function Home() {
         )}
 
         {!loading && products.length === 0 && (
-          <div style={{textAlign:'center',padding:'80px 20px'}}>
-            <Scissors size={48} strokeWidth={1} color="#D0D0D0" style={{margin:'0 auto 20px'}}/>
-            <h3 style={{fontSize:'20px',fontWeight:800,color:'#0A0A0A',marginBottom:'8px'}}>
-              {searchQuery?`No results for "${searchQuery}"`:'No products yet'}
+          <div style={{ textAlign: 'center', padding: '80px 20px' }}>
+            <Scissors size={48} strokeWidth={1} color="#D0D0D0" style={{ margin: '0 auto 20px' }} />
+            <h3 style={{ fontSize: '20px', fontWeight: 800, color: '#0A0A0A', marginBottom: '8px' }}>
+              {searchQuery ? `No results for "${searchQuery}"` : 'No products yet'}
             </h3>
-            <p style={{color:'#8E8E93',fontSize:'14px'}}>
-              {searchQuery?'Try a different search term':'Check back soon for new arrivals'}
+            <p style={{ color: '#8E8E93', fontSize: '14px' }}>
+              {searchQuery ? 'Try a different search term' : 'Check back soon for new arrivals'}
             </p>
           </div>
         )}
@@ -2028,23 +2079,27 @@ export default function Home() {
 
       {/* ══ BEST SELLERS / TOP PICKS ════════════════════════════════════ */}
       {activeCms?.topPicks?.enabled !== false && bestSellers.length > 0 && !searchQuery && (
-        <div className="top-picks-section" style={{padding:'48px 0 24px',background:'white',marginTop:'48px'}}>
+        <div className="top-picks-section" style={{ padding: '48px 0 24px', background: 'white', marginTop: '48px' }}>
           <div className="sh-container">
             <Reveal>
-              <div style={{display:'flex',alignItems:'center',gap:'12px',marginBottom:'20px'}}>
-                <div style={{background:'linear-gradient(135deg,#F59E0B,#D97706)',color:'white',
-                  fontSize:'10px',fontWeight:900,padding:'4px 10px',borderRadius:'6px',
-                  display:'flex',alignItems:'center',gap:'4px'}}>
-                  <TrendingUp size={11}/> BEST SELLERS
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
+                <div style={{
+                  background: 'linear-gradient(135deg,#F59E0B,#D97706)', color: 'white',
+                  fontSize: '10px', fontWeight: 900, padding: '4px 10px', borderRadius: '6px',
+                  display: 'flex', alignItems: 'center', gap: '4px'
+                }}>
+                  <TrendingUp size={11} /> BEST SELLERS
                 </div>
-                <h2 style={{fontSize:'clamp(20px,3vw,28px)',fontWeight:900,color:'#0A0A0A',
-                  letterSpacing:'-0.5px'}}>{activeCms?.topPicks?.title || 'Top Picks'}</h2>
+                <h2 style={{
+                  fontSize: 'clamp(20px,3vw,28px)', fontWeight: 900, color: '#0A0A0A',
+                  letterSpacing: '-0.5px'
+                }}>{activeCms?.topPicks?.title || 'Top Picks'}</h2>
               </div>
             </Reveal>
             <Carousel>
               {bestSellers.map(p => (
                 <MiniCard key={p.id} product={p}
-                  badge={{label:'TOP',icon:'⭐',bg:'#FFFBEB',color:'#D97706'}}/>
+                  badge={{ label: 'TOP', icon: '⭐', bg: '#FFFBEB', color: '#D97706' }} />
               ))}
             </Carousel>
           </div>
@@ -2053,17 +2108,19 @@ export default function Home() {
 
       {/* ══ RECENTLY VIEWED ═════════════════════════════════ */}
       {recentlyViewed.length > 0 && (
-        <div style={{padding:'88px 0',background:'#F8F9FA'}}>
+        <div style={{ padding: '88px 0', background: '#F8F9FA' }}>
           <div className="sh-container">
             <Reveal>
-              <div style={{display:'flex',alignItems:'center',gap:'8px',marginBottom:'28px'}}>
-                <Clock size={18} color="#8E8E93"/>
-                <h2 style={{fontSize:'clamp(18px,3vw,24px)',fontWeight:900,color:'#0A0A0A',
-                  letterSpacing:'-0.5px'}}>Recently Viewed</h2>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '28px' }}>
+                <Clock size={18} color="#8E8E93" />
+                <h2 style={{
+                  fontSize: 'clamp(18px,3vw,24px)', fontWeight: 900, color: '#0A0A0A',
+                  letterSpacing: '-0.5px'
+                }}>Recently Viewed</h2>
               </div>
             </Reveal>
             <Carousel>
-              {recentlyViewed.map(p => <MiniCard key={p.id} product={p}/>)}
+              {recentlyViewed.map(p => <MiniCard key={p.id} product={p} />)}
             </Carousel>
           </div>
         </div>
@@ -2116,9 +2173,9 @@ export default function Home() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
               {[
                 { icon: BadgeCheck, color: '#16A34A', bg: '#F0FDF4', title: '100% Quality Inspected', desc: 'Every shear, needle pack, and outfit is hand-checked before dispatch.' },
-                { icon: Truck,      color: '#2563EB', bg: '#EFF6FF', title: 'Free Pan-India Shipping', desc: 'Dispatched within 24 hours from our Nellore center with live order tracking.' },
-                { icon: Shield,     color: '#7C3AED', bg: '#F5F3FF', title: 'Direct Verified UPI Pay', desc: 'Zero hidden gateway fees — instant verification & WhatsApp receipt.' },
-                { icon: Star,       color: '#D97706', bg: '#FFFBEB', title: 'Real Human Support',      desc: 'Questions on sizing or bulk tailoring orders? Reply in under 10 minutes.' },
+                { icon: Truck, color: '#2563EB', bg: '#EFF6FF', title: 'Free Pan-India Shipping', desc: 'Dispatched within 24 hours from our Nellore center with live order tracking.' },
+                { icon: Shield, color: '#7C3AED', bg: '#F5F3FF', title: 'Direct Verified UPI Pay', desc: 'Zero hidden gateway fees — instant verification & WhatsApp receipt.' },
+                { icon: Star, color: '#D97706', bg: '#FFFBEB', title: 'Real Human Support', desc: 'Questions on sizing or bulk tailoring orders? Reply in under 10 minutes.' },
               ].map(({ icon: Icon, color, bg, title, desc }) => (
                 <div key={title} style={{
                   padding: '16px', borderRadius: '16px',

@@ -24,6 +24,7 @@ const BUILTIN_STORE_ASSETS = [
   { name: 'Fashion Cream 4', url: '/images/fashion_photo_4.jpg', category: 'fashion' },
   { name: 'Fashion Green 5', url: '/images/fashion_photo_5.jpg', category: 'fashion' },
   { name: 'Fashion Pink 6', url: '/images/fashion_photo_6.jpg', category: 'fashion' },
+  { name: 'Kids Wear Collection', url: '/images/collections/kids_wear.jpg', category: 'fashion' },
   { name: 'Tailoring Hero Atelier', url: '/images/tailoring_hero_atelier.jpg', category: 'tailoring' },
   { name: 'Tailoring Hero Ivory', url: '/images/tailoring_hero_ivory.jpg', category: 'tailoring' },
 ];

@@ -100,6 +100,7 @@ export const DEFAULT_CMS_DATA = {
       { id: 'tops', label: 'Tops & Blouses', emoji: '👚', desc: 'Casual & formal', active: true, image: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500&auto=format&fit=crop&q=80' },
       { id: 'ethnic', label: 'Ethnic Wear', emoji: '🥻', desc: 'Traditional beauty', active: true, image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&auto=format&fit=crop&q=80' },
       { id: 'accessories', label: 'Accessories', emoji: '👜', desc: 'Complete the look', active: true, image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&auto=format&fit=crop&q=80' },
+      { id: 'kids', label: 'Kids Wear', emoji: '🧸', desc: 'Festive & cotton outfits', active: true, image: '/images/collections/kids_wear.jpg' },
     ]
   },
 
