@@ -51,6 +51,12 @@ export default function HomepageManager({ products = [] }) {
     { key: 'media', label: 'Media Library', icon: ImageIcon },
   ];
 
+  const handleAddMediaAsset = (item) => {
+    if (!item?.url) return;
+    const currentMedia = Array.isArray(cmsDraft.mediaLibrary) ? cmsDraft.mediaLibrary : [];
+    updateCmsDraft({ mediaLibrary: [...currentMedia, item] });
+  };
+
   const handleSaveDraft = () => {
     toast('Draft saved locally', 'success');
   };
@@ -418,6 +424,9 @@ export default function HomepageManager({ products = [] }) {
           {activeSection === 'hero' && (
             <HeroEditor
               heroData={cmsDraft.hero}
+              mediaList={cmsDraft.mediaLibrary}
+              products={products}
+              onAddMedia={handleAddMediaAsset}
               onChange={val => updateCmsDraft({ hero: val })}
             />
           )}
@@ -448,6 +457,9 @@ export default function HomepageManager({ products = [] }) {
           {activeSection === 'collections' && (
             <CollectionsEditor
               collectionsData={cmsDraft.collections}
+              mediaList={cmsDraft.mediaLibrary}
+              products={products}
+              onAddMedia={handleAddMediaAsset}
               onChange={val => updateCmsDraft({ collections: val })}
             />
           )}
@@ -471,6 +483,9 @@ export default function HomepageManager({ products = [] }) {
           {activeSection === 'banners' && (
             <BannersEditor
               bannersData={cmsDraft.banners}
+              mediaList={cmsDraft.mediaLibrary}
+              products={products}
+              onAddMedia={handleAddMediaAsset}
               onChange={val => updateCmsDraft({ banners: val })}
             />
           )}

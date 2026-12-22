@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Search, Plus, Trash2, Check, Image as ImageIcon, ExternalLink, Filter } from 'lucide-react';
+import { Search, Plus, Trash2, Check, Filter } from 'lucide-react';
+import { uploadCmsImageFile } from './CmsImagePickerModal';
+import { toast } from '../AdminUtils';
 
 export default function MediaLibrary({ mediaList = [], onSelect, onUpdateMedia }) {
   const [search, setSearch] = useState('');
@@ -9,6 +11,7 @@ export default function MediaLibrary({ mediaList = [], onSelect, onUpdateMedia }
   const [newCat, setNewCat] = useState('general');
   const [selectedId, setSelectedId] = useState(null);
   const [showAddForm, setShowAddForm] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   const categories = ['all', 'tailoring', 'fashion', 'scissors', 'threads', 'general'];
 
@@ -20,22 +23,30 @@ export default function MediaLibrary({ mediaList = [], onSelect, onUpdateMedia }
     return matchesSearch && matchesCat;
   });
 
-  const handleFileUpload = (e) => {
+  const handleFileUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      const item = {
-        id: 'm-' + Date.now(),
-        url: reader.result,
-        name: file.name.replace(/\.[^/.]+$/, '') || 'Uploaded Image',
-        category: newCat,
-        createdAt: new Date().toISOString()
-      };
-      onUpdateMedia?.([...mediaList, item]);
-      setShowAddForm(false);
-    };
-    reader.readAsDataURL(file);
+    setUploading(true);
+    try {
+      const publicUrl = await uploadCmsImageFile(file);
+      if (publicUrl) {
+        const item = {
+          id: 'm-' + Date.now(),
+          url: publicUrl,
+          name: file.name.replace(/\.[^/.]+$/, '') || 'Uploaded Image',
+          category: newCat,
+          createdAt: new Date().toISOString()
+        };
+        onUpdateMedia?.([...safeList, item]);
+        toast('Uploaded to Storage & Media Library!', 'success');
+        setShowAddForm(false);
+      }
+    } catch (err) {
+      toast('Upload failed: ' + (err.message || 'Check storage permissions'), 'error');
+    } finally {
+      setUploading(false);
+      e.target.value = '';
+    }
   };
 
   const handleAddMedia = (e) => {
@@ -81,11 +92,14 @@ export default function MediaLibrary({ mediaList = [], onSelect, onUpdateMedia }
       {showAddForm && (
         <form onSubmit={handleAddMedia} style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '14px', padding: '16px', marginBottom: '20px' }}>
           <div style={{ marginBottom: '12px' }}>
-            <label style={{ fontSize: '12px', fontWeight: 700, color: '#334155', display: 'block', marginBottom: '6px' }}>Upload Image from Computer/Phone</label>
+            <label style={{ fontSize: '12px', fontWeight: 700, color: '#334155', display: 'block', marginBottom: '6px' }}>
+              {uploading ? 'Uploading to storage...' : 'Upload Image from Computer/Phone'}
+            </label>
             <input
               type="file"
               accept="image/*"
               onChange={handleFileUpload}
+              disabled={uploading}
               style={{ fontSize: '13px', color: '#475569' }}
             />
           </div>

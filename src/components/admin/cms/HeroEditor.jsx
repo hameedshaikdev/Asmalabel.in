@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Plus, Trash2, Eye, EyeOff, Settings, ArrowUp, ArrowDown, Copy } from 'lucide-react';
+import CmsImagePickerModal, { CmsImageActionButtons } from './CmsImagePickerModal';
 
-export default function HeroEditor({ heroData = {}, onChange }) {
+export default function HeroEditor({ heroData = {}, mediaList = [], products = [], onAddMedia, onChange }) {
   const [activeTab, setActiveTab] = useState('tailoring');
   const [showCarouselSettings, setShowCarouselSettings] = useState(false);
+  const [showHeroPicker, setShowHeroPicker] = useState(false);
 
   const hero = heroData || {};
   const currentHero = hero[activeTab] || {};
@@ -176,6 +178,13 @@ export default function HeroEditor({ heroData = {}, onChange }) {
               <input type="text" value={currentHero[field] || ''}
                 onChange={e => updateCurrentHero(field, e.target.value)}
                 style={{ width: '100%', padding: '8px 10px', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '11px', boxSizing: 'border-box' }} />
+              {field === 'illustration' && (
+                <CmsImageActionButtons
+                  onSelect={(url) => updateCurrentHero('illustration', url)}
+                  onAddMedia={onAddMedia}
+                  onOpenLibrary={() => setShowHeroPicker(true)}
+                />
+              )}
             </div>
           ))}
         </div>
@@ -263,6 +272,15 @@ export default function HeroEditor({ heroData = {}, onChange }) {
           )}
         </div>
       </div>
+      <CmsImagePickerModal
+        isOpen={showHeroPicker}
+        onClose={() => setShowHeroPicker(false)}
+        mediaList={mediaList}
+        onAddMedia={onAddMedia}
+        products={products}
+        currentValue={currentHero.illustration || ''}
+        onSelect={(url) => updateCurrentHero('illustration', url)}
+      />
     </div>
   );
 }

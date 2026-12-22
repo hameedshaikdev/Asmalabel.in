@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { Plus, Trash2, Edit2, Eye, EyeOff, Layers, ArrowUp, ArrowDown, Copy, Grid, RotateCcw, AlertTriangle } from 'lucide-react';
+import { Plus, Trash2, Eye, EyeOff, ArrowUp, ArrowDown, RotateCcw, AlertTriangle } from 'lucide-react';
 import { DEFAULT_CMS_DATA } from '../../../utils/cmsDefaults';
+import CmsImagePickerModal, { CmsImageActionButtons } from './CmsImagePickerModal';
 
-export default function CollectionsEditor({ collectionsData = {}, onChange }) {
+export default function CollectionsEditor({ collectionsData = {}, mediaList = [], products = [], onAddMedia, onChange }) {
   const [activeTab, setActiveTab] = useState('tailoring');
   const [showResetWarning, setShowResetWarning] = useState(false);
+  const [pickerColId, setPickerColId] = useState(null);
   const collections = collectionsData || {};
   const currentList = Array.isArray(collections[activeTab]) ? collections[activeTab] : [];
 
@@ -147,6 +149,11 @@ export default function CollectionsEditor({ collectionsData = {}, onChange }) {
                 onChange={e => handleUpdate(col.id, 'image', e.target.value)}
                 style={{ width: '100%', padding: '6px 10px', borderRadius: '8px', border: '1px solid #E2E8F0', fontSize: '11px', fontFamily: 'monospace', boxSizing: 'border-box' }}
               />
+              <CmsImageActionButtons
+                onSelect={(url) => handleUpdate(col.id, 'image', url)}
+                onAddMedia={onAddMedia}
+                onOpenLibrary={() => setPickerColId(col.id)}
+              />
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '8px', borderTop: '1px dashed #E2E8F0' }}>
@@ -215,6 +222,17 @@ export default function CollectionsEditor({ collectionsData = {}, onChange }) {
           </div>
         </div>
       )}
+      <CmsImagePickerModal
+        isOpen={!!pickerColId}
+        onClose={() => setPickerColId(null)}
+        mediaList={mediaList}
+        onAddMedia={onAddMedia}
+        products={products}
+        currentValue={currentList.find(c => c.id === pickerColId)?.image || ''}
+        onSelect={(url) => {
+          if (pickerColId) handleUpdate(pickerColId, 'image', url);
+        }}
+      />
     </div>
   );
 }

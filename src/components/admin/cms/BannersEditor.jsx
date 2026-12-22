@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { Plus, Trash2, Eye, EyeOff, Image as ImageIcon } from 'lucide-react';
+import { Plus, Trash2, Eye, EyeOff } from 'lucide-react';
+import CmsImagePickerModal, { CmsImageActionButtons } from './CmsImagePickerModal';
 
-export default function BannersEditor({ bannersData = [], onChange }) {
+export default function BannersEditor({ bannersData = [], mediaList = [], products = [], onAddMedia, onChange }) {
+  const [pickerBannerId, setPickerBannerId] = useState(null);
   const banners = Array.isArray(bannersData) ? bannersData : [];
 
   const handleAddBanner = () => {
@@ -90,7 +92,12 @@ export default function BannersEditor({ bannersData = [], onChange }) {
                   type="text"
                   value={banner.imageUrl || ''}
                   onChange={e => handleUpdate(banner.id, 'imageUrl', e.target.value)}
-                  style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '12px', fontFamily: 'monospace' }}
+                  style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '12px', fontFamily: 'monospace', boxSizing: 'border-box' }}
+                />
+                <CmsImageActionButtons
+                  onSelect={(url) => handleUpdate(banner.id, 'imageUrl', url)}
+                  onAddMedia={onAddMedia}
+                  onOpenLibrary={() => setPickerBannerId(banner.id)}
                 />
               </div>
             </div>
@@ -112,6 +119,17 @@ export default function BannersEditor({ bannersData = [], onChange }) {
           </div>
         ))}
       </div>
+      <CmsImagePickerModal
+        isOpen={!!pickerBannerId}
+        onClose={() => setPickerBannerId(null)}
+        mediaList={mediaList}
+        onAddMedia={onAddMedia}
+        products={products}
+        currentValue={banners.find(b => b.id === pickerBannerId)?.imageUrl || ''}
+        onSelect={(url) => {
+          if (pickerBannerId) handleUpdate(pickerBannerId, 'imageUrl', url);
+        }}
+      />
     </div>
   );
 }
