@@ -57,6 +57,36 @@ function replaceUrlDeep(value, oldUrl, newUrl, oldPath, newPath) {
   return value;
 }
 
+export async function purgeExpiredPaymentScreenshots() {
+  const cutoffMs = Date.now() - 30 * 24 * 60 * 60 * 1000;
+  const payFiles = await listAllBucketFiles('payment-screenshots');
+  const expired = payFiles.filter(f => f.createdAt && new Date(f.createdAt).getTime() < cutoffMs);
+  if (expired.length === 0) return { deleted: 0, freedBytes: 0 };
+
+  const paths = expired.map(f => f.path);
+  for (let i = 0; i < paths.length; i += 50) {
+    const chunk = paths.slice(i, i + 50);
+    const { error } = await supabase.storage.from('payment-screenshots').remove(chunk);
+    if (error) throw error;
+  }
+
+  // Clear stale screenshot URLs on matching orders so UI doesn't show broken screenshot links
+  const { data: ordersWithShot } = await supabase
+    .from('orders')
+    .select('id,screenshot_url,payment_screenshot_url,created_at')
+    .lt('created_at', new Date(cutoffMs).toISOString());
+  if (Array.isArray(ordersWithShot)) {
+    for (const o of ordersWithShot) {
+      if (o.screenshot_url || o.payment_screenshot_url) {
+        await supabase.from('orders').update({ screenshot_url: null, payment_screenshot_url: null }).eq('id', o.id);
+      }
+    }
+  }
+
+  const freedBytes = expired.reduce((a, b) => a + (b.size || 0), 0);
+  return { deleted: expired.length, freedBytes };
+}
+
 export default function StorageOptimizerModal({ isOpen, onClose, onCompleted }) {
   const [scanning, setScanning] = useState(false);
   const [working, setWorking] = useState(false);
@@ -96,7 +126,10 @@ export default function StorageOptimizerModal({ isOpen, onClose, onCompleted }) 
       });
 
       const orderBlob = JSON.stringify(ordersList);
+      const cutoffMs = Date.now() - 30 * 24 * 60 * 60 * 1000;
       const staleScreenshots = payFiles.filter(f => {
+        const isExpired30d = f.createdAt && new Date(f.createdAt).getTime() < cutoffMs;
+        if (isExpired30d) return true;
         const usedInOrder = orderBlob.includes(f.path) || orderBlob.includes(encodeURIComponent(f.path));
         if (!usedInOrder) return true;
         const matched = ordersList.find(o => JSON.stringify(o).includes(f.path));
@@ -318,7 +351,7 @@ export default function StorageOptimizerModal({ isOpen, onClose, onCompleted }) 
             <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: '14px', padding: '14px', display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
               <AlertTriangle size={18} color="#DC2626" style={{ flexShrink: 0, marginTop: '2px' }} />
               <div style={{ fontSize: '12px', color: '#7F1D1D', lineHeight: 1.5 }}>
-                <strong>Why Cached Egress hit 25 GB:</strong> You have <strong>{report.oversizedUsed.length}</strong> oversized images ({fmtMb(report.oversizedBytes)}, up to 7 MB each) without 1-year browser caching. Compressing them to ~60 KB WebPs cuts future egress by ~95%.
+                <strong>Why Cached Egress hit 25 GB:</strong> You have <strong>{report.oversizedUsed.length}</strong> oversized images ({fmtMb(report.oversizedBytes)}, up to 7 MB each) without 1-year browser caching. Compressing them to ~60 KB WebPs cuts future egress by ~95%. Payment screenshots older than <strong>30 days</strong> are also auto-cleaned on admin open.
               </div>
             </div>
 

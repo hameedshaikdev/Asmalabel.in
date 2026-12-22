@@ -63,8 +63,12 @@ export default function HomepageManager({ products = [] }) {
 
   const handlePublish = async () => {
     setSaving(true);
-    await publishCms();
+    const res = await publishCms();
     setSaving(false);
+    if (res && res.ok === false) {
+      toast('Publish failed to sync to database: ' + (res.error?.message || 'Check login/permissions'), 'error');
+      return;
+    }
     toast('Homepage CMS Published Successfully!', 'success');
   };
 

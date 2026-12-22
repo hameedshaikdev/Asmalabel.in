@@ -294,9 +294,23 @@ export function AppProvider({ children }) {
       ? data.collections.fashion
       : DEFAULT_CMS_DATA.collections.fashion;
 
-    const fashionColsWithKids = rawFashionCols.some(c => c.id === 'kids')
-      ? rawFashionCols
-      : [...rawFashionCols, { id: 'kids', label: 'Kids Wear', emoji: '🧸', desc: 'Festive & cotton outfits', active: true, image: '/images/collections/kids_wear.jpg' }];
+    const normalizedFashionCols = [];
+    const seenColIds = new Set();
+    rawFashionCols.forEach(c => {
+      if (!c) return;
+      const isKidsCard = c.id === 'kids' || /kids/i.test(c.label || '');
+      const cleanId = isKidsCard ? 'kids' : c.id;
+      if (cleanId && seenColIds.has(cleanId)) return;
+      if (cleanId) seenColIds.add(cleanId);
+      const cleanImage = (isKidsCard && (!c.image || c.image === '/images/collections/all_tools.png'))
+        ? '/images/collections/kids_wear.jpg'
+        : c.image;
+      normalizedFashionCols.push({ ...c, id: cleanId || c.id, image: cleanImage });
+    });
+
+    const fashionColsWithKids = seenColIds.has('kids')
+      ? normalizedFashionCols
+      : [...normalizedFashionCols, { id: 'kids', label: 'Kids Wear', emoji: '🧸', desc: 'Festive & cotton outfits', active: true, image: '/images/collections/kids_wear.jpg' }];
 
     const updated = {
       hero: {
@@ -413,7 +427,9 @@ export function AppProvider({ children }) {
         if (!error && data?.content) {
           const clean = getSanitizedCms(data.content);
           setCmsData(clean);
+          setCmsDraft(clean);
           localStorage.setItem('ashub_homepage_cms', JSON.stringify(clean));
+          localStorage.setItem('ashub_homepage_cms_draft', JSON.stringify(clean));
 
           // Published Supabase CMS is the definitive single source of truth across all devices
           const remoteLocked = typeof clean.isWomenLocked === 'boolean' ? clean.isWomenLocked : false;
@@ -467,11 +483,20 @@ export function AppProvider({ children }) {
   };
 
   const publishCms = async () => {
-    setCmsData(cmsDraft);
-    localStorage.setItem('ashub_homepage_cms', JSON.stringify(cmsDraft));
+    const clean = getSanitizedCms(cmsDraft);
+    setCmsData(clean);
+    setCmsDraft(clean);
+    localStorage.setItem('ashub_homepage_cms', JSON.stringify(clean));
+    localStorage.setItem('ashub_homepage_cms_draft', JSON.stringify(clean));
     try {
-      await supabase.from('homepage_cms').upsert({ id: 'published', content: cmsDraft, updated_at: new Date().toISOString() });
-    } catch { /* local fallback active */ }
+      const { error } = await supabase
+        .from('homepage_cms')
+        .upsert({ id: 'published', content: clean, updated_at: new Date().toISOString() });
+      if (error) return { ok: false, error };
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err };
+    }
   };
 
   const resetCmsDraft = () => {

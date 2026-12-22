@@ -27,7 +27,7 @@ import { compressImageFile } from '../utils/imageCompressor';
 import { SAFE_DEFAULT_COUPONS, MIN_ORDER_VALUE } from '../utils/pricing';
 import HomepageManager from '../components/admin/cms/HomepageManager';
 import SocialMediaManager from '../components/admin/SocialMediaManager';
-import StorageOptimizerModal from '../components/admin/StorageOptimizerModal';
+import StorageOptimizerModal, { purgeExpiredPaymentScreenshots } from '../components/admin/StorageOptimizerModal';
 import SEO from '../components/common/SEO';
 
 const ADMIN_EMAIL = 'as.businezzz@gmail.com';
@@ -3745,6 +3745,19 @@ export default function AdminPanel() {
   useEffect(() => {
     if (user?.email !== ADMIN_EMAIL) return;
     supabase.from('orders').select('*').then(({ data }) => { if (data) setAllOrders(data); });
+
+    // Auto-delete payment screenshots older than 30 days (runs at most once per 12h)
+    try {
+      const lastRun = Number(localStorage.getItem('asmalabel_last_shot_purge') || 0);
+      if (Date.now() - lastRun > 12 * 60 * 60 * 1000) {
+        localStorage.setItem('asmalabel_last_shot_purge', String(Date.now()));
+        purgeExpiredPaymentScreenshots().then(res => {
+          if (res?.deleted > 0) {
+            toast(`Auto-cleaned ${res.deleted} payment screenshot(s) older than 30 days`, 'info');
+          }
+        }).catch(() => {});
+      }
+    } catch {}
   }, []);
 
   /* ── realtime ── */
