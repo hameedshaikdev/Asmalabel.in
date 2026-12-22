@@ -11,6 +11,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { supabase } from '../config/supabase';
 import { getProductImage } from '../utils/productImages';
+import { compressImageFile } from '../utils/imageCompressor';
 import SEO from '../components/common/SEO';
 import { GPayLogo, PhonePeLogo, CredLogo, PaytmLogo } from '../components/common/UpiIcons';
 
@@ -482,9 +483,15 @@ export default function Checkout() {
     }
     setUploading(true);
     try {
-      const path = `screenshots/${order.id}.${safeExt}`;
+      const compressed = await compressImageFile(file, { maxWidth: 1000, maxHeight: 1000, quality: 0.78 });
+      const uploadExt = compressed.type === 'image/webp' ? 'webp' : safeExt;
+      const path = `screenshots/${order.id}.${uploadExt}`;
       const { error } = await supabase.storage
-        .from('payment-screenshots').upload(path, file, { upsert: true, contentType: file.type });
+        .from('payment-screenshots').upload(path, compressed, {
+          upsert: true,
+          cacheControl: '31536000',
+          contentType: compressed.type || file.type
+        });
       if (error) throw error;
       const { data } = supabase.storage.from('payment-screenshots').getPublicUrl(path);
       setScreenshot(data.publicUrl);

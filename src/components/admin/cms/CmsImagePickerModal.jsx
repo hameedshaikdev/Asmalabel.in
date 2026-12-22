@@ -39,6 +39,7 @@ export async function uploadCmsImageFile(file) {
   const path = `cms/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
   const { error } = await supabase.storage.from('product-images').upload(path, compressed, {
     upsert: true,
+    cacheControl: '31536000',
     contentType: compressed.type || 'image/webp'
   });
   if (error) throw error;

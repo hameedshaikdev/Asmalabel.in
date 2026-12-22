@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Search, Plus, Trash2, Check, Filter } from 'lucide-react';
+import { Search, Plus, Trash2, Check, Filter, HardDrive } from 'lucide-react';
 import { uploadCmsImageFile } from './CmsImagePickerModal';
+import StorageOptimizerModal from '../StorageOptimizerModal';
 import { toast } from '../AdminUtils';
 
 export default function MediaLibrary({ mediaList = [], onSelect, onUpdateMedia }) {
@@ -12,6 +13,7 @@ export default function MediaLibrary({ mediaList = [], onSelect, onUpdateMedia }
   const [selectedId, setSelectedId] = useState(null);
   const [showAddForm, setShowAddForm] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [optimizerOpen, setOptimizerOpen] = useState(false);
 
   const categories = ['all', 'tailoring', 'fashion', 'scissors', 'threads', 'general'];
 
@@ -77,16 +79,29 @@ export default function MediaLibrary({ mediaList = [], onSelect, onUpdateMedia }
           <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#0F172A', margin: 0 }}>Media & Asset Library</h3>
           <p style={{ fontSize: '13px', color: '#64748B', margin: '4px 0 0 0' }}>Manage product photos, hero banners, and promotional assets</p>
         </div>
-        <button
-          onClick={() => setShowAddForm(!showAddForm)}
-          style={{
-            display: 'inline-flex', alignItems: 'center', gap: '8px',
-            padding: '10px 18px', borderRadius: '12px', background: '#2563EB', color: '#FFFFFF',
-            fontSize: '13px', fontWeight: 700, border: 'none', cursor: 'pointer'
-          }}
-        >
-          <Plus size={16} /> Add Media Asset
-        </button>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            onClick={() => setOptimizerOpen(true)}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: '6px',
+              padding: '10px 14px', borderRadius: '12px', background: '#FEF3C7', color: '#B45309',
+              fontSize: '12.5px', fontWeight: 800, border: '1px solid #FDE68A', cursor: 'pointer'
+            }}
+          >
+            <HardDrive size={15} /> Free Space / Optimize Storage
+          </button>
+          <button
+            onClick={() => setShowAddForm(!showAddForm)}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: '8px',
+              padding: '10px 18px', borderRadius: '12px', background: '#2563EB', color: '#FFFFFF',
+              fontSize: '13px', fontWeight: 700, border: 'none', cursor: 'pointer'
+            }}
+          >
+            <Plus size={16} /> Add Media Asset
+          </button>
+        </div>
       </div>
 
       {showAddForm && (
@@ -228,6 +243,11 @@ export default function MediaLibrary({ mediaList = [], onSelect, onUpdateMedia }
           );
         })}
       </div>
+
+      <StorageOptimizerModal
+        isOpen={optimizerOpen}
+        onClose={() => setOptimizerOpen(false)}
+      />
     </div>
   );
 }

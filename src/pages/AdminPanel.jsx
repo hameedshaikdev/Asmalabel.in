@@ -8,7 +8,7 @@ import {
   AlertTriangle, AlertCircle, Download, Printer,
   Menu, Settings, TrendingUp, ShieldCheck, Home, Sparkles,
   RotateCcw, Calendar, Copy, Check, Tag, Target, Sliders, Settings2,
-  ArrowUp, ArrowDown
+  ArrowUp, ArrowDown, HardDrive
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { supabase } from '../config/supabase';
@@ -27,6 +27,7 @@ import { compressImageFile } from '../utils/imageCompressor';
 import { SAFE_DEFAULT_COUPONS, MIN_ORDER_VALUE } from '../utils/pricing';
 import HomepageManager from '../components/admin/cms/HomepageManager';
 import SocialMediaManager from '../components/admin/SocialMediaManager';
+import StorageOptimizerModal from '../components/admin/StorageOptimizerModal';
 import SEO from '../components/common/SEO';
 
 const ADMIN_EMAIL = 'as.businezzz@gmail.com';
@@ -634,6 +635,7 @@ function ProductModal({ product, onClose, onSave }) {
     const path = `products/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
     const { error } = await supabase.storage.from('product-images').upload(path, compressed, {
       upsert: true,
+      cacheControl: '31536000',
       contentType: compressed.type || 'image/webp'
     });
     if (error) throw error;
@@ -3441,6 +3443,7 @@ export default function AdminPanel() {
     }
   });
   const [categoryModalOpen, setCategoryModalOpen] = useState(false);
+  const [storageOptimizerOpen, setStorageOptimizerOpen] = useState(false);
 
   const handleSaveCustomSubcats = async (cat, list) => {
     const cleanList = list.map(item => ({
@@ -3884,14 +3887,40 @@ export default function AdminPanel() {
   async function handleDeleteOrder(id) {
     const ok = await confirm({ title: 'Delete Order', message: 'This order will be permanently deleted.', confirm: 'Delete', type: 'danger' });
     if (!ok) return;
+    const targetOrder = orders.find(o => o.id === id) || allOrders.find(o => o.id === id);
     await supabase.from('orders').delete().eq('id', id);
+    const shotUrl = targetOrder?.screenshot_url || targetOrder?.payment_screenshot_url || '';
+    const match = shotUrl.match(/payment-screenshots\/([^?]+)/);
+    if (match?.[1]) {
+      supabase.storage.from('payment-screenshots').remove([decodeURIComponent(match[1])]).catch(() => {});
+    }
     toast('Order deleted', 'success'); fetchOrders(); fetchCounts();
   }
 
   async function handleDeleteProduct(id) {
     const ok = await confirm({ title: 'Delete Product', message: 'Product will be permanently removed.', confirm: 'Delete', type: 'danger' });
     if (!ok) return;
+    const targetProd = products.find(p => p.id === id);
     await supabase.from('products').delete().eq('id', id);
+    if (targetProd) {
+      const remainingBlob = JSON.stringify(products.filter(p => p.id !== id));
+      const candidateUrls = new Set([
+        targetProd.image_url,
+        ...(Array.isArray(targetProd.images) ? targetProd.images : []),
+        ...((Array.isArray(targetProd.variants) ? targetProd.variants : []).flatMap(v => v?.images || []))
+      ]);
+      const orphanPaths = [];
+      candidateUrls.forEach(u => {
+        const m = typeof u === 'string' && u.match(/product-images\/([^?]+)/);
+        if (m?.[1]) {
+          const storagePath = decodeURIComponent(m[1]);
+          if (!remainingBlob.includes(storagePath)) orphanPaths.push(storagePath);
+        }
+      });
+      if (orphanPaths.length > 0) {
+        supabase.storage.from('product-images').remove(orphanPaths).catch(() => {});
+      }
+    }
     toast('Product deleted', 'success'); fetchProducts();
   }
 
@@ -4832,6 +4861,13 @@ buildPages(4);
                     </p>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                    <button
+                      onClick={() => setStorageOptimizerOpen(true)}
+                      title="Delete orphaned storage files and compress oversized images"
+                      style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '7px 11px', borderRadius: '8px', background: '#FEF3C7', border: '1px solid #FDE68A', color: '#B45309', fontSize: '11px', fontWeight: 800, cursor: 'pointer' }}
+                    >
+                      <HardDrive size={12} /> Free Space
+                    </button>
                     <button
                       onClick={() => setCategoryModalOpen(true)}
                       style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '7px 11px', borderRadius: '8px', background: '#F1F5F9', border: '1px solid #E2E8F0', color: '#0F172A', fontSize: '11px', fontWeight: 800, cursor: 'pointer' }}
@@ -5809,6 +5845,13 @@ buildPages(4);
         customSubcats={customSubcats}
         onSaveCustomSubcats={handleSaveCustomSubcats}
         onRenameSubcategory={handleRenameSubcategory}
+      />
+
+      {/* ── Supabase Storage & Egress Optimizer Modal ── */}
+      <StorageOptimizerModal
+        isOpen={storageOptimizerOpen}
+        onClose={() => setStorageOptimizerOpen(false)}
+        onCompleted={() => { fetchProducts(); }}
       />
 
       {/* Floating Quick Actions (Hide on CMS page so it doesn't block inputs on mobile) */}
