@@ -109,17 +109,65 @@ export default function StorageOptimizerModal({ isOpen, onClose, onCompleted }) 
       const ordersList = orderRes.data || [];
 
       const refBlob = JSON.stringify({ productsList, cmsRows });
+      const fileMap = new Map();
+      prodFiles.forEach(f => fileMap.set(f.path, f));
+
+      // Fallback if bucket SELECT listing policy was removed: extract product-images paths directly from DB URLs
+      const urlRegex = /product-images\/([^"'\\\s?]+)/g;
+      const missingPaths = [];
+      let m;
+      while ((m = urlRegex.exec(refBlob)) !== null) {
+        const rawPath = decodeURIComponent(m[1]);
+        if (rawPath && !fileMap.has(rawPath)) {
+          missingPaths.push(rawPath);
+          fileMap.set(rawPath, { path: rawPath, size: null, createdAt: null });
+        }
+      }
+      // Also decode URI-encoded tags ([VARIANTS:...], [IMAGES:...])
+      try {
+        const decRegex = /product-images%2F([^"'\\\s%&]+)/g;
+        while ((m = decRegex.exec(refBlob)) !== null) {
+          const rawPath = decodeURIComponent(decodeURIComponent(m[1]));
+          if (rawPath && !fileMap.has(rawPath)) {
+            missingPaths.push(rawPath);
+            fileMap.set(rawPath, { path: rawPath, size: null, createdAt: null });
+          }
+        }
+      } catch {}
+
+      // Probe real byte sizes via HEAD for any files discovered from DB when storage .list() was restricted
+      if (missingPaths.length > 0) {
+        for (let i = 0; i < missingPaths.length; i += 15) {
+          const batch = missingPaths.slice(i, i + 15);
+          await Promise.all(batch.map(async (p) => {
+            try {
+              const pubUrl = supabase.storage.from('product-images').getPublicUrl(p).data.publicUrl;
+              const resp = await fetch(pubUrl, { method: 'HEAD' });
+              if (resp.ok) {
+                const len = Number(resp.headers.get('content-length') || 0);
+                fileMap.set(p, { path: p, size: len, createdAt: null });
+              } else {
+                fileMap.delete(p);
+              }
+            } catch {
+              fileMap.delete(p);
+            }
+          }));
+        }
+      }
+
+      const allProdFiles = Array.from(fileMap.values());
       const orphanedProd = [];
       const usedProd = [];
       const oversizedUsed = [];
 
-      prodFiles.forEach(f => {
+      allProdFiles.forEach(f => {
         const isUsed = refBlob.includes(f.path) || refBlob.includes(encodeURIComponent(f.path));
         if (!isUsed) {
           orphanedProd.push(f);
         } else {
           usedProd.push(f);
-          if (f.size > 150 * 1024) {
+          if ((f.size || 0) > 150 * 1024) {
             oversizedUsed.push(f);
           }
         }
@@ -139,8 +187,8 @@ export default function StorageOptimizerModal({ isOpen, onClose, onCompleted }) 
       const sumBytes = (arr) => arr.reduce((a, b) => a + (b.size || 0), 0);
 
       setReport({
-        totalBytes: sumBytes(prodFiles) + sumBytes(payFiles),
-        prodFilesCount: prodFiles.length,
+        totalBytes: sumBytes(allProdFiles) + sumBytes(payFiles),
+        prodFilesCount: allProdFiles.length,
         payFilesCount: payFiles.length,
         orphanedProd,
         orphanedBytes: sumBytes(orphanedProd),
